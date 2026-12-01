@@ -625,7 +625,7 @@ def run(mode: str, dry: bool, force_build: bool, inbox: dict | None = None):
                     "from Core, Apple's authorised distributor, with Apple's 1-year warranty.")
         slot = feed_time(today, 12, 30) if not feed else feed_time(today, 15, 0)
         feed.append({"dedupe_key": f"poster-{pid}", "post_at": slot, "product_handle": (r or {}).get("handle") or "apple",
-                     "image_url": drive.public_image_url(pid), "content": text + "\n\nMarket → Plug Store."})
+                     "image_url": drive.public_image_url(pid) or ((r or {}).get("images") or [None])[0], "content": text + "\n\nMarket → Plug Store."})
         social.queue(st, f"poster-{pid}", slot, pz["file"], text + "\n\nCampus Plug app → Market → Plug Store. "
                      "Free app: campusplug.club")
         changes.append(f"Poster '{pz['name']}' → feed + socials ({(r or {}).get('title') or 'general Apple post'})")

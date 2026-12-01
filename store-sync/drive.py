@@ -91,9 +91,16 @@ def is_sheet(f: dict) -> bool:
     return f["mimeType"] in (SHEET, XLSX_MIME) or n.endswith((".xlsx", ".xlsm", ".csv"))
 
 
-def public_image_url(file_id: str) -> str:
-    """Works once the Posters folder is shared 'anyone with the link can view'."""
-    return f"https://lh3.googleusercontent.com/d/{file_id}=w1600"
+def public_image_url(file_id: str) -> str | None:
+    """Public URL of a poster, or None unless the Posters folder is shared 'anyone with the link can view'."""
+    url = f"https://lh3.googleusercontent.com/d/{file_id}=w1600"
+    try:
+        r = requests.get(url, timeout=20, stream=True)
+        ok = r.status_code == 200 and r.headers.get("content-type", "").startswith("image/")
+        r.close()
+        return url if ok else None
+    except requests.RequestException:
+        return None
 
 
 # --------------------------------------------------------------------------- discount sheets
