@@ -36,33 +36,76 @@ def post_form(url, fields):
         sys.exit(f"token exchange failed: {exc.read()[:300].decode('utf-8', 'replace')}")
 
 
+FORM = b"""<!doctype html><meta charset=utf-8><title>Plug Store: connect Google Drive</title>
+<body style="font:16px system-ui;max-width:560px;margin:40px auto;padding:0 16px">
+<h2>Plug Store: connect Google Drive</h2>
+<p>Paste the YouTube OAuth client (Google Cloud &rarr; APIs &amp; Services &rarr; Credentials &rarr; the Desktop app client).
+It is sent only to this computer's script, then to Google.</p>
+<form method=post action=/start>
+<p><label>Client ID<br><input name=cid required style="width:100%;padding:8px"></label></p>
+<p><label>Client secret<br><input name=csecret type=password required style="width:100%;padding:8px"></label></p>
+<p><button style="padding:10px 18px">Continue to Google sign-in</button></p></form>"""
+
+
 def main():
-    cid = input("OAuth client ID (same as YouTube): ").strip()
-    csecret = getpass.getpass("OAuth client secret (hidden): ").strip()
-    got = {}
+    got, creds = {}, {}
+    state = secrets.token_urlsafe(12)
+    interactive = sys.stdin.isatty()
+    if interactive:
+        creds["cid"] = input("OAuth client ID (same as YouTube): ").strip()
+        creds["csecret"] = getpass.getpass("OAuth client secret (hidden): ").strip()
+
+    def google_url():
+        return "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
+            "client_id": creds["cid"], "redirect_uri": redirect, "response_type": "code", "state": state,
+            "scope": SCOPE, "access_type": "offline", "prompt": "consent"})
 
     class Catch(http.server.BaseHTTPRequestHandler):
-        def do_GET(self):
-            got.update(urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query))
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html")
+        def _html(self, body, code=200):
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write(b"<h2>Plug Store: Google Drive connected. You can close this tab.</h2>")
+            self.wfile.write(body)
+
+        def do_GET(self):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            if "code" in q or "error" in q:
+                got.update(q)
+                self._html(b"<h2 style='font-family:system-ui'>Plug Store: Google answered. "
+                           b"You can close this tab and go back to Claude.</h2>")
+            elif not creds:
+                self._html(FORM)
+            else:
+                self._html(b"waiting for Google", 404)
+
+        def do_POST(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            f = urllib.parse.parse_qs(self.rfile.read(n).decode())
+            creds["cid"] = f.get("cid", [""])[0].strip()
+            creds["csecret"] = f.get("csecret", [""])[0].strip()
+            self.send_response(303)
+            self.send_header("Location", google_url())
+            self.end_headers()
 
         def log_message(self, *a):
             pass
 
     srv = http.server.HTTPServer(("127.0.0.1", 0), Catch)
     redirect = f"http://127.0.0.1:{srv.server_port}/"
-    state = secrets.token_urlsafe(12)
-    url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
-        "client_id": cid, "redirect_uri": redirect, "response_type": "code", "state": state,
-        "scope": SCOPE, "access_type": "offline", "prompt": "consent"})
-    print("\nOpening Google sign-in. Pick the account that owns the Plug Store Drive folder.\n"
-          "If Google warns the app is unverified: Advanced -> Go to ... (it is your own app).\n" + url)
+    if interactive:
+        url = google_url()
+        print("\nOpening Google sign-in. Pick the account that owns the Plug Store Drive folder.\n"
+              "If Google warns the app is unverified: Advanced -> Go to ... (it is your own app).\n" + url)
+    else:
+        url = redirect
+        print(f"Opening {url} in your browser: paste the client ID + secret there, then sign in to Google as "
+              f"the folder owner.\nIf Google warns the app is unverified: Advanced -> Go to ... (your own app).",
+              flush=True)
     webbrowser.open(url)
+    srv.timeout = 900
     while "code" not in got and "error" not in got:
         srv.handle_request()
+    cid, csecret = creds.get("cid", ""), creds.get("csecret", "")
     if got.get("state", [""])[0] != state or "code" not in got:
         sys.exit(f"Google sign-in did not finish: {got.get('error')}")
     tok = post_form("https://oauth2.googleapis.com/token", {
