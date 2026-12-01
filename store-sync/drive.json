@@ -1,0 +1,7 @@
+{
+  "_note": "Google Drive folder the owner drops Core files into (owner account). Read with DRIVE_REFRESH_TOKEN (drive.readonly) via the YT_CLIENT_ID/SECRET OAuth client. Set up: python3 store-sync/drive_token.py",
+  "root": "1CGSsU-P88uzEgmkVkMYH8bar8U08rNmW",
+  "pricelists": "1qKAy8K3Jzlq5IoLumCxK_JhBa_TeKJQZ",
+  "discounts": "10W5T8rfeXg1WnUCpHpjoCjBIzoVUmpRb",
+  "posters": "1UeoJzfSdOytp9B6vmrUkli6h0yleFlfN"
+}

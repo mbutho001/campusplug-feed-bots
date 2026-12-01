@@ -64,6 +64,9 @@ DAILY = {
     # Plug Store <- Core Group (Apple): price list, products, availability, 15 % Plug Deals by season, front card, feed promos.
     "store-sync":       ("06:20", "20:00", None, STORE, [[PY, "run.py", "sync"]], 40),
     "store-check":      ("13:20", "21:00", None, STORE, [[PY, "run.py", "check"]], 25),
+    # Owner's Google Drive inbox (price list, discounts, posters), Mondays and Thursdays.
+    "store-drive-mon":  ("07:10", "20:00", 0, STORE, [[PY, "run.py", "drive"]], 45),
+    "store-drive-thu":  ("07:10", "20:00", 3, STORE, [[PY, "run.py", "drive"]], 45),
 }
 
 # name: (first hour, last hour, minimum minutes between runs, cwd, command, timeout minutes)
@@ -77,6 +80,8 @@ REPEAT = {
     "channel-post": (7, 23, 0, OPP, [PY, "scripts/channel_post.py"], 20),
     # Posts every due item of today's campaign plan once per platform.
     "campaign-post": (7, 23, 0, CAMP, [PY, "run.py", "post"], 30),
+    # Plug Store deal / new-product / poster posts queued by store-sync -> FB Page, Instagram, Threads.
+    "store-social": (7, 21, 0, STORE, [PY, "run.py", "social"], 15),
 }
 
 # Manual-only jobs (run with --only): token checks that post nothing.
@@ -89,6 +94,8 @@ MANUAL = {
     "campaign-dry": (CAMP, [PY, "run.py", "post", "--dry-run"], 5),
     "store-dry": (STORE, [PY, "run.py", "sync", "--dry-run"], 30),
     "store-rebuild": (STORE, [PY, "run.py", "sync", "--force-build"], 40),
+    "store-drive": (STORE, [PY, "run.py", "drive"], 45),
+    "store-drive-dry": (STORE, [PY, "run.py", "drive", "--dry-run"], 45),
     # Catch-up: post today's poll items whatever the time (e.g. after a missed 10:00 slot).
     "campaign-polls-now": (CAMP, [PY, "run.py", "post", "--force", "poll-app", "poll-threads"], 10),
     # Upload the last 7 days' Shorts that never reached YouTube (rebuilt as they were that day).
@@ -98,7 +105,7 @@ MANUAL = {
 
 # Each job logs where its cron line used to (logs/<job>.log), so the logs read the same.
 LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign-collect": "campaign",
-            "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign",
+            "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign",
             "opp-collect": "run", "opp-digest": "digest", "user-stats": "run", "social-radar": "cron", "opp-publish": "app_publish", "meta-post": "meta_post", "channel-post": "channel_post", "stories-now": "meta_post", "tiktok-now": "channel_post", "yt-backfill": "channel_post", "publish": "publish", "scout": "scout",
             "report-daily": "report", "report-weekly": "report"}
 

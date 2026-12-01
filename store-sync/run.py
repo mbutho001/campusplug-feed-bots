@@ -46,7 +46,9 @@ import requests
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import core  # noqa: E402
+import drive  # noqa: E402
 import hero  # noqa: E402
+import social  # noqa: E402
 from seasons import season_for  # noqa: E402
 
 SAST = ZoneInfo("Africa/Johannesburg")
@@ -56,8 +58,24 @@ XLSX = STATE_DIR / "pricelist.xlsx"
 CACHE = STATE_DIR / "core_cache.json"
 SNAPS = STATE_DIR / "prices"
 LOGS = ROOT / "logs"
-REGULAR_MARKUP = 20.0
-DEAL_MARKUP = 15.0
+MARKUP = json.loads((ROOT / "markup.json").read_text())
+
+
+def _clamp(m: float) -> float:
+    return max(float(MARKUP["min"]), min(float(MARKUP["max"]), float(m)))
+
+
+def regular_markup(ptype: str) -> float:
+    """Regular markup % on Core RRP incl. VAT for a product type (markup.json, clamped 16..22)."""
+    return _clamp(MARKUP["regular"].get(ptype, MARKUP["default"]))
+
+
+DEAL_MARKUP = _clamp(MARKUP["deal"])
+MARKUP_SIG = json.dumps({"r": MARKUP["regular"], "d": MARKUP["default"], "deal": MARKUP["deal"]}, sort_keys=True)
+
+
+def item_type(it: dict) -> str:
+    return core.category(it["section"], core.group_key(it)[0])[0]
 TOP = 40
 FEATURED = 8
 MIN_MARGIN = 0.05
@@ -121,7 +139,7 @@ def dget(s: str | None) -> dt.date | None:
 # --------------------------------------------------------------------------- price list discovery
 
 def list_date(url: str) -> dt.date | None:
-    m = re.search(r"/(\d{8})_ARP_Price_list", url or "")
+    m = re.search(r"(20\d{6})[_\- ]*ARP[_\- ]*Price[_\- ]*list", url or "", re.I)
     return dt.datetime.strptime(m.group(1), "%Y%m%d").date() if m else None
 
 
@@ -132,8 +150,11 @@ def probe_cdn(since: dt.date, today: dt.date) -> str | None:
     while d >= start:
         month = d.strftime("%B")
         for camp in CAMPAIGNS:
-            for name in (f"{d:%Y%m%d}_ARP_Price_list_{camp}{month}_{d.year}.xlsx",
-                         f"{d:%Y%m%d}_ARP_Price_list_{camp}{d.year}.xlsx"):
+            names = [f"{d:%Y%m%d}_ARP_Price_list_{camp}{month}_{d.year}.xlsx",
+                     f"{d:%Y%m%d}_ARP_Price_list_{camp}{d.year}.xlsx"]
+            if not camp:
+                names += [f"{d:%Y%m%d}_-_ARP_Pricelist.xlsx", f"{d:%Y%m%d}_ARP_Pricelist.xlsx"]
+            for name in names:
                 try:
                     r = requests.head(f"{CDN}/{name}", timeout=15, headers=core.UA)
                 except requests.RequestException:
@@ -144,10 +165,10 @@ def probe_cdn(since: dt.date, today: dt.date) -> str | None:
     return None
 
 
-def discover(st: dict, today: dt.date, probe: bool) -> str | None:
+def discover(st: dict, today: dt.date, probe: bool, force: bool = False) -> str | None:
     """Returns a NEWER price list URL than the current one, or None."""
     cur = st.get("pricelist_url")
-    cur_d = list_date(cur) or dt.date(2000, 1, 1)
+    cur_d = list_date(cur) or dget(st.get("pricelist_date")) or dt.date(2000, 1, 1)
     cands = []
     f = STATE_DIR / "pricelist_url.txt"
     if f.exists() and f.read_text().strip():
@@ -155,7 +176,7 @@ def discover(st: dict, today: dt.date, probe: bool) -> str | None:
     page = core.find_pricelist_url(None)
     if page:
         cands.append(page)
-    if probe and st.get("last_probe") != today.isoformat():
+    if probe and (force or st.get("last_probe") != today.isoformat()):
         st["last_probe"] = today.isoformat()
         hit = probe_cdn(cur_d, today)
         if hit:
@@ -166,9 +187,9 @@ def discover(st: dict, today: dt.date, probe: bool) -> str | None:
     return None
 
 
-def load_list(url: str) -> bool:
+def load_list(url: str, path: Path | None = None) -> bool:
     try:
-        p = core.download(url)
+        p = path or core.download(url)
         items, eff = core.parse_pricelist(p)
     except Exception as ex:
         log(f"price list {url} unusable: {ex}")
@@ -218,9 +239,103 @@ def ptype_of(p: dict) -> str:
     return p.get("product_type") or "Accessories"
 
 
+def _poster(st: dict, handles: list[str]) -> tuple[str, dict] | None:
+    for h in handles:
+        for pid, pz in sorted(st.get("posters", {}).items(), key=lambda x: x[1].get("seen", ""), reverse=True):
+            if pz.get("handle") == h and (STATE_DIR / pz["file"]).exists():
+                return pid, pz
+    return None
+
+
+def poster_for(st: dict, handles: list[str]) -> str | None:
+    """Public URL of the newest Drive poster for one of these products (Posters folder is link-shared)."""
+    hit = _poster(st, handles)
+    return drive.public_image_url(hit[0]) if hit else None
+
+
+def poster_file(st: dict, handles: list[str]) -> str | None:
+    hit = _poster(st, handles)
+    return hit[1]["file"] if hit else None
+
+
+# --------------------------------------------------------------------------- Drive inbox (Mon + Thu)
+
+def drive_inbox(dry: bool) -> dict:
+    """Reads the owner's Drive folder: newest price list, discount sheets, new posters."""
+    st = load_state()
+    out = {"notes": [], "alerts": [], "posters": []}
+    try:
+        lists = [f for f in drive.files("pricelists") if drive.is_sheet(f)]
+        discs = drive.files("discounts")
+        posters = drive.files("posters")
+    except drive.DriveOff as ex:
+        log(f"Drive inbox off: {ex}")
+        out["alerts"].append(f"Drive inbox not connected: {ex}")
+        return out
+    log(f"Drive: {len(lists)} price lists, {len(discs)} discount files, {len(posters)} posters")
+    tmp = STATE_DIR / "drive"
+    # price list: the newest sheet in 1 - Price lists (or a full ARP list dropped in Discounts)
+    cands = lists + [f for f in discs if drive.is_sheet(f)]
+    cands.sort(key=lambda f: f["modifiedTime"], reverse=True)
+    for f in cands:
+        if drive.sig(f) == st.get("drive_pricelist"):
+            break
+        path = drive.download(f, tmp / f"list-{f['id']}.xlsx")
+        try:
+            n = len(core.parse_pricelist(path)[0])
+        except Exception:
+            n = 0
+        if n >= 200:
+            name = f["name"] if f["name"].lower().endswith(".xlsx") else f["name"] + ".xlsx"
+            out["pricelist"] = (name, path, dt.date.fromisoformat(f["modifiedTime"][:10]))
+            out["pricelist_sig"] = drive.sig(f)
+            break
+        if f in lists:
+            out["alerts"].append(f"'{f['name']}' in 1 - Price lists is not a Core ARP price list ({n} SKUs read).")
+            out["pricelist_sig"] = None
+    # discounts: re-read when any discount file changed (all files merged; newest wins per SKU)
+    dsig = ",".join(sorted(drive.sig(f) for f in discs))
+    if dsig != st.get("drive_disc_sig"):
+        base = out["pricelist"][1] if out.get("pricelist") else XLSX
+        rrp = {i["sku"]: i["rrp_incl"] for i in core.parse_pricelist(base)[0]} if base.exists() else {}
+        merged = {}
+        for f in sorted(discs, key=lambda f: f["modifiedTime"]):
+            if not drive.is_sheet(f):
+                out["alerts"].append(f"Discount file '{f['name']}' is a {f['mimeType']}: I can only read "
+                                     f".xlsx/.csv/Google Sheets. Ask Claude (plug-store-owner skill) to load it.")
+                continue
+            if out.get("pricelist_sig") == drive.sig(f):
+                continue   # it is the price list itself
+            path = drive.download(f, tmp / f"disc-{f['id']}.xlsx")
+            try:
+                found, note = drive.parse_discounts(path, rrp, Path(f["name"]).stem)
+            except Exception as ex:
+                found, note = {}, f"{f['name']}: unreadable ({ex})"
+            merged.update(found)
+            out["notes" if found else "alerts"].append("Discounts " + note)
+        st["discounts"] = merged
+        st["drive_disc_sig"] = dsig
+    # posters: download new ones and attach them to a product by file name
+    st.setdefault("posters", {})
+    rows = None
+    for f in posters:
+        if f["mimeType"] not in drive.IMAGE_EXT or f["id"] in st["posters"]:
+            continue
+        if rows is None:
+            rows = rpc(env(), "store_sync_state", {})
+        rel = f"posters/{f['id']}{drive.IMAGE_EXT[f['mimeType']]}"
+        drive.download(f, STATE_DIR / rel)
+        st["posters"][f["id"]] = {"file": rel, "name": f["name"], "handle": drive.match_poster(f["name"], rows),
+                                  "seen": dt.date.today().isoformat()}
+        out["posters"].append(f["id"])
+    out["patch"] = {k: st[k] for k in ("discounts", "drive_disc_sig", "posters") if k in st}
+    return out
+
+
 # --------------------------------------------------------------------------- main job
 
-def run(mode: str, dry: bool, force_build: bool):
+def run(mode: str, dry: bool, force_build: bool, inbox: dict | None = None):
+    """inbox (Drive mode): {"pricelist": (name, path, date) | None, "notes": [...], "posters": [...]}"""
     today = dt.datetime.now(SAST).date()
     st = load_state()
     st.setdefault("listed_since", {})
@@ -228,12 +343,30 @@ def run(mode: str, dry: bool, force_build: bool):
     st.setdefault("deal_history", {})
     alerts, changes = [], []
     e = env()
+    inbox = inbox or {}
+    st.update(inbox.get("patch", {}))
+    changes += inbox.get("notes", [])
+    alerts += inbox.get("alerts", [])
 
-    # 1. price list
-    new_url = discover(st, today, probe=(mode == "sync")) if mode == "sync" else None
+    # 1. price list (Drive inbox first, then Core's page / CDN)
     new_list = False
+    if inbox.get("pricelist"):
+        name, path, fdate = inbox["pricelist"]
+        if load_list(f"drive:{name}", path):
+            st["pricelist_url"] = f"drive:{name}"
+            st["pricelist_date"] = (list_date(name) or fdate).isoformat()
+            st["pricelist_seen"] = today.isoformat()
+            st["drive_pricelist"] = inbox["pricelist_sig"]
+            new_list = True
+            changes.append(f"New price list from Drive: {name}")
+        else:
+            alerts.append(f"Drive price list '{name}' could not be read as a Core ARP list (needs 200+ SKUs with "
+                          f"SKU / name / status / wholesale excl. / RRP incl. columns). Store left on the previous list.")
+            st["drive_pricelist"] = inbox["pricelist_sig"]
+    new_url = discover(st, today, probe=(mode == "sync"), force=force_build) if mode == "sync" and not new_list else None
     if new_url and load_list(new_url):
         st["pricelist_url"] = new_url
+        st["pricelist_date"] = (list_date(new_url) or today).isoformat()
         st["pricelist_seen"] = today.isoformat()
         new_list = True
         changes.append(f"New Core price list: {new_url.split('/')[-1].split('?')[0]}")
@@ -242,6 +375,38 @@ def run(mode: str, dry: bool, force_build: bool):
         raise SystemExit("no price list in state/ yet: put a link in state/pricelist_url.txt")
     items, effective = core.parse_pricelist(XLSX)
     promo_start, promo_end, promo_name = core.promo_window(XLSX)
+    # Core discounts dropped in Drive: promo RRP replaces the RRP while the discount runs
+    disc_live = []
+    for it in items:
+        d = st.get("discounts", {}).get(it["sku"])
+        if not d:
+            continue
+        start, end = dget(d.get("start") or None), dget(d.get("end") or None)
+        if (start and today < start) or (end and today > end):
+            continue
+        if d["promo_rrp"] < it["rrp_incl"]:
+            it["regular_rrp"] = it["rrp_incl"]
+            it["rrp_incl"], it["promo"], it["_drive_promo"] = d["promo_rrp"], True, True
+            disc_live.append(it["sku"])
+    if disc_live:
+        log(f"Drive discounts live on {len(disc_live)} SKUs")
+    disc_sig = ",".join(sorted(disc_live))
+    if disc_sig != st.get("disc_sig"):
+        force_build = force_build or bool(st.get("disc_sig") is not None or disc_live)
+        st["disc_sig"] = disc_sig
+    # markup change: rebuild, end running deals (their was-price must be a price really charged), restart the 7-day clock
+    if st.get("markup_sig") != MARKUP_SIG:
+        if st.get("markup_sig"):
+            changes.append(f"Markup changed to {MARKUP['regular']} (deal {DEAL_MARKUP:g} %): prices rebuilt, running deals ended")
+            st["markup_since"] = today.isoformat()
+            st["end_deals_now"] = True
+        else:
+            st["markup_since"] = today.isoformat()
+            st["end_deals_now"] = True
+            changes.append(f"Markup set per category {MARKUP['regular']}, Plug Deals at {DEAL_MARKUP:g} % "
+                           f"(range {MARKUP['min']}-{MARKUP['max']} %): prices rebuilt, running deals ended")
+        st["markup_sig"] = MARKUP_SIG
+        force_build = True
     by_sku = {i["sku"]: i for i in items}
     cat, ranks = catalogue(force=(mode == "sync"))
 
@@ -255,7 +420,7 @@ def run(mode: str, dry: bool, force_build: bool):
     if snaps:
         prev = json.loads(snaps[-1].read_text()).get("sell_cents", {})
     if build_due:
-        products, report = core.build(items, cat, ranks, REGULAR_MARKUP, TOP, prev, promo_end, promo_name)
+        products, report = core.build(items, cat, ranks, regular_markup, TOP, prev, promo_end, promo_name)
         log(f"build: {len(products)} products")
         old_handles = {r["handle"] for r in active_core}
         new_handles = [p["handle"] for p in products if p["handle"] not in old_handles]
@@ -276,7 +441,7 @@ def run(mode: str, dry: bool, force_build: bool):
                                 {"handle": "accessories", "sort": 50}]}})
             SNAPS.mkdir(parents=True, exist_ok=True)
             (SNAPS / f"{today}.json").write_text(json.dumps({"pricelist_url": st.get("pricelist_url"), "effective": effective,
-                "sell_cents": {i["sku"]: core.sell_cents(i["rrp_incl"], REGULAR_MARKUP) for i in items}}))
+                "sell_cents": {i["sku"]: core.sell_cents(i["rrp_incl"], regular_markup(item_type(i))) for i in items}}))
         st["last_build"] = today.isoformat()
         for h in new_handles:
             st["listed_since"][h] = today.isoformat()
@@ -287,6 +452,11 @@ def run(mode: str, dry: bool, force_build: bool):
         if fresh and not dry:
             p = fresh[0]
             lo = min(v["price_cents"] for v in p["variants"])
+            social.queue(st, f"landed-{p['handle']}", feed_time(today, 12, 30),
+                         poster_file(st, [p["handle"]]) or (p["images"] or [None])[0],
+                         f"Just landed in the Plug Store: {p['title']} 🍎\n\nFrom {rand(lo)}. Official South African stock "
+                         f"from Core, Apple's authorised distributor, with Apple's 1-year warranty.\n\n"
+                         f"Campus Plug app → Market → Plug Store. Free app: campusplug.club")
             rpc(e, "store_sync_apply", {"p_actor": "store-sync", "p_payload": {"feed_posts": [{
                 "dedupe_key": f"landed-{p['handle']}", "post_at": feed_time(today, 9, 30), "product_handle": p["handle"],
                 "image_url": (p["images"] or [None])[0],
@@ -312,7 +482,7 @@ def run(mode: str, dry: bool, force_build: bool):
                 want, why = False, "EOL"
             elif c and not c.get("available", True):
                 want, why = False, "out of stock at Core"
-            elif it["promo"] and promo_end and today > promo_end:
+            elif it["promo"] and not it.get("_drive_promo") and promo_end and today > promo_end:
                 want, why = False, f"{promo_name} promo ended {promo_end}"
             if it and c.get("price"):
                 core_cost = c["price"] * 100
@@ -334,35 +504,42 @@ def run(mode: str, dry: bool, force_build: bool):
                       f"probably out. Margin guard is on. Send the new Download link.")
         st["drift_alert"] = today.isoformat()
 
-    # 4. deals (15 % markup) driven by the season
+    # 4. Plug Deals (deal markup, was-price = regular price) driven by the season
     season = season_for(today)
     deals = st["deals"]
     row_by = {r["handle"]: r for r in rows}
 
-    def var_prices(r, markup):
+    def var_prices(r, deal: bool):
         out = []
         for v in r["variants"]:
             it = by_sku.get((v.get("sku") or "").upper())
             if it:
-                reg = core.sell_cents(it["rrp_incl"], REGULAR_MARKUP)
-                out.append({"sku": v["sku"], "price_cents": core.sell_cents(it["rrp_incl"], markup) if markup != REGULAR_MARKUP else reg,
-                            "compare_at_cents": reg if markup != REGULAR_MARKUP else None})
+                reg = core.sell_cents(it["rrp_incl"], regular_markup(ptype_of(r)))
+                if deal:
+                    dp = core.sell_cents(it["rrp_incl"], DEAL_MARKUP)
+                    if dp >= reg:
+                        continue
+                    out.append({"sku": v["sku"], "price_cents": dp, "compare_at_cents": reg})
+                else:
+                    out.append({"sku": v["sku"], "price_cents": reg, "compare_at_cents": None})
         return out
 
     ended = []
     for h, d in list(deals.items()):
         r = row_by.get(h)
-        if today > dget(d["end"]) or not r or r["status"] != "active":
+        if today > dget(d["end"]) or not r or r["status"] != "active" or st.get("end_deals_now"):
             ended.append(h)
             st["deal_history"][h] = today.isoformat()
             del deals[h]
             if r:
                 u = updates.setdefault(h, {"handle": h, "variants": []})
-                u["variants"] = merge_variants(u["variants"], var_prices(r, REGULAR_MARKUP))
+                u["variants"] = merge_variants(u["variants"], var_prices(r, False))
                 u["remove_tags"] = ["plug-deal"]
     if ended:
         changes.append("Plug Deals ended: " + ", ".join(ended))
-        st["last_round_end"] = today.isoformat()
+        if not st.get("end_deals_now"):
+            st["last_round_end"] = today.isoformat()
+    st.pop("end_deals_now", None)
 
     started = []
     gap_ok = (today - (dget(st.get("last_round_end")) or dt.date(2000, 1, 1))).days >= season["gap_days"]
@@ -372,11 +549,11 @@ def run(mode: str, dry: bool, force_build: bool):
         for r in rows:
             if r["status"] != "active" or not any(v["is_active"] for v in r["variants"]):
                 continue
-            listed = dget(st["listed_since"].get(r["handle"])) or today
+            listed = max(dget(st["listed_since"].get(r["handle"])) or today, dget(st.get("markup_since")) or dt.date(2000, 1, 1))
             last = dget(st["deal_history"].get(r["handle"]))
             if (today - listed).days < DEAL_MIN_LISTED_DAYS or (last and (today - last).days < DEAL_COOLDOWN_DAYS):
                 continue
-            if not var_prices(r, DEAL_MARKUP):
+            if not var_prices(r, True):
                 continue
             w = season["focus"].get(ptype_of(r), 0.6) / math.log((r.get("sort") or 50) + 2)
             if "core-promo" in (r.get("tags") or []):
@@ -402,7 +579,7 @@ def run(mode: str, dry: bool, force_build: bool):
         r = row_by.get(h)
         if r:
             u = updates.setdefault(h, {"handle": h, "variants": []})
-            u["variants"] = merge_variants(u["variants"], var_prices(r, DEAL_MARKUP))
+            u["variants"] = merge_variants(u["variants"], var_prices(r, True))
             u["add_tags"] = ["plug-deal"]
 
     feed = []
@@ -410,13 +587,18 @@ def run(mode: str, dry: bool, force_build: bool):
         end = dget(deals[started[0]["handle"]]["end"])
         lines = []
         for r in started:
-            vp = var_prices(r, DEAL_MARKUP)
+            vp = var_prices(r, True)
             lo = min(vp, key=lambda x: x["price_cents"])
             lines.append(f"• {r['title']}: {rand(lo['price_cents'])} (was {rand(lo['compare_at_cents'])})")
         kick = ""
         if st.get("season_seen") != season["name"]:
             kick = season["kickoff"] + "\n\n"
-        cover = (started[0].get("images") or [None])[0]
+        cover = poster_for(st, [r["handle"] for r in started]) or (started[0].get("images") or [None])[0]
+        social.queue(st, f"deals-{today}", feed_time(today, 17, 30), poster_file(st, [r["handle"] for r in started]) or
+                     (started[0].get("images") or [None])[0],
+                     f"🔥 New Plug Deals on Apple, until {end.day} {end:%b}:\n\n" + "\n".join(lines) +
+                     "\n\nOfficial South African stock from Core, Apple's authorised distributor, with Apple's 1-year "
+                     "warranty. Shop in the Campus Plug app → Market → Plug Store → Plug Deals. Free app: campusplug.club")
         feed.append({"dedupe_key": f"deals-{today}", "post_at": feed_time(today, 17, 30), "product_handle": "plug-deals",
                      "image_url": cover,
                      "content": f"{kick}🔥 New Plug Deals, until {end.day} {end:%b}:\n\n" + "\n".join(lines) +
@@ -427,6 +609,26 @@ def run(mode: str, dry: bool, force_build: bool):
                      "product_handle": "apple", "content": season["kickoff"] + "\n\nMarket → Plug Store.",
                      "image_url": None})
     st["season_seen"] = season["name"]
+
+    # Drive posters: one feed + social post per new poster (max 2 a day), with the product's live price
+    for pid in inbox.get("posters", [])[:2]:
+        pz = st["posters"][pid]
+        r = row_by.get(pz.get("handle") or "")
+        if r and r["status"] == "active":
+            vp = var_prices(r, r["handle"] in deals) or var_prices(r, False)
+            lo = min(vp, key=lambda x: x["price_cents"])
+            was = f" (was {rand(lo['compare_at_cents'])})" if lo.get("compare_at_cents") else ""
+            text = (f"{r['title']} 🍎 now in the Plug Store from {rand(lo['price_cents'])}{was}.\n\nOfficial South African "
+                    f"stock from Core, Apple's authorised distributor, with Apple's 1-year warranty.")
+        else:
+            text = ("Apple in the Plug Store 🍎 iPhone, MacBook, iPad, AirPods and more: official South African stock "
+                    "from Core, Apple's authorised distributor, with Apple's 1-year warranty.")
+        slot = feed_time(today, 12, 30) if not feed else feed_time(today, 15, 0)
+        feed.append({"dedupe_key": f"poster-{pid}", "post_at": slot, "product_handle": (r or {}).get("handle") or "apple",
+                     "image_url": drive.public_image_url(pid), "content": text + "\n\nMarket → Plug Store."})
+        social.queue(st, f"poster-{pid}", slot, pz["file"], text + "\n\nCampus Plug app → Market → Plug Store. "
+                     "Free app: campusplug.club")
+        changes.append(f"Poster '{pz['name']}' → feed + socials ({(r or {}).get('title') or 'general Apple post'})")
 
     # 5. front card (laptop / phone / tablet), weekly or after a rebuild or when a slot product is hidden
     hero_payload = []
@@ -495,7 +697,8 @@ def mail(season, deals, changes, alerts):
     if alerts:
         body += ["ACTION NEEDED"] + [f"- {a}" for a in alerts] + [""]
     body += ["Changes"] + [f"- {c}" for c in changes[:60]]
-    body += ["", "Live Plug Deals (15 % markup, was-price = regular 20 % price)"]
+    body += ["", f"Markup on Core RRP incl. VAT: {MARKUP['regular']} (range {MARKUP['min']}-{MARKUP['max']} %)",
+             f"Live Plug Deals ({DEAL_MARKUP:g} % markup, was-price = the regular price)"]
     body += [f"- {h} until {d['end']}" for h, d in sorted(deals.items())]
     msg.set_content("\n".join(body))
     try:
@@ -514,7 +717,7 @@ def status():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["sync", "check", "status"])
+    ap.add_argument("mode", choices=["sync", "check", "status", "drive", "social"])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force-build", action="store_true")
     a = ap.parse_args()
@@ -524,6 +727,22 @@ def main():
         log("PAUSE file present: skipped")
         return
     try:
+        if a.mode == "social":
+            st = load_state()
+            fails = social.post_due(st, STATE_DIR, log, a.dry_run)
+            if not a.dry_run:
+                save_state(st)
+            if fails:
+                raise SystemExit(1)
+            return
+        if a.mode == "drive":
+            inbox = drive_inbox(a.dry_run)
+            try:
+                run("sync", a.dry_run, a.force_build or bool(inbox.get("pricelist")), inbox)
+            finally:
+                import shutil
+                shutil.rmtree(STATE_DIR / "drive", ignore_errors=True)
+            return
         run(a.mode, a.dry_run, a.force_build)
     except Exception:
         log("FAILED\n" + traceback.format_exc())

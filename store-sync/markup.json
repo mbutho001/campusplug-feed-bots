@@ -1,0 +1,15 @@
+{
+  "_note": "Plug Store markup on Core's latest RRP incl. VAT (promo RRP while a Core promo/discount runs). Every value is clamped to min..max. Plug Deal price = RRP x (1 + deal/100), shown with the regular price as the was-price.",
+  "min": 16,
+  "max": 22,
+  "regular": {
+    "iPhone": 18,
+    "Mac": 18,
+    "iPad": 19,
+    "Apple Watch": 20,
+    "Audio": 20,
+    "Accessories": 22
+  },
+  "default": 20,
+  "deal": 16
+}
