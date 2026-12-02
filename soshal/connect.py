@@ -38,11 +38,15 @@ channel_token.set_secret = set_secret
 meta_token.PAGE_NAME = "So-Shal"
 meta_token.PAGE_ID = "61597044812563"
 META_APP_ID = "4115329085440375"   # Campus Plug Publisher (public id, not a secret)
+THREADS_APP_ID = "954020454164381"  # its Threads app id (Use cases -> Threads API -> Settings)
 
 _input = input
 
 
 def _prefilled(prompt=""):
+    if prompt.strip().startswith("Threads App ID"):
+        print(f"{prompt}{THREADS_APP_ID}  (Campus Plug Publisher - Threads)")
+        return THREADS_APP_ID
     if prompt.strip().startswith("App ID"):
         print(f"{prompt}{META_APP_ID}  (Campus Plug Publisher)")
         return META_APP_ID
@@ -99,6 +103,19 @@ def _say(*a, **k):
 channel_token.print = _say
 
 
+def threads_checked():
+    """Save the Threads token only when it belongs to @soshalapp."""
+    held = {}
+    meta_token.set_secret = lambda n, v: held.__setitem__(n, v)
+    meta_token.threads()
+    tok = held["THREADS_TOKEN"]
+    me = meta_token.get("https://graph.threads.net/v1.0/me", {"fields": "username", "access_token": tok})
+    if (me.get("username") or "").lower() != "soshalapp":
+        sys.exit(f"That token is @{me.get('username')}, not @soshalapp - nothing saved. In the User Token "
+                 "Generator pick soshalapp (accept its tester invite in the Threads app first) and run again.")
+    set_secret("THREADS_TOKEN", tok)
+
+
 def tiktok_checked():
     """Campus Plug's helper saves without checking the account: buffer, verify it is @soshalapp, then save."""
     import json as _json
@@ -126,6 +143,6 @@ def tiktok_checked():
 if __name__ == "__main__":
     which = " ".join(sys.argv[1:]).strip().lower() or input(
         "Which? facebook, threads, x, tiktok or youtube: ").strip().lower()
-    {"facebook": meta_token.facebook, "instagram": meta_token.facebook, "threads": meta_token.threads,
+    {"facebook": meta_token.facebook, "instagram": meta_token.facebook, "threads": threads_checked,
      "x": x_pin, "tiktok": tiktok_checked, "youtube": channel_token.youtube}.get(
         which, lambda: sys.exit(f"Didn't understand {which!r}"))()
