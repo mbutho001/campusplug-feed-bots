@@ -36,9 +36,12 @@ def load(p, default):
         return default
 
 
+SKIP = set()
+
+
 def items_for(q, go_live, day):
     n = (day - date.fromisoformat(go_live)).days
-    return [i for i in q["posts"] if i["day"] == n]
+    return [i for i in q["posts"] if i["day"] == n and i["platform"] not in SKIP]
 
 
 def row(i, st):
@@ -93,6 +96,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     cfg = load(HERE / "config.json", {})
+    SKIP.update(cfg.get("skip_platforms", []))
     if not a.dry_run and not (cfg.get("live") and cfg.get("go_live")):
         print("so-shal campaign not live - no report")
         return 0

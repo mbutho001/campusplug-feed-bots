@@ -223,7 +223,8 @@ def run(dry):
         print("so-shal autopost paused (state/PAUSE)")
         return 0
     now, done = datetime.now(SAST), load(POSTED, {})
-    due = [i for i in q["posts"] if i["id"] not in done
+    skip = set(cfg.get("skip_platforms", []))
+    due = [i for i in q["posts"] if i["id"] not in done and i["platform"] not in skip
            and when(i, cfg["go_live"]) <= now < when(i, cfg["go_live"]) + timedelta(hours=GRACE_HOURS)]
     if not due:
         print("so-shal: nothing due")

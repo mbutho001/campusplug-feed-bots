@@ -38,4 +38,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
-        run: python3 soshal/post.py --check --quick | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          python3 soshal/post.py --check --quick | tee -a "$GITHUB_STEP_SUMMARY"
+          # Dress rehearsal: upload containers for day-0 media, never publish.
+          python3 soshal/preflight.py | tee -a "$GITHUB_STEP_SUMMARY"

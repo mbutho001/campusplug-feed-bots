@@ -1,4 +1,8 @@
 {
   "live": false,
-  "go_live": null
+  "go_live": null,
+  "skip_platforms": [
+    "x",
+    "youtube"
+  ]
 }
