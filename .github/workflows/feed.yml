@@ -110,6 +110,20 @@ jobs:
           LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}
+          # So-Shal launch campaign (soshal/post.py). Unset = that So-Shal platform off.
+          SOSHAL_META_PAGE_TOKEN: ${{ secrets.SOSHAL_META_PAGE_TOKEN }}
+          SOSHAL_THREADS_TOKEN: ${{ secrets.SOSHAL_THREADS_TOKEN }}
+          SOSHAL_X_API_KEY: ${{ secrets.SOSHAL_X_API_KEY }}
+          SOSHAL_X_API_SECRET: ${{ secrets.SOSHAL_X_API_SECRET }}
+          SOSHAL_X_ACCESS_TOKEN: ${{ secrets.SOSHAL_X_ACCESS_TOKEN }}
+          SOSHAL_X_ACCESS_SECRET: ${{ secrets.SOSHAL_X_ACCESS_SECRET }}
+          SOSHAL_WA_CHANNEL: ${{ secrets.SOSHAL_WA_CHANNEL }}
+          SOSHAL_TIKTOK_CLIENT_KEY: ${{ secrets.SOSHAL_TIKTOK_CLIENT_KEY }}
+          SOSHAL_TIKTOK_CLIENT_SECRET: ${{ secrets.SOSHAL_TIKTOK_CLIENT_SECRET }}
+          SOSHAL_TIKTOK_REFRESH_TOKEN: ${{ secrets.SOSHAL_TIKTOK_REFRESH_TOKEN }}
+          SOSHAL_YT_CLIENT_ID: ${{ secrets.SOSHAL_YT_CLIENT_ID }}
+          SOSHAL_YT_CLIENT_SECRET: ${{ secrets.SOSHAL_YT_CLIENT_SECRET }}
+          SOSHAL_YT_REFRESH_TOKEN: ${{ secrets.SOSHAL_YT_REFRESH_TOKEN }}
         run: |
           if [ -n "$ONLY" ]; then
             python3 tick.py --only $ONLY
@@ -121,7 +135,7 @@ jobs:
         if: always()
         run: |
           cd .state
-          rm -rf trend-bots opportunities social-radar user-stats campaign store-sync
+          rm -rf trend-bots opportunities social-radar user-stats campaign store-sync soshal
           mkdir -p trend-bots opportunities/out opportunities/state social-radar/state user-stats campaign/out
           cp ../tick-state.json . 2>/dev/null || true
           rsync -a --exclude '*.lock' --exclude 'crontab.backup*' ../trend-bots/state ../trend-bots/logs trend-bots/ 2>/dev/null || true
@@ -144,6 +158,8 @@ jobs:
           # Plug Store sync: price lists, Core costs, deal history (private, state repo only).
           mkdir -p store-sync && rsync -a --exclude 'PAUSE.example' ../store-sync/state ../store-sync/logs store-sync/ 2>/dev/null || true
           rsync -a ../opportunities/logs opportunities/ 2>/dev/null || true
+          # So-Shal autopost: what has been posted + its rotated Threads/TikTok tokens.
+          mkdir -p soshal && rsync -a ../soshal/state ../soshal/logs soshal/ 2>/dev/null || true
           # Only the listing JSON the opportunity bots post from, last 30 days (by the date in the name;
           # file mtimes are reset by every checkout).
           cutoff=$(date -d '30 days ago' +%F)

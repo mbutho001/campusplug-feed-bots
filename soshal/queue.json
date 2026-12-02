@@ -1,0 +1,361 @@
+{
+  "note": "Built by build_week.py. Day 0 = go-live (config.json go_live).",
+  "posts": [
+    {
+      "id": "d0-x-0730",
+      "day": 0,
+      "time": "07:30",
+      "platform": "x",
+      "text": "Plans die in the group chat. Be the one who makes it happen.\n\nSo-Shal is live on Google Play: 3 taps to a plan, and when enough people say \"I'm in\", it's on.",
+      "media": [
+        "media/launch-square.png"
+      ]
+    },
+    {
+      "id": "d0-whatsapp-0900",
+      "day": 0,
+      "time": "09:00",
+      "platform": "whatsapp",
+      "text": "*So-Shal is live* 🎉\n\nPlans die in the group chat. Be the one who makes it happen: pick what, when and who, and when enough people say \"I'm in\", it's on.\n\nGet it: so-shal.vercel.app/wa\n\n_Forward this to the friend who always says \"we should do something\"._",
+      "media": [
+        "media/launch-square.png"
+      ]
+    },
+    {
+      "id": "d0-facebook-1230",
+      "day": 0,
+      "time": "12:30",
+      "platform": "facebook",
+      "text": "Plans die in the group chat. Be the one who makes it happen. 🙌\n\nSo-Shal is now on Google Play. Pick what, when and who. When enough people say \"I'm in\", it's on. Runs, padel, braais, quiz nights: whatever your crew keeps \"planning\".\n\nGet So-Shal: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/launch-square.png"
+      ]
+    },
+    {
+      "id": "d0-instagram-1830",
+      "day": 0,
+      "time": "18:30",
+      "platform": "instagram",
+      "text": "Plans die in the group chat. Be the one who makes it happen. 🙌\n\nSo-Shal is live on Google Play. 3 taps: what, when, who. When enough people say \"I'm in\", it's on.\n\nLink in bio. #SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/launch-portrait.png"
+      ]
+    },
+    {
+      "id": "d0-threads-2030",
+      "day": 0,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "Be honest: how many plans has your group chat killed this year? 😅\n\nWe built So-Shal so the plan actually happens. It's live on Google Play today.",
+      "media": [
+        "media/launch-portrait.png"
+      ]
+    },
+    {
+      "id": "d1-x-0730",
+      "day": 1,
+      "time": "07:30",
+      "platform": "x",
+      "text": "3 taps to a plan: what, when, who.\n\nEach step comes pre-filled, so the hardest part is pressing post.",
+      "media": [
+        "media/taps-square.png"
+      ]
+    },
+    {
+      "id": "d1-facebook-1230",
+      "day": 1,
+      "time": "12:30",
+      "platform": "facebook",
+      "text": "How So-Shal works, part 1: three taps to a plan.\n\nWhat → when → who. Each step comes pre-filled, so making a plan takes less time than asking \"who's keen?\".\n\nGet So-Shal: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/taps-square.png"
+      ]
+    },
+    {
+      "id": "d1-instagram-1830",
+      "day": 1,
+      "time": "18:30",
+      "platform": "instagram",
+      "text": "3 taps to a plan. What, when, who. 👇\n\nSave this for the next time your crew says \"we should do something\".\n\nLink in bio. #SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/taps-portrait.png"
+      ]
+    },
+    {
+      "id": "d1-threads-2030",
+      "day": 1,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "What's the one plan your crew keeps saying \"next week\" about?",
+      "media": [
+        "media/taps-portrait.png"
+      ]
+    },
+    {
+      "id": "d2-x-0730",
+      "day": 2,
+      "time": "07:30",
+      "platform": "x",
+      "text": "Set a minimum. When enough people say \"I'm in\", it's on.\n\nNo more 5am alarm for a run nobody shows up to.",
+      "media": [
+        "media/itson-square.png"
+      ]
+    },
+    {
+      "id": "d2-facebook-1230",
+      "day": 2,
+      "time": "12:30",
+      "platform": "facebook",
+      "text": "Every plan on So-Shal has a minimum. When enough people say \"I'm in\", it's on, and everyone gets told. Not enough? No awkward cancel. Maybe is always fine.\n\nGet So-Shal: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/itson-square.png"
+      ]
+    },
+    {
+      "id": "d2-instagram-1830",
+      "day": 2,
+      "time": "18:30",
+      "platform": "instagram",
+      "text": "When enough say \"I'm in\", it's on. ✅\n\nSet the minimum, share the plan, watch it fill up.\n\nLink in bio. #SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/itson-portrait.png"
+      ]
+    },
+    {
+      "id": "d2-threads-2030",
+      "day": 2,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "Minimum for a five-a-side that actually happens: 10. What's yours for a braai?",
+      "media": [
+        "media/itson-portrait.png"
+      ]
+    },
+    {
+      "id": "d3-x-0730",
+      "day": 3,
+      "time": "07:30",
+      "platform": "x",
+      "text": "\"We should do something this weekend\"\n→ 47 messages\n→ nothing\n\nSound familiar?",
+      "media": [
+        "media/grave-square.png"
+      ]
+    },
+    {
+      "id": "d3-facebook-1230",
+      "day": 3,
+      "time": "12:30",
+      "platform": "facebook",
+      "text": "Tag the group chat this happens in. 😂\n\nOn So-Shal, the plan has a time, a place and a minimum. When enough say \"I'm in\", it's on.\n\nGet So-Shal: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/grave-square.png"
+      ]
+    },
+    {
+      "id": "d3-instagram-1830",
+      "day": 3,
+      "time": "18:30",
+      "platform": "instagram",
+      "text": "Tag the group chat that needs this. 😂\n\nLink in bio. #SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/grave-portrait.png"
+      ]
+    },
+    {
+      "id": "d3-threads-2030",
+      "day": 3,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "What's the most useless group chat you're in? 😅",
+      "media": [
+        "media/grave-portrait.png"
+      ]
+    },
+    {
+      "id": "d4-x-0730",
+      "day": 4,
+      "time": "07:30",
+      "platform": "x",
+      "text": "Same plan. Two endings.\n\nOne dies in the group chat. One happens. Be the connector.",
+      "media": [
+        "media/v1-square.png"
+      ]
+    },
+    {
+      "id": "d4-whatsapp-0900",
+      "day": 4,
+      "time": "09:00",
+      "platform": "whatsapp",
+      "text": "*Weekend plan drop* 🗓️\n\nStop asking \"who's keen?\". Post the plan, set the minimum, and when enough say \"I'm in\", it's on.\n\nGet So-Shal: so-shal.vercel.app/wa",
+      "media": [
+        "media/v1-square.png"
+      ]
+    },
+    {
+      "id": "d4-facebook-1230",
+      "day": 4,
+      "time": "12:30",
+      "platform": "facebook",
+      "text": "Same plan, two endings. 🎬\n\nOne dies in the group chat. The other takes 3 taps and ends with \"It's on\".\n\nGet So-Shal: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "assets/video/V1.mp4"
+      ]
+    },
+    {
+      "id": "d4-youtube-1700",
+      "day": 4,
+      "time": "17:00",
+      "platform": "youtube",
+      "text": "So-Shal: plans that actually happen. Pick what, when and who, and when enough people say \"I'm in\", it's on.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "assets/video/V1.mp4"
+      ],
+      "title": "The group chat that died vs the plan that happened #Shorts",
+      "tags": [
+        "So-Shal",
+        "group plans",
+        "South Africa",
+        "BeTheConnector",
+        "social app"
+      ]
+    },
+    {
+      "id": "d4-instagram-1830",
+      "day": 4,
+      "time": "18:30",
+      "platform": "instagram",
+      "text": "Same plan. Two endings. Which one is your crew? 👀\n\nLink in bio. #SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "assets/video/V1.mp4"
+      ]
+    },
+    {
+      "id": "d4-tiktok-1930",
+      "day": 4,
+      "time": "19:30",
+      "platform": "tiktok",
+      "text": "POV: your group chat vs a plan with a minimum 👀 Which one is your crew? Link in bio. Save this 📌 #SoShal #BeTheConnector #FindYourTribe #fyp #SouthAfrica",
+      "media": [
+        "assets/video/V1.mp4"
+      ]
+    },
+    {
+      "id": "d4-threads-2030",
+      "day": 4,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "Friday question: what are you actually doing this weekend? 👇",
+      "media": [
+        "media/v1-portrait.png"
+      ]
+    },
+    {
+      "id": "d5-facebook-0930",
+      "day": 5,
+      "time": "09:30",
+      "platform": "facebook",
+      "text": "Every crew has one. 🙌 The lunch host: the long table, the extra chair, the \"bring a friend\".\n\nTag yours and say thanks. #BeTheConnector\n\nGet So-Shal: so-shal.vercel.app/fb",
+      "media": [
+        "media/salute-square.png"
+      ]
+    },
+    {
+      "id": "d5-x-1000",
+      "day": 5,
+      "time": "10:00",
+      "platform": "x",
+      "text": "Salute to the lunch host: the long table, the extra chair, the \"bring a friend\".\n\nTag the one in your crew. #BeTheConnector",
+      "media": [
+        "media/salute-square.png"
+      ]
+    },
+    {
+      "id": "d5-instagram-1000",
+      "day": 5,
+      "time": "10:00",
+      "platform": "instagram",
+      "text": "Salute to the lunch host 🥂 Tag the one who actually organises it.\n\nLink in bio. #SoShal #BeTheConnector",
+      "media": [
+        "assets/video/V7.mp4"
+      ]
+    },
+    {
+      "id": "d5-tiktok-1100",
+      "day": 5,
+      "time": "11:00",
+      "platform": "tiktok",
+      "text": "To the one who actually organised this 🥂 Tag your lunch host. #BeTheConnector #SoShal #fyp #SouthAfrica",
+      "media": [
+        "assets/video/V7.mp4"
+      ]
+    },
+    {
+      "id": "d5-youtube-1700",
+      "day": 5,
+      "time": "17:00",
+      "platform": "youtube",
+      "text": "So-Shal: plans that actually happen. Pick what, when and who, and when enough people say \"I'm in\", it's on.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "assets/video/V7.mp4"
+      ],
+      "title": "Salute to the lunch host #BeTheConnector #Shorts",
+      "tags": [
+        "So-Shal",
+        "group plans",
+        "South Africa",
+        "BeTheConnector",
+        "social app"
+      ]
+    },
+    {
+      "id": "d5-threads-2030",
+      "day": 5,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "Who's the connector in your crew, and what's the best plan they ever made happen?",
+      "media": [
+        "media/salute-portrait.png"
+      ]
+    },
+    {
+      "id": "d6-facebook-0930",
+      "day": 6,
+      "time": "09:30",
+      "platform": "facebook",
+      "text": "Plan for next week: sunrise hike, padel round-robin or a braai in the park? Tell us in the comments 👇\n\nThen post it on So-Shal: so-shal.vercel.app/fb",
+      "media": [
+        "media/sunday-square.png"
+      ]
+    },
+    {
+      "id": "d6-x-1000",
+      "day": 6,
+      "time": "10:00",
+      "platform": "x",
+      "text": "Sunday question: what's the one plan your group chat never makes happen?",
+      "media": [
+        "media/sunday-square.png"
+      ]
+    },
+    {
+      "id": "d6-instagram-1000",
+      "day": 6,
+      "time": "10:00",
+      "platform": "instagram",
+      "text": "Next week's plan: hike, padel or braai? Comment below 👇\n\nLink in bio. #SoShal #BeTheConnector #FindYourTribe",
+      "media": [
+        "media/sunday-portrait.png"
+      ]
+    },
+    {
+      "id": "d6-threads-2030",
+      "day": 6,
+      "time": "20:30",
+      "platform": "threads",
+      "text": "Same time next week? What are you planning?",
+      "media": [
+        "media/sunday-portrait.png"
+      ]
+    }
+  ]
+}

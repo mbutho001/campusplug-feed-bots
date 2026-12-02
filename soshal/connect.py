@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Connect So-Shal's accounts to the autopost: you run this, values are typed hidden and go
+straight into GitHub secrets (SOSHAL_*). Nothing is printed or written to disk.
+
+    python3 soshal/connect.py facebook   # Page token for the So-Shal Page (+ its Instagram)
+    python3 soshal/connect.py threads    # Threads token for @soshalapp
+    python3 soshal/connect.py x          # signs @soshalapp into the X app with a PIN
+    python3 soshal/connect.py tiktok     # TikTok: log in as @soshalapp on the consent page
+    python3 soshal/connect.py youtube    # Google: pick the So-Shal channel (soshal.qconnec@gmail.com)
+
+The Meta / TikTok / Google / X apps can be the Campus Plug ones: only the account tokens differ.
+Each step prints which account it connected, so a wrong login is caught straight away.
+"""
+import getpass
+import secrets
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "opportunities" / "scripts"))
+import channel_token  # noqa: E402
+import meta_token  # noqa: E402
+
+REPO = "mbutho001/campusplug-feed-bots"
+
+
+def set_secret(name, value):
+    name = name if name.startswith("SOSHAL_") else f"SOSHAL_{name}"
+    subprocess.run(["gh", "secret", "set", name, "-R", REPO], input=value.encode(), check=True)
+    print(f"{name} saved to {REPO}")
+
+
+meta_token.set_secret = set_secret
+channel_token.set_secret = set_secret
+meta_token.PAGE_NAME = "So-Shal"
+meta_token.PAGE_ID = "61597044812563"
+
+
+def x_pin():
+    """OAuth 1.0a PIN flow: the app's consumer keys + @soshalapp's approval -> its access token."""
+    ck = getpass.getpass("X app API Key (consumer key) (hidden): ").strip()
+    cs = getpass.getpass("X app API Key Secret (hidden): ").strip()
+
+    def signed(url, extra, token="", token_secret=""):
+        import base64
+        import hashlib
+        import hmac
+        params = {"oauth_consumer_key": ck, "oauth_nonce": secrets.token_hex(16),
+                  "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": str(int(time.time())),
+                  "oauth_version": "1.0", **extra}
+        if token:
+            params["oauth_token"] = token
+        q = lambda s: urllib.parse.quote(str(s), safe="")  # noqa: E731
+        base = "&".join(["POST", q(url), q("&".join(f"{q(k)}={q(v)}" for k, v in sorted(params.items())))])
+        sig = base64.b64encode(hmac.new(f"{q(cs)}&{q(token_secret)}".encode(), base.encode(), hashlib.sha1).digest())
+        params["oauth_signature"] = sig.decode()
+        auth = "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in params.items() if k.startswith("oauth_"))
+        req = urllib.request.Request(url, data=b"", method="POST", headers={"Authorization": auth})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return dict(urllib.parse.parse_qsl(r.read().decode()))
+
+    rt = signed("https://api.x.com/oauth/request_token", {"oauth_callback": "oob"})
+    print("\n1. Make sure x.com is logged in as @soshalapp\n2. Open: "
+          f"https://api.x.com/oauth/authorize?oauth_token={rt['oauth_token']}\n3. Authorize, copy the PIN")
+    pin = input("PIN: ").strip()
+    at = signed("https://api.x.com/oauth/access_token", {"oauth_verifier": pin},
+                rt["oauth_token"], rt["oauth_token_secret"])
+    print(f"X: connected @{at.get('screen_name')}")
+    if at.get("screen_name", "").lower() != "soshalapp":
+        sys.exit("That is not @soshalapp - log x.com into @soshalapp and run again")
+    set_secret("X_API_KEY", ck)
+    set_secret("X_API_SECRET", cs)
+    set_secret("X_ACCESS_TOKEN", at["oauth_token"])
+    set_secret("X_ACCESS_SECRET", at["oauth_token_secret"])
+
+
+if __name__ == "__main__":
+    which = " ".join(sys.argv[1:]).strip().lower() or input(
+        "Which? facebook, threads, x, tiktok or youtube: ").strip().lower()
+    {"facebook": meta_token.facebook, "instagram": meta_token.facebook, "threads": meta_token.threads,
+     "x": x_pin, "tiktok": channel_token.tiktok, "youtube": channel_token.youtube}.get(
+        which, lambda: sys.exit(f"Didn't understand {which!r}"))()

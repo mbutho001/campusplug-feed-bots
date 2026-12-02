@@ -35,6 +35,7 @@ RADAR = ROOT / "social-radar"
 STATS = ROOT / "user-stats"
 CAMP = ROOT / "campaign"
 STORE = ROOT / "store-sync"
+SOSHAL = ROOT / "soshal"
 STATE = ROOT / "tick-state.json"
 
 PY = sys.executable
@@ -82,6 +83,8 @@ REPEAT = {
     "campaign-post": (7, 23, 0, CAMP, [PY, "run.py", "post"], 30),
     # Plug Store deal / new-product / poster posts queued by store-sync -> FB Page, Instagram, Threads.
     "store-social": (7, 21, 0, STORE, [PY, "run.py", "social"], 15),
+    # So-Shal launch campaign (soshal/queue.json): off until soshal/config.json is live with a go_live date.
+    "soshal-post": (6, 23, 0, SOSHAL, [PY, "post.py"], 30),
 }
 
 # Manual-only jobs (run with --only): token checks that post nothing.
@@ -100,6 +103,8 @@ MANUAL = {
     "campaign-polls-now": (CAMP, [PY, "run.py", "post", "--force", "poll-app", "poll-threads"], 10),
     # Upload the last 7 days' Shorts that never reached YouTube (rebuilt as they were that day).
     "yt-backfill": (OPP, [PY, "scripts/yt_backfill.py"], 90),
+    "soshal-check": (SOSHAL, [PY, "post.py", "--check"], 5),
+    "soshal-dry": (SOSHAL, [PY, "post.py", "--dry-run"], 5),
     "tiktok-now": (OPP, [PY, "scripts/channel_post.py", "--only", "tiktok", "--force"], 20),  # re-render today's Short after a failure
 }
 
@@ -107,7 +112,8 @@ MANUAL = {
 LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign-collect": "campaign",
             "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign",
             "opp-collect": "run", "opp-digest": "digest", "user-stats": "run", "social-radar": "cron", "opp-publish": "app_publish", "meta-post": "meta_post", "channel-post": "channel_post", "stories-now": "meta_post", "tiktok-now": "channel_post", "yt-backfill": "channel_post", "publish": "publish", "scout": "scout",
-            "report-daily": "report", "report-weekly": "report"}
+            "report-daily": "report", "report-weekly": "report",
+            "soshal-post": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal"}
 
 
 def hm(text):
