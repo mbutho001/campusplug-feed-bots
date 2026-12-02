@@ -38,12 +38,16 @@ channel_token.set_secret = set_secret
 meta_token.PAGE_NAME = "So-Shal"
 meta_token.PAGE_ID = "61597044812563"
 META_APP_ID = "4115329085440375"   # Campus Plug Publisher (public id, not a secret)
-THREADS_APP_ID = "954020454164381"  # its Threads app id (Use cases -> Threads API -> Settings)
+THREADS_APP_ID = "954020454164381"
+YT_CLIENT_ID = "504459451511-mjquudgav49u9ietcfg87e8n3m8r8lv3.apps.googleusercontent.com"  # "Campus Plug feed bot" (public id)  # its Threads app id (Use cases -> Threads API -> Settings)
 
 _input = input
 
 
 def _prefilled(prompt=""):
+    if prompt.strip().startswith("OAuth client ID"):
+        print(f"{prompt}{YT_CLIENT_ID}  (Campus Plug feed bot)")
+        return YT_CLIENT_ID
     if prompt.strip().startswith("Threads App ID"):
         print(f"{prompt}{THREADS_APP_ID}  (Campus Plug Publisher - Threads)")
         return THREADS_APP_ID
@@ -116,6 +120,35 @@ def threads_checked():
     set_secret("THREADS_TOKEN", tok)
 
 
+SOSHAL_YT_CHANNEL = "UC6zp87fy2gylNw3iF7e-20w"   # So-Shal @soshalapp, owned by soshal.qconnec@gmail.com
+
+
+def youtube_checked():
+    """Lessons from Campus Plug: sign in as the channel OWNER (wrong Google account = 'no channel'), and check
+    the channel by id before saving. The Google client can be Campus Plug's (consent screen In production)."""
+    import json as _json
+    held = {}
+    channel_token.set_secret = lambda n, v: held.__setitem__(n, v)
+    channel_token.print = lambda *a, **k: print(*(str(x).replace(
+        "Choose the Campus Plug channel when asked.",
+        "Sign in as soshal.qconnec@gmail.com and choose the So-Shal channel. Tick EVERY box on the consent screen.")
+        for x in a), **k)
+    channel_token.youtube()
+    tok = channel_token.post_form("https://oauth2.googleapis.com/token", {
+        "client_id": held["YT_CLIENT_ID"], "client_secret": held["YT_CLIENT_SECRET"],
+        "refresh_token": held["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                 headers={"Authorization": f"Bearer {tok['access_token']}"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        chans = {c["id"]: c["snippet"]["title"] for c in _json.loads(r.read()).get("items", [])}
+    print("This login reaches:", ", ".join(f"{t} ({i})" for i, t in chans.items()) or "no channel")
+    if SOSHAL_YT_CHANNEL not in chans:
+        sys.exit("That is not the So-Shal channel - nothing saved. Sign in as soshal.qconnec@gmail.com, pick So-Shal, run again.")
+    for n in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        set_secret(n, held[n])
+    print("Note: uploads stay PRIVATE until Google audits the API project (the nightly report says so).")
+
+
 def tiktok_checked():
     """Campus Plug's helper saves without checking the account: buffer, verify it is @soshalapp, then save."""
     import json as _json
@@ -144,5 +177,5 @@ if __name__ == "__main__":
     which = " ".join(sys.argv[1:]).strip().lower() or input(
         "Which? facebook, threads, x, tiktok or youtube: ").strip().lower()
     {"facebook": meta_token.facebook, "instagram": meta_token.facebook, "threads": threads_checked,
-     "x": x_pin, "tiktok": tiktok_checked, "youtube": channel_token.youtube}.get(
+     "x": x_pin, "tiktok": tiktok_checked, "youtube": youtube_checked}.get(
         which, lambda: sys.exit(f"Didn't understand {which!r}"))()
