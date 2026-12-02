@@ -12,6 +12,16 @@
       ]
     },
     {
+      "id": "d0-igstory-0800",
+      "day": 0,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/launch-story.png"
+      ]
+    },
+    {
       "id": "d0-whatsapp-0900",
       "day": 0,
       "time": "09:00",
@@ -30,6 +40,14 @@
       "media": [
         "media/launch-square.png"
       ]
+    },
+    {
+      "id": "d0-x-1730",
+      "day": 0,
+      "time": "17:30",
+      "platform": "x",
+      "text": "Launch day question: what's the plan your crew has \"postponed\" the most times?",
+      "media": []
     },
     {
       "id": "d0-instagram-1830",
@@ -62,6 +80,16 @@
       ]
     },
     {
+      "id": "d1-igstory-0800",
+      "day": 1,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/taps-story.png"
+      ]
+    },
+    {
       "id": "d1-facebook-1230",
       "day": 1,
       "time": "12:30",
@@ -70,6 +98,14 @@
       "media": [
         "media/taps-square.png"
       ]
+    },
+    {
+      "id": "d1-x-1730",
+      "day": 1,
+      "time": "17:30",
+      "platform": "x",
+      "text": "Pre-filled plans: pick a template, tweak the time, share. That's it.",
+      "media": []
     },
     {
       "id": "d1-instagram-1830",
@@ -102,6 +138,16 @@
       ]
     },
     {
+      "id": "d2-igstory-0800",
+      "day": 2,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/itson-story.png"
+      ]
+    },
+    {
       "id": "d2-facebook-1230",
       "day": 2,
       "time": "12:30",
@@ -110,6 +156,14 @@
       "media": [
         "media/itson-square.png"
       ]
+    },
+    {
+      "id": "d2-x-1730",
+      "day": 2,
+      "time": "17:30",
+      "platform": "x",
+      "text": "Maybe is always fine on So-Shal. Nobody gets guilt-tripped for not knowing yet.",
+      "media": []
     },
     {
       "id": "d2-instagram-1830",
@@ -142,6 +196,16 @@
       ]
     },
     {
+      "id": "d3-igstory-0800",
+      "day": 3,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/grave-story.png"
+      ]
+    },
+    {
       "id": "d3-facebook-1230",
       "day": 3,
       "time": "12:30",
@@ -150,6 +214,14 @@
       "media": [
         "media/grave-square.png"
       ]
+    },
+    {
+      "id": "d3-x-1730",
+      "day": 3,
+      "time": "17:30",
+      "platform": "x",
+      "text": "The group chat isn't the problem. A plan with no time, no place and no minimum is.",
+      "media": []
     },
     {
       "id": "d3-instagram-1830",
@@ -179,6 +251,16 @@
       "text": "Same plan. Two endings.\n\nOne dies in the group chat. One happens. Be the connector.",
       "media": [
         "media/v1-square.png"
+      ]
+    },
+    {
+      "id": "d4-igstory-0800",
+      "day": 4,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/v1-story.png"
       ]
     },
     {
@@ -220,6 +302,14 @@
       ]
     },
     {
+      "id": "d4-x-1730",
+      "day": 4,
+      "time": "17:30",
+      "platform": "x",
+      "text": "Friday rule: if it doesn't have a time, it's not a plan. Be the connector.",
+      "media": []
+    },
+    {
       "id": "d4-instagram-1830",
       "day": 4,
       "time": "18:30",
@@ -247,6 +337,16 @@
       "text": "Friday question: what are you actually doing this weekend? 👇",
       "media": [
         "media/v1-portrait.png"
+      ]
+    },
+    {
+      "id": "d5-igstory-0800",
+      "day": 5,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/salute-story.png"
       ]
     },
     {
@@ -308,6 +408,14 @@
       ]
     },
     {
+      "id": "d5-x-1730",
+      "day": 5,
+      "time": "17:30",
+      "platform": "x",
+      "text": "Every crew has a connector. Tag yours. #BeTheConnector",
+      "media": []
+    },
+    {
       "id": "d5-threads-2030",
       "day": 5,
       "time": "20:30",
@@ -315,6 +423,16 @@
       "text": "Who's the connector in your crew, and what's the best plan they ever made happen?",
       "media": [
         "media/salute-portrait.png"
+      ]
+    },
+    {
+      "id": "d6-igstory-0800",
+      "day": 6,
+      "time": "08:00",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/sunday-story.png"
       ]
     },
     {
@@ -346,6 +464,14 @@
       "media": [
         "media/sunday-portrait.png"
       ]
+    },
+    {
+      "id": "d6-x-1730",
+      "day": 6,
+      "time": "17:30",
+      "platform": "x",
+      "text": "Sunday reset: one plan for next week. Just one. What is it?",
+      "media": []
     },
     {
       "id": "d6-threads-2030",

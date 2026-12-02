@@ -1,0 +1,41 @@
+# So-Shal quick connection check: which accounts each SOSHAL_* secret reaches.
+# Its own concurrency group, so it never waits behind (or replaces) the 10-minute feed tick.
+# Stateless: no state repo, nothing posted, nothing saved. WhatsApp and TikTok are skipped here
+# (a second linked-device session / a rotating refresh token must stay with the feed tick);
+# the full check is: gh workflow run feed.yml -f only="soshal-check".
+name: soshal-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: soshal-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check So-Shal connections
+        env:
+          TZ: Africa/Johannesburg
+          SOSHAL_META_PAGE_TOKEN: ${{ secrets.SOSHAL_META_PAGE_TOKEN }}
+          SOSHAL_THREADS_TOKEN: ${{ secrets.SOSHAL_THREADS_TOKEN }}
+          SOSHAL_X_API_KEY: ${{ secrets.SOSHAL_X_API_KEY }}
+          SOSHAL_X_API_SECRET: ${{ secrets.SOSHAL_X_API_SECRET }}
+          SOSHAL_X_ACCESS_TOKEN: ${{ secrets.SOSHAL_X_ACCESS_TOKEN }}
+          SOSHAL_X_ACCESS_SECRET: ${{ secrets.SOSHAL_X_ACCESS_SECRET }}
+          SOSHAL_TIKTOK_REFRESH_TOKEN: ${{ secrets.SOSHAL_TIKTOK_REFRESH_TOKEN }}
+          SOSHAL_YT_CLIENT_ID: ${{ secrets.SOSHAL_YT_CLIENT_ID }}
+          SOSHAL_YT_CLIENT_SECRET: ${{ secrets.SOSHAL_YT_CLIENT_SECRET }}
+          SOSHAL_YT_REFRESH_TOKEN: ${{ secrets.SOSHAL_YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+        run: python3 soshal/post.py --check --quick | tee -a "$GITHUB_STEP_SUMMARY"

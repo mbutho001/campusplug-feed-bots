@@ -7,7 +7,8 @@ Shally the speech-bubble mascot. Three layouts:
     screen  headline + a real app screen in a phone frame, CTA bar
     chat    a dead group chat (the "group chat graveyard" joke), punchline, CTA bar
 
-Sizes: square 1080x1080 (X, WhatsApp, Facebook), portrait 1080x1350 (Instagram, Threads).
+Sizes: square 1080x1080 (X, WhatsApp, Facebook), portrait 1080x1350 (Instagram, Threads),
+story 1080x1920 (Instagram Story; text kept clear of the top/bottom 250px UI zones).
 No emoji in the art: the runner has no colour emoji font.
 """
 from pathlib import Path
@@ -17,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
 NIGHT, VIOLET, LILAC, WHITE, SOFT = "#120B2E", "#7C3AED", "#C4B5FD", "#FFFFFF", "#9D93C7"
-SIZES = {"square": (1080, 1080), "portrait": (1080, 1350)}
+SIZES = {"square": (1080, 1080), "portrait": (1080, 1350), "story": (1080, 1920)}
 CTA = "so-shal.vercel.app/get"
 
 
@@ -83,8 +84,8 @@ def kicker(d, x, y, text):
     return y + 58
 
 
-def cta_bar(img, d, w, h, line="Be the connector."):
-    y = h - 130
+def cta_bar(img, d, w, h, line="Be the connector.", lift=0):
+    y = h - 130 - lift
     d.rounded_rectangle((60, y, w - 60, y + 86), 43, fill=WHITE)
     fb = font("head", 40)
     d.text((100, y + 20), line, font=fb, fill=NIGHT)
@@ -99,23 +100,24 @@ def text_card(head, body="", kick="", size="square", out=None):
     w, h = SIZES[size]
     img = background(w, h)
     d = ImageDraw.Draw(img)
-    y = 90
+    tall = size != "square"
+    y = 300 if size == "story" else 90
     if kick:
         y = kicker(d, 72, y, kick) + 40
-    fh, lines = fit(d, head, "head", w - 144, 5 if size == "portrait" else 4, 118)
+    fh, lines = fit(d, head, "head", w - 144, 5 if tall else 4, 118)
     lh = int(fh.size * 1.08)
     for ln in lines:
         d.text((72, y), ln, font=fh, fill=WHITE)
         y += lh
     if body:
         y += 30
-        fb, blines = fit(d, body, "body", w - 144 - (260 if size == "square" else 0), 5, 44, 32)
+        fb, blines = fit(d, body, "body", w - 144 - (0 if tall else 260), 5, 44, 32)
         for ln in blines:
             d.text((72, y), ln, font=fb, fill=LILAC)
             y += int(fb.size * 1.35)
-    m = mascot(300 if size == "portrait" else 250)
-    img.paste(m, (w - m.width - 50, h - m.height - 170), m)
-    cta_bar(img, d, w, h)
+    m = mascot(300 if tall else 250)
+    img.paste(m, (w - m.width - 50, h - m.height - (420 if size == "story" else 170)), m)
+    cta_bar(img, d, w, h, lift=280 if size == "story" else 0)
     img.save(out)
     return out
 
@@ -138,27 +140,29 @@ def screen_card(head, screen, body="", kick="", size="portrait", out=None):
     w, h = SIZES[size]
     img = background(w, h)
     d = ImageDraw.Draw(img)
-    y = 80
+    tall = size != "square"
+    y = 280 if size == "story" else 80
     if kick:
         y = kicker(d, 72, y, kick) + 34
-    text_w = w - 144 if size == "portrait" else 520
-    fh, lines = fit(d, head, "head", text_w, 3 if size == "portrait" else 5, 92, 48)
+    text_w = w - 144 if tall else 520
+    fh, lines = fit(d, head, "head", text_w, 3 if tall else 5, 92, 48)
     for ln in lines:
         d.text((72, y), ln, font=fh, fill=WHITE)
         y += int(fh.size * 1.08)
     if body:
         y += 18
-        fb, blines = fit(d, body, "body", text_w, 3 if size == "portrait" else 6, 38, 30)
+        fb, blines = fit(d, body, "body", text_w, 3 if tall else 6, 38, 30)
         for ln in blines:
             d.text((72, y), ln, font=fb, fill=LILAC)
             y += int(fb.size * 1.35)
-    if size == "portrait":
-        ph = phone(ASSETS / "screens" / screen, h - y - 230)
+    lift = 280 if size == "story" else 0
+    if tall:
+        ph = phone(ASSETS / "screens" / screen, h - y - 230 - lift)
         img.paste(ph, ((w - ph.width) // 2, y + 40), ph)
     else:
         ph = phone(ASSETS / "screens" / screen, h - 230)
         img.paste(ph, (w - ph.width - 70, 60), ph)
-    cta_bar(img, d, w, h)
+    cta_bar(img, d, w, h, lift=lift)
     img.save(out)
     return out
 
@@ -168,10 +172,12 @@ def chat_card(messages, punch, size="square", out=None):
     w, h = SIZES[size]
     img = background(w, h)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((60, 60, w - 60, 150), 30, fill="#1E1446")
-    d.text((100, 82), "Weekend plans", font=font("head", 44), fill=WHITE)
-    d.text((w - 330, 92), "12 members", font=font("body", 30), fill=SOFT)
-    y, fb, fs = 180, font("body", 32), font("bold", 24)
+    top = 280 if size == "story" else 60
+    lift = 280 if size == "story" else 0
+    d.rounded_rectangle((60, top, w - 60, top + 90), 30, fill="#1E1446")
+    d.text((100, top + 22), "Weekend plans", font=font("head", 44), fill=WHITE)
+    d.text((w - 330, top + 32), "12 members", font=font("body", 30), fill=SOFT)
+    y, fb, fs = top + 120, font("body", 32), font("bold", 24)
     for who, text in messages:
         if not who:
             tw = d.textlength(text, font=fs)
@@ -187,10 +193,10 @@ def chat_card(messages, punch, size="square", out=None):
             d.text((110, y + 44 + 44 * i), l, font=fb, fill=WHITE)
         y += bh + 16
     fp, plines = fit(d, punch, "head", w - 144, 2, 64, 44)
-    y = max(y + 10, h - 160 - len(plines) * int(fp.size * 1.1))
+    y = max(y + 10, h - 160 - lift - len(plines) * int(fp.size * 1.1))
     for ln in plines:
         d.text((72, y), ln, font=fp, fill=WHITE)
         y += int(fp.size * 1.1)
-    cta_bar(img, d, w, h, "Make it happen.")
+    cta_bar(img, d, w, h, "Make it happen.", lift=lift)
     img.save(out)
     return out

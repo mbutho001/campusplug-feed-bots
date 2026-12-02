@@ -37,6 +37,21 @@ meta_token.set_secret = set_secret
 channel_token.set_secret = set_secret
 meta_token.PAGE_NAME = "So-Shal"
 meta_token.PAGE_ID = "61597044812563"
+META_APP_ID = "4115329085440375"   # Campus Plug Publisher (public id, not a secret)
+
+_input = input
+
+
+def _prefilled(prompt=""):
+    if prompt.strip().startswith("App ID"):
+        print(f"{prompt}{META_APP_ID}  (Campus Plug Publisher)")
+        return META_APP_ID
+    return _input(prompt)
+
+
+meta_token.input = _prefilled
+import builtins  # noqa: E402
+builtins.input = _prefilled
 
 
 def x_pin():

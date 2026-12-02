@@ -137,6 +137,18 @@ DAYS = [
 
 PORTRAIT = {"instagram", "threads"}
 
+# Second X post of the day (plan: 07:30 + 17:30). Text only, no link: X charges $0.20 a post with a URL.
+X_EVENING = [
+    "Launch day question: what's the plan your crew has \"postponed\" the most times?",
+    "Pre-filled plans: pick a template, tweak the time, share. That's it.",
+    "Maybe is always fine on So-Shal. Nobody gets guilt-tripped for not knowing yet.",
+    "The group chat isn't the problem. A plan with no time, no place and no minimum is.",
+    "Friday rule: if it doesn't have a time, it's not a plan. Be the connector.",
+    "Every crew has a connector. Tag yours. #BeTheConnector",
+    "Sunday reset: one plan for next week. Just one. What is it?",
+]
+STORY_TIME = "08:00"      # plan: Instagram Story daily morning slot
+
 
 def card_file(name, size):
     return MEDIA / f"{name}-{size}.png"
@@ -146,7 +158,7 @@ def make_cards():
     MEDIA.mkdir(exist_ok=True)
     for day in DAYS:
         for name, layout, kw in day["cards"]:
-            for size in ("square", "portrait"):
+            for size in ("square", "portrait", "story"):
                 out = card_file(name, size)
                 if layout == "text":
                     render.text_card(size=size, out=out, **kw)
@@ -174,6 +186,14 @@ def build():
                                 f"people say \"I'm in\", it's on.\n\nGet it: https://{LINK['youtube']}\n\n{TAGS}")
                 item["tags"] = ["So-Shal", "group plans", "South Africa", "BeTheConnector", "social app"]
             posts.append(item)
+    for n, day in enumerate(DAYS):
+        card = day["cards"][0][0]
+        posts.append({"id": f"d{n}-igstory-{STORY_TIME.replace(':', '')}", "day": n, "time": STORY_TIME,
+                      "platform": "igstory", "text": "",
+                      "media": [str(card_file(card, "story").relative_to(HERE))]})
+        if n < len(X_EVENING):
+            posts.append({"id": f"d{n}-x-1730", "day": n, "time": "17:30", "platform": "x",
+                          "text": X_EVENING[n], "media": []})
     posts.sort(key=lambda p: (p["day"], p["time"]))
     q = {"note": "Built by build_week.py. Day 0 = go-live (config.json go_live).", "posts": posts}
     (HERE / "queue.json").write_text(json.dumps(q, indent=2, ensure_ascii=False) + "\n")

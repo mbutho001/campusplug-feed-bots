@@ -48,6 +48,8 @@ DAILY = {
     # Fliers + today's social posting plan + the daily opportunities mail (was the 06:30 sa-opportunities cron on the home PC).
     "opp-digest":     ("06:30", "21:00", None, OPP, [[PY, "scripts/fliers.py"], [PY, "scripts/social_plan.py"], [PY, "scripts/meta_post.py", "--stage"], [PY, "scripts/shorts.py"], [PY, "scripts/email_digest.py"]], 45),
     "user-stats":     ("07:00", "12:00", None, STATS, [[PY, "stats_email.py"]], 10),
+    # So-Shal campaign report: posted / failed / not posted + TikTok draft captions (only while live).
+    "soshal-digest":  ("21:30", "23:50", None, SOSHAL, [[PY, "digest.py"]], 10),
     "social-radar":   ("12:00", "18:00", None, RADAR, [[PY, "agent.py"]], 55),
     "slot-morning":   ("06:30", "11:00", None, TREND, [TREND_RUN + ["slot", "morning"]], 40),
     "slot-midday":    ("11:30", "15:00", None, TREND, [TREND_RUN + ["slot", "midday"]], 40),
@@ -113,7 +115,7 @@ LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign
             "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign",
             "opp-collect": "run", "opp-digest": "digest", "user-stats": "run", "social-radar": "cron", "opp-publish": "app_publish", "meta-post": "meta_post", "channel-post": "channel_post", "stories-now": "meta_post", "tiktok-now": "channel_post", "yt-backfill": "channel_post", "publish": "publish", "scout": "scout",
             "report-daily": "report", "report-weekly": "report",
-            "soshal-post": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal"}
+            "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal"}
 
 
 def hm(text):

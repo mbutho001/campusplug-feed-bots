@@ -100,7 +100,7 @@ def urls(item):
 
 
 def is_video(item):
-    return item["media"] and item["media"][0].endswith(".mp4")
+    return bool(item["media"]) and item["media"][0].endswith(".mp4")
 
 
 # ---------------------------------------------------------------- per platform
@@ -144,6 +144,16 @@ def post_instagram(item):
     return meta_post.ig_post(ig_id, tok, urls(item), item["text"]), "instagram post"
 
 
+def post_igstory(item):
+    pg = meta_page()
+    if not pg:
+        return None, "SOSHAL_META_PAGE_TOKEN not set - Instagram Story off"
+    tok, _, ig_id = pg
+    if not ig_id:
+        return None, "no Instagram account linked to the So-Shal Page - Instagram Story off"
+    return meta_post.ig_story(ig_id, tok, urls(item)[0]), "instagram story"
+
+
 def post_threads(item):
     tok = meta_post.threads_token()
     if not tok:
@@ -183,7 +193,7 @@ def post_youtube(item):
                                       "tags": item.get("tags", [])}, files(item)[0])
 
 
-POSTERS = {"facebook": post_facebook, "instagram": post_instagram, "threads": post_threads, "x": post_x,
+POSTERS = {"facebook": post_facebook, "instagram": post_instagram, "igstory": post_igstory, "threads": post_threads, "x": post_x,
            "whatsapp": post_whatsapp, "tiktok": post_tiktok, "youtube": post_youtube}
 
 
@@ -239,7 +249,9 @@ def schedule():
         print(f"{at:18} {i['platform']:9} {mark:7} {i['text'][:70]!r}")
 
 
-def check():
+def check(quick=False):
+    """quick: the stateless soshal-check workflow. Skips WhatsApp (its linked-device session must not run
+    beside the main tick) and TikTok (each refresh rotates the token, and that run saves no state)."""
     use_soshal_env()
     lines = []
     try:
@@ -263,12 +275,17 @@ def check():
             lines.append(fn())
         except Exception as exc:  # noqa: BLE001
             lines.append(f"{name}: {exc}")
-    if env("WA_AUTH_KEY") and env("WA_CHANNEL"):
+    if quick:
+        lines.append("WhatsApp: skipped in the quick check (full check: tick job soshal-check)")
+    elif env("WA_AUTH_KEY") and env("WA_CHANNEL"):
         p = subprocess.run(["node", "wa_post.mjs", "--check"], cwd=OPP / "wa", capture_output=True, text=True, timeout=120)
         lines.append("WhatsApp: " + ([l for l in p.stdout.splitlines() if l.startswith("linked")] or [p.stderr[-200:]])[0])
     else:
         lines.append("WhatsApp: WA_AUTH_KEY / SOSHAL_WA_CHANNEL not set")
     try:
+        if quick:
+            raise LookupError("key " + ("set" if env("TIKTOK_REFRESH_TOKEN") else "NOT set") +
+                              " (not refreshed in the quick check: full check: tick job soshal-check)")
         tok = channel_post.tiktok_access()
         lines.append("TikTok: @" + channel_post.tt_call("/post/publish/creator_info/query/", tok, {}).get(
             "creator_username", "?") if tok else "TikTok: SOSHAL_TIKTOK_REFRESH_TOKEN not set")
@@ -292,6 +309,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--schedule", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--quick", action="store_true", help="with --check: skip WhatsApp and TikTok")
     ap.add_argument("--go-live")
     ap.add_argument("--now")
     ap.add_argument("--retry")
@@ -306,7 +324,7 @@ def main():
     if a.schedule:
         return schedule()
     if a.check:
-        return check()
+        return check(a.quick)
     if a.retry:
         done = load(POSTED, {})
         done.pop(a.retry, None)
