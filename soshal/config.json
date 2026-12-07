@@ -1,6 +1,6 @@
 {
-  "live": false,
-  "go_live": null,
+  "live": true,
+  "go_live": "2026-12-08",
   "skip_platforms": [
     "x"
   ]

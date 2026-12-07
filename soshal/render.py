@@ -200,3 +200,59 @@ def chat_card(messages, punch, size="square", out=None):
     cta_bar(img, d, w, h, "Make it happen.", lift=lift)
     img.save(out)
     return out
+
+
+PHOTOS = ASSETS / "photos"
+
+
+def _credit(name):
+    import json
+    try:
+        return json.loads((PHOTOS / "CREDITS.json").read_text()).get(name, {}).get("credit_line", "")
+    except Exception:
+        return ""
+
+
+def photo_card(head, photo, body="", kick="", size="portrait", out=None, focus=0.5):
+    """Full-bleed South African photo, dark fade, headline + body bottom-left, CTA bar.
+    photo = file stem in assets/photos; focus = horizontal crop centre (0 left .. 1 right)."""
+    w, h = SIZES[size]
+    src = Image.open(PHOTOS / f"{photo}.jpg").convert("RGB")
+    s = max(w / src.width, h / src.height)
+    src = src.resize((int(src.width * s) + 1, int(src.height * s) + 1), Image.LANCZOS)
+    x0 = int((src.width - w) * focus)
+    img = src.crop((x0, (src.height - h) // 2, x0 + w, (src.height - h) // 2 + h))
+    # fade to night at the bottom (and a little at the top for the kicker)
+    fade = Image.new("L", (1, h))
+    for y in range(h):
+        t = y / h
+        a = 0 if t < .38 else int(235 * min(1, (t - .38) / .42))
+        if t < .12:
+            a = max(a, int(110 * (1 - t / .12)))
+        fade.putpixel((0, y), a)
+    night = Image.new("RGB", (w, h), NIGHT)
+    img = Image.composite(night, img, fade.resize((w, h)))
+    d = ImageDraw.Draw(img)
+    lift = 280 if size == "story" else 0
+    if kick:
+        kicker(d, 72, 300 if size == "story" else 70, kick)
+    fh, lines = fit(d, head, "head", w - 144, 3, 100 if size != "square" else 88)
+    fb, blines = (fit(d, body, "body", w - 144, 3, 40, 30) if body else (None, []))
+    lh = int(fh.size * 1.06)
+    block = len(lines) * lh + (30 + len(blines) * int(fb.size * 1.35) if blines else 0)
+    y = h - 130 - lift - 50 - block
+    for ln in lines:
+        d.text((72, y), ln, font=fh, fill=WHITE)
+        y += lh
+    if blines:
+        y += 30
+        for ln in blines:
+            d.text((72, y), ln, font=fb, fill=LILAC)
+            y += int(fb.size * 1.35)
+    cta_bar(img, d, w, h, line="Your crew. Real plans.", lift=lift)
+    c = _credit(photo)
+    if c:
+        fc = font("body", 20)
+        d.text((w - 72 - d.textlength(c, font=fc), h - 34 - lift), c, font=fc, fill=SOFT)
+    img.save(out)
+    return out
