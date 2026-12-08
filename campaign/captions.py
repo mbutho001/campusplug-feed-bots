@@ -307,7 +307,7 @@ def guard(text, live):
 def freshen(a, log=print):
     """Optional free-LLM rewrite of the long caption. Falls back to the template on any problem."""
     try:
-        from engine import llm
+        from engine import copy_lint, llm
     except Exception:  # noqa: BLE001
         return a["caption"], "template"
     prompt = (
@@ -318,7 +318,7 @@ def freshen(a, log=print):
         + ("Prizes are NOT live: never say win, won, winner, giveaway, up for grabs or any rand amount. "
            if not a["live"] else "Keep the rules link exactly. ")
         + "Keep the follow handles and the hashtag line exactly. Max 900 characters. "
-        "Return JSON only: {\"caption\": \"...\"}\n\nCaption:\n" + a["caption"])
+        "Return JSON only: {\"caption\": \"...\"}\n\n" + copy_lint.RULES + "\n\nCaption:\n" + a["caption"])
     for provider, model in (("groq", "openai/gpt-oss-120b"), ("gemini", "gemini-flash-latest")):
         if not llm.available(provider):
             continue
@@ -328,10 +328,11 @@ def freshen(a, log=print):
         except Exception as exc:  # noqa: BLE001
             log(f"freshen {provider}: {exc!r}")
             continue
+        out, tells = copy_lint.check(out)
         missing = [k for k in a.get("keep", []) if k.lower() not in out.lower()]
-        if 80 < len(out) <= 1500 and not missing and not guard(out, a["live"]):
+        if 80 < len(out) <= 1500 and not missing and not tells and not guard(out, a["live"]):
             return out, f"{provider}/{model}"
-        log(f"freshen {provider}: rejected ({guard(out, a['live']) or missing or 'length'})")
+        log(f"freshen {provider}: rejected ({guard(out, a['live']) or missing or tells or 'length'})")
     return a["caption"], "template"
 
 

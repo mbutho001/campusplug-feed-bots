@@ -5,7 +5,7 @@ import json
 import time
 from pathlib import Path
 
-from . import fetch, llm
+from . import copy_lint, fetch, llm
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT = ROOT / "prompts" / "verify_and_create.md"
@@ -25,7 +25,7 @@ def _search_note(cfg, entry, cand):
 def _one(cfg, slot, today, cand, log):
     """Returns a story dict (with `_writer`), or None if every free model failed."""
     ev = fetch.evidence(cfg, log, cand["sources"])
-    prompt = (PROMPT.read_text() + f"\n\nToday is {today} (SAST). Slot: {slot}.\n\nCANDIDATE =\n"
+    prompt = (PROMPT.read_text() + "\n\n" + copy_lint.RULES + f"\n\nToday is {today} (SAST). Slot: {slot}.\n\nCANDIDATE =\n"
               + json.dumps({k: cand[k] for k in KEEP}, ensure_ascii=False)
               + "\n\nEVIDENCE (article text fetched from the source URLs) =\n" + json.dumps(ev, ensure_ascii=False))
     conf = cfg["llm"]
@@ -40,6 +40,14 @@ def _one(cfg, slot, today, cand, log):
             log(f"creator: {provider} failed on {cand['cluster_key']}: {str(exc)[:150]}")
             continue
         story["cluster_key"] = cand["cluster_key"]
+        if story.get("decision") == "publish":  # marketingskills AI-tell check on the published text
+            bad = []
+            for k in ("headline", "caption", "body"):
+                if isinstance(story.get(k), str):
+                    story[k], b = copy_lint.check(story[k])
+                    bad += b
+            if bad:
+                story["decision"], story["reject_reason"] = "reject", f"copy lint: {sorted(set(bad))}"
         story["_writer"] = provider
         v = story.setdefault("verification", {})
         if isinstance(v, dict):  # record what was actually read, not what the model says it read

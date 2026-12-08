@@ -22,7 +22,10 @@ summary, as published by the outlet). Another AI model wrote the post; you are c
    claims something is trending or that "students are saying" something without evidence; gives money, grant,
    deadline or health information that is not exactly what an official or credible source says; encourages
    anything dangerous or illegal; or is clickbait / misleading.
-5. A poll must have balanced options and must not be about a tragedy, a crime or a real person's private life.
+5. FAIL if `feed_text` reads as machine-written marketing copy: a contrast reveal ("it's not X, it's Y"), a negation
+   list ("no X, no Y, no Z"), a self-answered question ("The result? ..."), stock or hype phrases ("game-changer",
+   "unlock", "let that sink in"), generic bait endings ("Thoughts?"), or em dashes (marketingskills copywriting rules).
+6. A poll must have balanced options and must not be about a tragedy, a crime or a real person's private life.
 
 Do not rewrite the post. Reply with ONLY this JSON object, no other text:
 

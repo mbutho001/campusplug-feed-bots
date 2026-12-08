@@ -45,7 +45,7 @@ CAROUSEL_MAX = 9
 # Platforms where a caption link is clickable get one; the rest say "link in bio".
 # X is NOT linked on purpose: X API pay-per-use charges $0.20 for a post with a URL vs $0.015 without.
 LINKED = {"facebook", "whatsapp", "linkedin"}
-BIO_LINE = f"📲 {APP_NAME} is free on Android — link in bio."
+BIO_LINE = f"📲 {APP_NAME} is free on Android. Link in bio."
 
 
 def with_link(text, platform):
@@ -101,13 +101,13 @@ def slot(time, platforms, items, fmt, caption_platform, entries, caption=None, n
 
 def carousel_caption(items, headline="closing soon"):
     """A carousel caption that only counts what is in the carousel."""
-    lines = [f"📢 {len(items)} {'opportunity' if len(items) == 1 else 'opportunities'} {headline} — swipe 👉", ""]
+    lines = [f"📢 {len(items)} {'opportunity' if len(items) == 1 else 'opportunities'} {headline}. Swipe 👉", ""]
     for i in items:
         close = pretty_date(i.get("closing_date"))
-        lines.append(f"🔍 {search_term(i)} — {(i.get('primary_category') or 'opportunity')}"
+        lines.append(f"🔍 {search_term(i)}: {(i.get('primary_category') or 'opportunity')}"
                      + (f", closes {close}" if close else ""))
-    lines += ["", f"Search the name on {APP_NAME} for the requirements and the apply link — "
-              "we post the alert here, the details live in the app.", "",
+    lines += ["", f"Search the name on {APP_NAME} for the requirements and the apply link. "
+              "We post the alert here. The details live in the app.", "",
               " ".join(BASE_TAGS + ["#Bursaries", "#Internships", "#Learnerships"])]
     return "\n".join(lines)
 
@@ -131,7 +131,7 @@ def build_plan(items, entries, featured, today, when):
              title=yt_title, tags=yt_tags),
         slot("19:00", ["Instagram feed", "Facebook Page"], heroes, "portrait", "instagram", entries,
              caption=with_link(carousel_caption(heroes), "instagram"),
-             note="Carousel, one flier per slide. On Facebook the caption link is clickable — "
+             note="Carousel, one flier per slide. On Facebook the caption link is clickable, so "
                   "swap the bio line for " + tracked_play_url("facebook", "social")),
     ]
     # LinkedIn (company page, via pro_post.py): the same hero carousel, with a clickable tracked link.

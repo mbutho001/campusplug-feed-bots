@@ -42,6 +42,7 @@ import post  # noqa: E402  (sets the So-Shal env names and imports meta_post)
 meta_post = post.meta_post
 sys.path.insert(0, str(ROOT / "trend-bots" / "engine"))
 import llm  # noqa: E402
+import copy_lint  # noqa: E402  (marketingskills AI-tell rules + check)
 
 FACTS = """So-Shal is a free Android app (Google Play, South Africa) for turning "we should" into real plans with
 people nearby. LIVE today: sign in with Google or an email code, a profile with your interests and city, invite your
@@ -55,7 +56,7 @@ early access when plans launch. No money, no paid deals. Never invent numbers, u
 
 SYSTEM = ("You answer messages sent to So-Shal's social accounts. Voice: warm, brief, South African English, "
           "no emojis overload (one at most), no hashtags except #BeTheConnector when relevant, never pushy. "
-          "Use only these facts:\n" + FACTS)
+          "Use only these facts:\n" + FACTS + "\n\n" + copy_lint.RULES)
 
 PROMPT = """Message on {platform} ({kind}) from @{who}:
 \"\"\"{text}\"\"\"
@@ -99,6 +100,9 @@ def classify(item, log):
             text, _ = llm.call(provider, prompt, model, search=False, system=SYSTEM, timeout=90)
             out = llm.parse_json(text)
             if isinstance(out, dict) and out.get("category") in ("auto_ok", "human", "ignore"):
+                out["reply"], tells = copy_lint.check(str(out.get("reply") or ""))
+                if tells and out["category"] == "auto_ok":  # never auto-send copy that fails the check
+                    out["category"], out["reason"] = "human", f"copy lint: {', '.join(tells)}"[:60]
                 return out
         except llm.LLMError as exc:
             log(f"  llm {provider}/{model}: {exc}")

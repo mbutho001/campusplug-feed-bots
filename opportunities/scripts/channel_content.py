@@ -39,7 +39,7 @@ def _cat(item):
 def _line(item, with_date=True):
     emoji = CATEGORY_EMOJI.get(_cat(item), "📢")
     close = pretty_date(item.get("closing_date")) if with_date else None
-    return f"{emoji} {search_term(item)} — {_cat(item)}" + (f" (closes {close})" if close else "")
+    return f"{emoji} {search_term(item)}: {_cat(item)}" + (f" (closes {close})" if close else "")
 
 
 def _mix(items):
@@ -64,7 +64,7 @@ def headline(items):
     noun = "opportunity" if n == 1 else "opportunities"
     if soon is not None and soon <= 7:
         when = "today" if soon == 0 else ("tomorrow" if soon == 1 else f"in {soon} days")
-        return f"{n} {noun} closing soon — the first closes {when}"
+        return f"{n} {noun} closing soon. The first closes {when}"
     return f"{n} {noun} open right now"
 
 
@@ -85,7 +85,7 @@ def _tags(items, extra=()):
 def whatsapp(items, all_items, when):
     """The channel roundup. WhatsApp renders *bold* and _italic_; links are clickable."""
     soon = [i for i in all_items if i.get("days_left") is not None and 0 <= i["days_left"] <= 7]
-    lines = [f"*📢 {APP_NAME} opportunity drop — {pretty_date(when) or when}*", ""]
+    lines = [f"*📢 {APP_NAME} opportunity drop: {pretty_date(when) or when}*", ""]
     lines += [_line(i) for i in items]
     if len(all_items) > len(items):
         lines += ["", f"+ {len(all_items) - len(items)} more in the app today"
@@ -107,7 +107,7 @@ def tiktok(items):
     urge = next((urgency(i) for i in items if urgency(i)), None)
     if urge:
         lines += ["", f"⏳ {urge}"]
-    lines += ["", f"Search the name on {APP_NAME} for the apply link — free app, link in bio 📲",
+    lines += ["", f"Search the name on {APP_NAME} for the apply link. Free app, link in bio 📲",
               "Save this so you don't miss the deadline 📌", "",
               "Which one are you applying for? Comment 👇", "",
               " ".join(_tags(items, ["#SouthAfrica", "#fyp"]))]
@@ -127,8 +127,8 @@ def youtube(items):
     desc += [_line(i) for i in items]
     desc += ["", f"Search the name on {APP_NAME} for the full requirements and the apply link.",
              f"📲 Get {APP_NAME} free on Android: {tracked_play_url('youtube', 'shorts')}", "",
-             f"New bursaries, internships and learnerships go up on {APP_NAME} every day — "
-             "subscribe so you never miss a closing date.", "",
+             f"New bursaries, internships and learnerships go up on {APP_NAME} every day. "
+             "Subscribe so you never miss a closing date.", "",
              " ".join(_tags(items, ["#Shorts"]))]
     tags = ["Campus Plug", "bursaries South Africa", "internships South Africa", "learnerships",
             "student life SA", "TVET", "matric", "graduate programmes"] + [search_term(i) for i in items]

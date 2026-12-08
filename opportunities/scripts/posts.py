@@ -103,7 +103,7 @@ def app_post(item):
         tail = f" ({left} days left)" if left is not None and left >= 0 else ""
         bits.append(f"**Closing date:** {pretty_date(item['closing_date'])}{tail}")
     else:
-        bits.append("**Closing date:** not stated on the source listing — check before applying")
+        bits.append("**Closing date:** not stated on the source listing, so check before applying")
     if item.get("province"):
         bits.append(f"**Province:** {item['province']}")
     if item.get("location"):
@@ -173,7 +173,7 @@ def teaser(item, platform):
 
     if platform == "x":
         head = _hook(item)
-        line = f"{urge} — closes {close}." if urge and close else \
+        line = f"{urge}. Closes {close}." if urge and close else \
                (f"Closes {close}." if close else "Applications are open now.")
         short = f'{head}\n{line}\nSearch "{term}" on {APP_NAME}. 📲'
         text = f"{short}\n{' '.join(_tags(item, 3))}"
@@ -252,7 +252,7 @@ def roundup(items, platform, when):
                     + f"Open the app and search. 📲\n#CampusPlug #SAJobs")
     elif platform == "whatsapp":
         text = "\n".join([
-            f"📢 {APP_NAME} — {when} opportunity drop",
+            f"📢 {APP_NAME}: {when} opportunity drop",
             f"{total} new openings: {breakdown}.",
             *( [f"⏳ {len(closing_week)} of them close within 7 days."] if closing_week else [] ),
             "",
@@ -271,8 +271,8 @@ def roundup(items, platform, when):
             "A few to search for 👇",
             *[f"🔍 {t}" for t in terms],
             "",
-            f"Closing dates and apply links are all in {APP_NAME} — "
-            "we post the alert here, the details live in the app.",
+            f"Closing dates and apply links are all in {APP_NAME}. "
+            "We post the alert here. The details live in the app.",
             "",
             " ".join(BASE_TAGS + ["#Bursaries", "#Internships", "#Learnerships"]),
         ])

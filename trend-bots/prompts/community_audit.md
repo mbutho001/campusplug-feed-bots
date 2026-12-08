@@ -16,6 +16,10 @@ For EACH post in POSTS, FAIL it if any of these is true:
 7. Poll options are unbalanced, offensive, or a poll is missing/broken for a poll or this_or_that post.
 8. It is boring or does not clearly invite a reply (no question / call to respond), or it is clickbait.
 9. Spelling or grammar would embarrass the app.
+10. It reads as machine-written marketing copy: a contrast reveal ("it's not X, it's Y"), a negation list
+    ("no X, no Y, no Z"), a self-answered question ("The result? ..."), stock phrases ("unlock", "game-changer",
+    "take it to the next level"), generic bait endings ("Thoughts?", "Agree?"), em dashes, or one short line per
+    sentence all the way down (marketingskills copywriting / social rules).
 
 Reply with ONLY this JSON object, one verdict per post in the same order, no other text:
 

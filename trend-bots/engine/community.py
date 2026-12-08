@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import analyst, db, llm
+from . import analyst, copy_lint, db, llm
 
 ROOT = Path(__file__).resolve().parent.parent
 WRITE = ROOT / "prompts" / "community_write.md"
@@ -68,6 +68,11 @@ def _valid(p):
     h, b = str(p.get("headline") or ""), str(p.get("body") or "")
     if not (8 <= len(h) <= 90 and 80 <= len(b) <= 600):
         return False
+    # marketingskills AI-tell check: repair dashes, drop the post if a banned pattern is left
+    (p["headline"], bad_h), (p["body"], bad_b) = copy_lint.check(h), copy_lint.check(b)
+    if bad_h or bad_b:
+        print(f"community: copy lint dropped '{h[:50]}': {bad_h + bad_b}")
+        return False
     poll = p.get("poll")
     if p["format"] in ("poll", "this_or_that"):
         opts = (poll or {}).get("options") if isinstance(poll, dict) else None
@@ -82,7 +87,8 @@ def write(cfg, persona, part, n, avoid, log):
     prompt = (WRITE.read_text().replace("Write exactly N_POSTS posts.", f"Write exactly {n} posts.")
               + f"\n\nPERSONA = {persona['name']}: {persona['brief']}"
               + f"\nTODAY = {today:%A %d %B %Y} (SAST)\nDAY_PART = {part}\nN_POSTS = {n}"
-              + "\nAVOID = " + json.dumps(avoid[-40:], ensure_ascii=False))
+              + "\nAVOID = " + json.dumps(avoid[-40:], ensure_ascii=False)
+              + "\n\n" + copy_lint.RULES)
     for provider in cfg["llm"]["writer_order"]:
         if not llm.available(provider) or not llm.chain(cfg, provider, "write"):
             continue
