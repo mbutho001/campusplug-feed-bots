@@ -3,8 +3,8 @@
 
     intro card (hook)  ->  one flier per hero, slow push-in  ->  outro card (search the app)
 
-1080x1920, 30 fps, H.264 + AAC, about 15-25 seconds. A South African English voice
-(edge-tts, en-ZA) reads the hook and the names; if the voice can't be made the video
+1080x1920, 30 fps, H.264 + AAC, about 15-25 seconds. A warm, conversational voice
+(edge-tts, en-US Emma; owner dropped en-ZA Leah 2026-12-09 as too slow) reads the hook and the names; if the voice can't be made the video
 still renders with a silent track, so a TTS outage never stops the post.
 
 Runs in the 06:30 opp-digest job right after `meta_post.py --stage`, so the video is
@@ -31,7 +31,7 @@ from posts import APP_NAME
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
-VOICE = "en-ZA-LeahNeural"
+VOICE = "en-US-EmmaMultilingualNeural"
 FPS = 30
 INTRO, OUTRO, FLIER_MIN, FADE = 2.6, 3.2, 4.0, 0.35
 
