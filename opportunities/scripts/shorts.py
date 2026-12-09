@@ -4,7 +4,7 @@
     intro card (hook)  ->  one flier per hero, slow push-in  ->  outro card (search the app)
 
 1080x1920, 30 fps, H.264 + AAC, about 15-25 seconds. A warm, conversational voice
-(edge-tts, en-US Emma; owner dropped en-ZA Leah 2026-12-09 as too slow) reads the hook and the names; if the voice can't be made the video
+(edge-tts: Sonia en-GB and Brian en-US, alternating by day; owner choice 2026-12-09) reads the hook and the names; if the voice can't be made the video
 still renders with a silent track, so a TTS outage never stops the post.
 
 Runs in the 06:30 opp-digest job right after `meta_post.py --stage`, so the video is
@@ -31,7 +31,15 @@ from posts import APP_NAME
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
-VOICE = "en-US-EmmaMultilingualNeural"
+# Owner's pick (2026-12-09): alternate Sonia and Brian across Campus Plug and So-Shal clips.
+VOICES = (("en-GB-SoniaNeural", "+10%"), ("en-US-BrianMultilingualNeural", "+8%"))
+VOICE, RATE = VOICES[0]
+
+
+def voice_for(day, offset=0):
+    """The voice for a date: Sonia and Brian take turns day by day; offset=1 gives the other one."""
+    d = date.fromisoformat(str(day)) if not isinstance(day, date) else day
+    return VOICES[(d.toordinal() + offset) % 2]
 FPS = 30
 INTRO, OUTRO, FLIER_MIN, FADE = 2.6, 3.2, 4.0, 0.35
 
@@ -89,7 +97,7 @@ def make_voice(text, dest):
     if not exe:
         return None, 0.0
     try:
-        subprocess.run([exe, "--voice", VOICE, "--rate=+8%", "--text", text, "--write-media", str(dest)],
+        subprocess.run([exe, "--voice", VOICE, f"--rate={RATE}", "--text", text, "--write-media", str(dest)],
                        check=True, capture_output=True, timeout=90)
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                     "-of", "csv=p=0", str(dest)], capture_output=True, text=True,
@@ -132,7 +140,9 @@ def render(images, durations, voice, dest):
 
 
 def build(day, voice=True):
+    global VOICE, RATE
     ensure_ffmpeg()
+    VOICE, RATE = voice_for(day)
     plan_path = OUT / f"social-plan-{day}.json"
     if not plan_path.exists():
         print(f"shorts: no social plan for {day}")

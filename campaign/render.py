@@ -11,6 +11,7 @@ a made-up testimonial or win: the voice speaks for Campus Plug, not as a student
 import html
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -211,11 +212,12 @@ def caption_frame(text, screen, dest, workdir, n):
     return dest
 
 
-def ugc_short(beats, voice_text, dest, voice=True, voice_name="en-ZA-LukeNeural"):
-    """beats: [(caption, screen-or-None, seconds)]. Returns the video length in seconds."""
+def ugc_short(beats, voice_text, dest, voice=True, day=None):
+    """beats: [(caption, screen-or-None, seconds)]. Returns the video length in seconds.
+    Voice: the opposite of that day's opportunity Short, so Sonia and Brian both get airtime."""
     import shorts
     shorts.ensure_ffmpeg()
-    shorts.VOICE = voice_name
+    shorts.VOICE, shorts.RATE = shorts.voice_for(day or date.today(), offset=1)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         frames = [caption_frame(t, s, tmp / f"b{n}.png", tmp, n) for n, (t, s, _) in enumerate(beats)]

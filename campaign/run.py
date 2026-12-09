@@ -133,7 +133,7 @@ def make(day, voice=True):
             beats, vo = captions.SHORTS[a["video"]]
             video = folder / f"short-{k}.mp4"
             try:
-                secs = render.ugc_short(beats, vo, video, voice=voice)
+                secs = render.ugc_short(beats, vo, video, voice=voice, day=day)
                 log(f"make: Short {video.name} {secs:.1f}s")
                 text = f"{a['short']} {captions.TAGS} #PlugSeasons"
                 items.append(dict(id="promo-video", time=pr["video_time"],
