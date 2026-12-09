@@ -19,6 +19,7 @@ PHASE 1 COPY RULES (owner decision 2026-12-07, so-shal-marketing skill):
 import json
 from pathlib import Path
 
+import extra_week
 import render
 
 HERE = Path(__file__).resolve().parent
@@ -406,6 +407,42 @@ def make_cards():
                     render.screen_card(size=size, out=out, **kw2)
                 else:
                     render.chat_card(size=size, out=out, **kw)
+    for x in extra_week.EXTRA:
+        layout, kw = x["card"]
+        for size in ("square", "portrait", "story"):
+            fn = render.photo_card if layout == "photo" else render.screen_card
+            fn(size=size, out=card_file(f"x{x['day']:02d}", size), **kw)
+
+
+def extra_posts(base):
+    """Frequency boost (extra_week.py): a second poster and a daily reel on every connected account."""
+    have_wa = {p["day"] for p in base if p["platform"] == "whatsapp"}
+    have_video = {n for n, d in enumerate(DAYS) if d.get("video")}
+    out = []
+
+    def add(n, time, platform, text, media, **kw):
+        out.append({"id": f"d{n}-{platform}-{time.replace(':', '')}", "day": n, "time": time,
+                    "platform": platform, "text": text.replace("{link}", LINK.get(platform, "")),
+                    "media": [media], **kw})
+
+    for x in extra_week.EXTRA:
+        n, card = x["day"], f"x{x['day']:02d}"
+        sq, pt, st = (str(card_file(card, z).relative_to(HERE)) for z in ("square", "portrait", "story"))
+        add(n, "07:00", "facebook", x["post"] + "\n\nGet So-Shal free: {link}\n\n" + TAGS, sq)
+        add(n, "07:15", "threads", x["q"], pt)
+        add(n, "19:30", "igstory", "", st)
+        if n not in have_wa:
+            add(n, "08:30", "whatsapp", x["post"] + "\n\nGet So-Shal free: {link}", sq)
+        if x["reel"] and n not in have_video:
+            v = f"assets/video/R{n:02d}.mp4"
+            add(n, "12:00", "instagram", x["cap"] + "\n\nFounding members get in first. Link in bio. " + TAGS, v)
+            add(n, "13:00", "threads", x["cap"] + "\n\nGet So-Shal: {link}", v)
+            add(n, "16:00", "facebook", x["cap"] + "\n\nGet So-Shal free: {link}\n\n" + TAGS, v)
+            add(n, "17:30", "youtube", "So-Shal: your crew, real plans. Join as a founding member and bring your "
+                f"people.\n\nGet it: https://{LINK['youtube']}\n\n{TAGS}", v, title=x["yt"][:95],
+                tags=["So-Shal", "South Africa", "BeTheConnector", "festive season", "social app"])
+            add(n, "19:00", "tiktok", x["cap"] + " Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp", v)
+    return out
 
 
 def build():
@@ -430,6 +467,10 @@ def build():
         posts.append({"id": f"d{n}-igstory-{STORY_TIME.replace(':', '')}", "day": n, "time": STORY_TIME,
                       "platform": "igstory", "text": "",
                       "media": [str(card_file(card, "story").relative_to(HERE))]})
+    extra = extra_posts(posts)
+    clash = {p["id"] for p in posts} & {p["id"] for p in extra}
+    assert not clash, f"extra posts clash with the base calendar: {sorted(clash)}"
+    posts += extra
     posts.sort(key=lambda p: (p["day"], p["time"]))
     q = {"note": "Built by build_week.py (Phase 1: founding members + festive 2026/27). Day 0 = go-live.",
          "posts": posts}

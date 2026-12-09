@@ -150,6 +150,26 @@
       ]
     },
     {
+      "id": "d2-facebook-0700",
+      "day": 2,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "The group chat said \"we should hang out\". Somebody has to say \"Saturday\". 🙋 Be that person this festive.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x02-square.png"
+      ]
+    },
+    {
+      "id": "d2-threads-0715",
+      "day": 2,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "What's the longest a \"we should hang out\" has sat in your group chat without happening?",
+      "media": [
+        "media/x02-portrait.png"
+      ]
+    },
+    {
       "id": "d2-x-0730",
       "day": 2,
       "time": "07:30",
@@ -170,6 +190,26 @@
       ]
     },
     {
+      "id": "d2-whatsapp-0830",
+      "day": 2,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "The group chat said \"we should hang out\". Somebody has to say \"Saturday\". 🙋 Be that person this festive.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x02-square.png"
+      ]
+    },
+    {
+      "id": "d2-instagram-1200",
+      "day": 2,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Every group chat has a \"we should hang out\". Be the one who picks the day. 🗓️\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R02.mp4"
+      ]
+    },
+    {
       "id": "d2-facebook-1230",
       "day": 2,
       "time": "12:30",
@@ -177,6 +217,44 @@
       "text": "Getting set up on So-Shal, step 1: sign in with Google or an email code. Same button whether you're new or coming back.\n\nGet it: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/signin-square.png"
+      ]
+    },
+    {
+      "id": "d2-threads-1300",
+      "day": 2,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Every group chat has a \"we should hang out\". Be the one who picks the day. 🗓️\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R02.mp4"
+      ]
+    },
+    {
+      "id": "d2-facebook-1600",
+      "day": 2,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Every group chat has a \"we should hang out\". Be the one who picks the day. 🗓️\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R02.mp4"
+      ]
+    },
+    {
+      "id": "d2-youtube-1730",
+      "day": 2,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R02.mp4"
+      ],
+      "title": "Be the one who picks the day #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -190,6 +268,26 @@
       ]
     },
     {
+      "id": "d2-tiktok-1900",
+      "day": 2,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Every group chat has a \"we should hang out\". Be the one who picks the day. 🗓️ Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R02.mp4"
+      ]
+    },
+    {
+      "id": "d2-igstory-1930",
+      "day": 2,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x02-story.png"
+      ]
+    },
+    {
       "id": "d2-threads-2030",
       "day": 2,
       "time": "20:30",
@@ -197,6 +295,26 @@
       "text": "We kept sign-up to one screen. What's the most annoying sign-up you've ever done?",
       "media": [
         "media/signin-portrait.png"
+      ]
+    },
+    {
+      "id": "d3-facebook-0700",
+      "day": 3,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Pick what you're actually into: running, padel, braais, golf, hikes and more. Takes a few taps.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x03-square.png"
+      ]
+    },
+    {
+      "id": "d3-threads-0715",
+      "day": 3,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "If your weekend had one activity only, what would you pick?",
+      "media": [
+        "media/x03-portrait.png"
       ]
     },
     {
@@ -230,6 +348,16 @@
       ]
     },
     {
+      "id": "d3-instagram-1200",
+      "day": 3,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Running at 6, padel after work, braai on Sunday. Pick what you're into on So-Shal. 🏃‍♀️🎾🔥\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R03.mp4"
+      ]
+    },
+    {
       "id": "d3-facebook-1230",
       "day": 3,
       "time": "12:30",
@@ -237,6 +365,44 @@
       "text": "Festive lights weekend ✨ Joburg Zoo Festival of Lights runs to 3 Jan. Lights in the Park opens in Hillcrest (11 Dec) and Umhlanga (12 Dec). Check times before you go.\n\nWho's coming? Get your people on So-Shal: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/weekend1-square.png"
+      ]
+    },
+    {
+      "id": "d3-threads-1300",
+      "day": 3,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Running at 6, padel after work, braai on Sunday. Pick what you're into on So-Shal. 🏃‍♀️🎾🔥\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R03.mp4"
+      ]
+    },
+    {
+      "id": "d3-facebook-1600",
+      "day": 3,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Running at 6, padel after work, braai on Sunday. Pick what you're into on So-Shal. 🏃‍♀️🎾🔥\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R03.mp4"
+      ]
+    },
+    {
+      "id": "d3-youtube-1730",
+      "day": 3,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R03.mp4"
+      ],
+      "title": "Pick what you're into #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -250,6 +416,26 @@
       ]
     },
     {
+      "id": "d3-tiktok-1900",
+      "day": 3,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Running at 6, padel after work, braai on Sunday. Pick what you're into on So-Shal. 🏃‍♀️🎾🔥 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R03.mp4"
+      ]
+    },
+    {
+      "id": "d3-igstory-1930",
+      "day": 3,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x03-story.png"
+      ]
+    },
+    {
       "id": "d3-threads-2030",
       "day": 3,
       "time": "20:30",
@@ -260,6 +446,26 @@
       ]
     },
     {
+      "id": "d4-facebook-0700",
+      "day": 4,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Beach before the crowds this weekend? 🌊 Tag the friend who'd actually get up for it.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x04-square.png"
+      ]
+    },
+    {
+      "id": "d4-threads-0715",
+      "day": 4,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Early beach or sundowner beach? Pick one. 👇",
+      "media": [
+        "media/x04-portrait.png"
+      ]
+    },
+    {
       "id": "d4-igstory-0800",
       "day": 4,
       "time": "08:00",
@@ -267,6 +473,16 @@
       "text": "",
       "media": [
         "media/salute1-story.png"
+      ]
+    },
+    {
+      "id": "d4-whatsapp-0830",
+      "day": 4,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Beach before the crowds this weekend? 🌊 Tag the friend who'd actually get up for it.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x04-square.png"
       ]
     },
     {
@@ -300,6 +516,74 @@
       ]
     },
     {
+      "id": "d4-instagram-1200",
+      "day": 4,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Saturday, 7am, the beach before the crowds 🌊 Who are you taking?\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R04.mp4"
+      ]
+    },
+    {
+      "id": "d4-threads-1300",
+      "day": 4,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Saturday, 7am, the beach before the crowds 🌊 Who are you taking?\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R04.mp4"
+      ]
+    },
+    {
+      "id": "d4-facebook-1600",
+      "day": 4,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Saturday, 7am, the beach before the crowds 🌊 Who are you taking?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R04.mp4"
+      ]
+    },
+    {
+      "id": "d4-youtube-1730",
+      "day": 4,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R04.mp4"
+      ],
+      "title": "The early beach crew #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d4-tiktok-1900",
+      "day": 4,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Saturday, 7am, the beach before the crowds 🌊 Who are you taking? Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R04.mp4"
+      ]
+    },
+    {
+      "id": "d4-igstory-1930",
+      "day": 4,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x04-story.png"
+      ]
+    },
+    {
       "id": "d4-threads-2030",
       "day": 4,
       "time": "20:30",
@@ -310,6 +594,26 @@
       ]
     },
     {
+      "id": "d5-facebook-0700",
+      "day": 5,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "It only takes one person to start the Sunday plan. ☀️ Lunch, a walk, a braai: who's starting yours?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x05-square.png"
+      ]
+    },
+    {
+      "id": "d5-threads-0715",
+      "day": 5,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Perfect Sunday in three words. Go. 👇",
+      "media": [
+        "media/x05-portrait.png"
+      ]
+    },
+    {
       "id": "d5-igstory-0800",
       "day": 5,
       "time": "08:00",
@@ -317,6 +621,16 @@
       "text": "",
       "media": [
         "media/berg-story.png"
+      ]
+    },
+    {
+      "id": "d5-whatsapp-0830",
+      "day": 5,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "It only takes one person to start the Sunday plan. ☀️ Lunch, a walk, a braai: who's starting yours?\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x05-square.png"
       ]
     },
     {
@@ -350,6 +664,74 @@
       ]
     },
     {
+      "id": "d5-instagram-1200",
+      "day": 5,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Sundays are better with your people ☀️ Set up So-Shal in a minute.\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R05.mp4"
+      ]
+    },
+    {
+      "id": "d5-threads-1300",
+      "day": 5,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Sundays are better with your people ☀️ Set up So-Shal in a minute.\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R05.mp4"
+      ]
+    },
+    {
+      "id": "d5-facebook-1600",
+      "day": 5,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Sundays are better with your people ☀️ Set up So-Shal in a minute.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R05.mp4"
+      ]
+    },
+    {
+      "id": "d5-youtube-1730",
+      "day": 5,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R05.mp4"
+      ],
+      "title": "Sundays with your people #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d5-tiktok-1900",
+      "day": 5,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Sundays are better with your people ☀️ Set up So-Shal in a minute. Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R05.mp4"
+      ]
+    },
+    {
+      "id": "d5-igstory-1930",
+      "day": 5,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x05-story.png"
+      ]
+    },
+    {
       "id": "d5-threads-2030",
       "day": 5,
       "time": "20:30",
@@ -357,6 +739,26 @@
       "text": "Best hike in South Africa. Go. 👇",
       "media": [
         "media/berg-portrait.png"
+      ]
+    },
+    {
+      "id": "d6-facebook-0700",
+      "day": 6,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "So-Shal is 18+ only, your birthday is never shown, and you can report or block anyone from the app. Meet people in person, on your terms.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x06-square.png"
+      ]
+    },
+    {
+      "id": "d6-threads-0715",
+      "day": 6,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "What makes you comfortable meeting new people: a public place, a friend along, or both?",
+      "media": [
+        "media/x06-portrait.png"
       ]
     },
     {
@@ -377,6 +779,16 @@
       "text": "",
       "media": [
         "media/invite-story.png"
+      ]
+    },
+    {
+      "id": "d6-whatsapp-0830",
+      "day": 6,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "So-Shal is 18+ only, your birthday is never shown, and you can report or block anyone from the app. Meet people in person, on your terms.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x06-square.png"
       ]
     },
     {
@@ -428,6 +840,16 @@
       ]
     },
     {
+      "id": "d6-igstory-1930",
+      "day": 6,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x06-story.png"
+      ]
+    },
+    {
       "id": "d6-threads-2030",
       "day": 6,
       "time": "20:30",
@@ -435,6 +857,26 @@
       "text": "Name the one friend you'd invite first. No pressure. 😅",
       "media": [
         "media/invite-portrait.png"
+      ]
+    },
+    {
+      "id": "d7-facebook-0700",
+      "day": 7,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "New in Joburg (or anywhere) this December? 🏙️ Start with what you love, add your city, bring one friend.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x07-square.png"
+      ]
+    },
+    {
+      "id": "d7-threads-0715",
+      "day": 7,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Moved cities before? What helped you find your people?",
+      "media": [
+        "media/x07-portrait.png"
       ]
     },
     {
@@ -458,6 +900,26 @@
       ]
     },
     {
+      "id": "d7-whatsapp-0830",
+      "day": 7,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "New in Joburg (or anywhere) this December? 🏙️ Start with what you love, add your city, bring one friend.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x07-square.png"
+      ]
+    },
+    {
+      "id": "d7-instagram-1200",
+      "day": 7,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "New in the city this December? Start with what you love. 🏙️\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R07.mp4"
+      ]
+    },
+    {
       "id": "d7-facebook-1230",
       "day": 7,
       "time": "12:30",
@@ -465,6 +927,44 @@
       "text": "Public holiday tomorrow 🙌 Braai, picnic, beach or a long lunch? Who's hosting? Tell us 👇\n\nGet your crew on So-Shal: so-shal.vercel.app/fb",
       "media": [
         "media/longwknd-square.png"
+      ]
+    },
+    {
+      "id": "d7-threads-1300",
+      "day": 7,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "New in the city this December? Start with what you love. 🏙️\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R07.mp4"
+      ]
+    },
+    {
+      "id": "d7-facebook-1600",
+      "day": 7,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "New in the city this December? Start with what you love. 🏙️\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R07.mp4"
+      ]
+    },
+    {
+      "id": "d7-youtube-1730",
+      "day": 7,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R07.mp4"
+      ],
+      "title": "New in the city this December? #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -478,6 +978,26 @@
       ]
     },
     {
+      "id": "d7-tiktok-1900",
+      "day": 7,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "New in the city this December? Start with what you love. 🏙️ Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R07.mp4"
+      ]
+    },
+    {
+      "id": "d7-igstory-1930",
+      "day": 7,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x07-story.png"
+      ]
+    },
+    {
       "id": "d7-threads-2030",
       "day": 7,
       "time": "20:30",
@@ -485,6 +1005,26 @@
       "text": "Holiday plans for tomorrow: go 👇",
       "media": [
         "media/longwknd-portrait.png"
+      ]
+    },
+    {
+      "id": "d8-facebook-0700",
+      "day": 8,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "16 December. 🇿🇦 Today's a good day to call the friend you keep meaning to see. Then make a plan.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x08-square.png"
+      ]
+    },
+    {
+      "id": "d8-threads-0715",
+      "day": 8,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Who's one friend you'd love to reconnect with this year? No names needed, just the story.",
+      "media": [
+        "media/x08-portrait.png"
       ]
     },
     {
@@ -538,6 +1078,74 @@
       ]
     },
     {
+      "id": "d8-instagram-1200",
+      "day": 8,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Today's a good day to call the friend you keep meaning to see. 🇿🇦\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R08.mp4"
+      ]
+    },
+    {
+      "id": "d8-threads-1300",
+      "day": 8,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Today's a good day to call the friend you keep meaning to see. 🇿🇦\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R08.mp4"
+      ]
+    },
+    {
+      "id": "d8-facebook-1600",
+      "day": 8,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Today's a good day to call the friend you keep meaning to see. 🇿🇦\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R08.mp4"
+      ]
+    },
+    {
+      "id": "d8-youtube-1730",
+      "day": 8,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R08.mp4"
+      ],
+      "title": "Call that friend back #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d8-tiktok-1900",
+      "day": 8,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Today's a good day to call the friend you keep meaning to see. 🇿🇦 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R08.mp4"
+      ]
+    },
+    {
+      "id": "d8-igstory-1930",
+      "day": 8,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x08-story.png"
+      ]
+    },
+    {
       "id": "d8-threads-2030",
       "day": 8,
       "time": "20:30",
@@ -545,6 +1153,26 @@
       "text": "Who's someone you met as a stranger and now can't imagine your crew without?",
       "media": [
         "media/recon-portrait.png"
+      ]
+    },
+    {
+      "id": "d9-facebook-0700",
+      "day": 9,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "On So-Shal we keep your city, never your exact location. 📍 Type a few letters, pick your city, done.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x09-square.png"
+      ]
+    },
+    {
+      "id": "d9-threads-0715",
+      "day": 9,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Which SA city has the best festive season? Defend your answer. 👇",
+      "media": [
+        "media/x09-portrait.png"
       ]
     },
     {
@@ -568,6 +1196,26 @@
       ]
     },
     {
+      "id": "d9-whatsapp-0830",
+      "day": 9,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "On So-Shal we keep your city, never your exact location. 📍 Type a few letters, pick your city, done.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x09-square.png"
+      ]
+    },
+    {
+      "id": "d9-instagram-1200",
+      "day": 9,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "So-Shal keeps your city, never your exact location. 📍\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R09.mp4"
+      ]
+    },
+    {
       "id": "d9-facebook-1230",
       "day": 9,
       "time": "12:30",
@@ -575,6 +1223,44 @@
       "text": "Durban holiday rule: the Golden Mile before 7am 🌅 Walk, run or a swim before the heat. Who's your sunrise crew?\n\nso-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/goldenmile-square.png"
+      ]
+    },
+    {
+      "id": "d9-threads-1300",
+      "day": 9,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "So-Shal keeps your city, never your exact location. 📍\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R09.mp4"
+      ]
+    },
+    {
+      "id": "d9-facebook-1600",
+      "day": 9,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "So-Shal keeps your city, never your exact location. 📍\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R09.mp4"
+      ]
+    },
+    {
+      "id": "d9-youtube-1730",
+      "day": 9,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R09.mp4"
+      ],
+      "title": "Your city, never your exact location #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -588,6 +1274,26 @@
       ]
     },
     {
+      "id": "d9-tiktok-1900",
+      "day": 9,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "So-Shal keeps your city, never your exact location. 📍 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R09.mp4"
+      ]
+    },
+    {
+      "id": "d9-igstory-1930",
+      "day": 9,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x09-story.png"
+      ]
+    },
+    {
       "id": "d9-threads-2030",
       "day": 9,
       "time": "20:30",
@@ -595,6 +1301,26 @@
       "text": "Sunrise people vs sunset people. Which are you?",
       "media": [
         "media/goldenmile-portrait.png"
+      ]
+    },
+    {
+      "id": "d10-facebook-0700",
+      "day": 10,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "One week to Christmas. 🎄 Who's hosting this year, and who's on salads?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x10-square.png"
+      ]
+    },
+    {
+      "id": "d10-threads-0715",
+      "day": 10,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Christmas lunch: who in your family or crew always ends up hosting?",
+      "media": [
+        "media/x10-portrait.png"
       ]
     },
     {
@@ -676,6 +1402,16 @@
       ]
     },
     {
+      "id": "d10-igstory-1930",
+      "day": 10,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x10-story.png"
+      ]
+    },
+    {
       "id": "d10-threads-2030",
       "day": 10,
       "time": "20:30",
@@ -686,6 +1422,26 @@
       ]
     },
     {
+      "id": "d11-facebook-0700",
+      "day": 11,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "#BeTheConnector Saturday 🙌 Sundowners happen because one person picks a spot and a time. Salute to them.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x11-square.png"
+      ]
+    },
+    {
+      "id": "d11-threads-0715",
+      "day": 11,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Best sundowner spot in South Africa. One answer each. 🌅",
+      "media": [
+        "media/x11-portrait.png"
+      ]
+    },
+    {
       "id": "d11-igstory-0800",
       "day": 11,
       "time": "08:00",
@@ -693,6 +1449,16 @@
       "text": "",
       "media": [
         "media/salute2-story.png"
+      ]
+    },
+    {
+      "id": "d11-whatsapp-0830",
+      "day": 11,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "#BeTheConnector Saturday 🙌 Sundowners happen because one person picks a spot and a time. Salute to them.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x11-square.png"
       ]
     },
     {
@@ -726,6 +1492,74 @@
       ]
     },
     {
+      "id": "d11-instagram-1200",
+      "day": 11,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Sundowners this week? Somebody has to pick the spot. Be that somebody. 🌅 #BeTheConnector\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R11.mp4"
+      ]
+    },
+    {
+      "id": "d11-threads-1300",
+      "day": 11,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Sundowners this week? Somebody has to pick the spot. Be that somebody. 🌅 #BeTheConnector\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R11.mp4"
+      ]
+    },
+    {
+      "id": "d11-facebook-1600",
+      "day": 11,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Sundowners this week? Somebody has to pick the spot. Be that somebody. 🌅 #BeTheConnector\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R11.mp4"
+      ]
+    },
+    {
+      "id": "d11-youtube-1730",
+      "day": 11,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R11.mp4"
+      ],
+      "title": "Somebody has to pick the spot #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d11-tiktok-1900",
+      "day": 11,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Sundowners this week? Somebody has to pick the spot. Be that somebody. 🌅 #BeTheConnector Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R11.mp4"
+      ]
+    },
+    {
+      "id": "d11-igstory-1930",
+      "day": 11,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x11-story.png"
+      ]
+    },
+    {
       "id": "d11-threads-2030",
       "day": 11,
       "time": "20:30",
@@ -736,6 +1570,26 @@
       ]
     },
     {
+      "id": "d12-facebook-0700",
+      "day": 12,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Invite your crew on WhatsApp, share a link, or find friends in your contacts. We never message anyone for you. 💬\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x12-square.png"
+      ]
+    },
+    {
+      "id": "d12-threads-0715",
+      "day": 12,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Who's the first person you'd invite to So-Shal, and why them?",
+      "media": [
+        "media/x12-portrait.png"
+      ]
+    },
+    {
       "id": "d12-igstory-0800",
       "day": 12,
       "time": "08:00",
@@ -743,6 +1597,16 @@
       "text": "",
       "media": [
         "media/sundowner-story.png"
+      ]
+    },
+    {
+      "id": "d12-whatsapp-0830",
+      "day": 12,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Invite your crew on WhatsApp, share a link, or find friends in your contacts. We never message anyone for you. 💬\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x12-square.png"
       ]
     },
     {
@@ -776,6 +1640,74 @@
       ]
     },
     {
+      "id": "d12-instagram-1200",
+      "day": 12,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Three ways to bring your crew onto So-Shal. We never message anyone for you. 💬\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R12.mp4"
+      ]
+    },
+    {
+      "id": "d12-threads-1300",
+      "day": 12,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Three ways to bring your crew onto So-Shal. We never message anyone for you. 💬\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R12.mp4"
+      ]
+    },
+    {
+      "id": "d12-facebook-1600",
+      "day": 12,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Three ways to bring your crew onto So-Shal. We never message anyone for you. 💬\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R12.mp4"
+      ]
+    },
+    {
+      "id": "d12-youtube-1730",
+      "day": 12,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R12.mp4"
+      ],
+      "title": "Bring your crew in one tap #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d12-tiktok-1900",
+      "day": 12,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Three ways to bring your crew onto So-Shal. We never message anyone for you. 💬 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R12.mp4"
+      ]
+    },
+    {
+      "id": "d12-igstory-1930",
+      "day": 12,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x12-story.png"
+      ]
+    },
+    {
       "id": "d12-threads-2030",
       "day": 12,
       "time": "20:30",
@@ -783,6 +1715,26 @@
       "text": "Best sundowner spot in your city. Go 👇",
       "media": [
         "media/sundowner-portrait.png"
+      ]
+    },
+    {
+      "id": "d13-facebook-0700",
+      "day": 13,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Holiday hike, minus the endless group chat. 🏔️ Pick the trail, pick the day, tell the crew.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x13-square.png"
+      ]
+    },
+    {
+      "id": "d13-threads-0715",
+      "day": 13,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Hardest hike you've done, and would you do it again?",
+      "media": [
+        "media/x13-portrait.png"
       ]
     },
     {
@@ -806,6 +1758,26 @@
       ]
     },
     {
+      "id": "d13-whatsapp-0830",
+      "day": 13,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Holiday hike, minus the endless group chat. 🏔️ Pick the trail, pick the day, tell the crew.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x13-square.png"
+      ]
+    },
+    {
+      "id": "d13-instagram-1200",
+      "day": 13,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Holiday hike, minus the endless group chat. 🏔️\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R13.mp4"
+      ]
+    },
+    {
       "id": "d13-facebook-1230",
       "day": 13,
       "time": "12:30",
@@ -813,6 +1785,44 @@
       "text": "Holiday bucket list: finally learn to surf 🏄 Muizenberg, Durban or J-Bay. It's better (and less embarrassing) with a crew.\n\nso-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/muizenberg-square.png"
+      ]
+    },
+    {
+      "id": "d13-threads-1300",
+      "day": 13,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Holiday hike, minus the endless group chat. 🏔️\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R13.mp4"
+      ]
+    },
+    {
+      "id": "d13-facebook-1600",
+      "day": 13,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Holiday hike, minus the endless group chat. 🏔️\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R13.mp4"
+      ]
+    },
+    {
+      "id": "d13-youtube-1730",
+      "day": 13,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R13.mp4"
+      ],
+      "title": "Holiday hike crew #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -826,6 +1836,26 @@
       ]
     },
     {
+      "id": "d13-tiktok-1900",
+      "day": 13,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Holiday hike, minus the endless group chat. 🏔️ Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R13.mp4"
+      ]
+    },
+    {
+      "id": "d13-igstory-1930",
+      "day": 13,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x13-story.png"
+      ]
+    },
+    {
       "id": "d13-threads-2030",
       "day": 13,
       "time": "20:30",
@@ -833,6 +1863,26 @@
       "text": "What's on your holiday bucket list this year?",
       "media": [
         "media/muizenberg-portrait.png"
+      ]
+    },
+    {
+      "id": "d14-facebook-0700",
+      "day": 14,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Holiday mode: on. 🏖️ Most of your crew is free this week. What's the plan?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x14-square.png"
+      ]
+    },
+    {
+      "id": "d14-threads-0715",
+      "day": 14,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Holiday week: plan every day, or plan nothing? 👇",
+      "media": [
+        "media/x14-portrait.png"
       ]
     },
     {
@@ -856,6 +1906,26 @@
       ]
     },
     {
+      "id": "d14-whatsapp-0830",
+      "day": 14,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Holiday mode: on. 🏖️ Most of your crew is free this week. What's the plan?\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x14-square.png"
+      ]
+    },
+    {
+      "id": "d14-instagram-1200",
+      "day": 14,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Holiday mode: on. Who in your crew is free this week? 🏖️\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R14.mp4"
+      ]
+    },
+    {
       "id": "d14-facebook-1230",
       "day": 14,
       "time": "12:30",
@@ -863,6 +1933,44 @@
       "text": "How we think about safety on So-Shal: 18+ only, first meetups default to public venues, share your plan with someone you trust, and report anyone privately. Help & feedback is always under You.\n\nso-shal.vercel.app/fb",
       "media": [
         "media/safety-square.png"
+      ]
+    },
+    {
+      "id": "d14-threads-1300",
+      "day": 14,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Holiday mode: on. Who in your crew is free this week? 🏖️\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R14.mp4"
+      ]
+    },
+    {
+      "id": "d14-facebook-1600",
+      "day": 14,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Holiday mode: on. Who in your crew is free this week? 🏖️\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R14.mp4"
+      ]
+    },
+    {
+      "id": "d14-youtube-1730",
+      "day": 14,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R14.mp4"
+      ],
+      "title": "Holiday mode: on #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -876,6 +1984,26 @@
       ]
     },
     {
+      "id": "d14-tiktok-1900",
+      "day": 14,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Holiday mode: on. Who in your crew is free this week? 🏖️ Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R14.mp4"
+      ]
+    },
+    {
+      "id": "d14-igstory-1930",
+      "day": 14,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x14-story.png"
+      ]
+    },
+    {
       "id": "d14-threads-2030",
       "day": 14,
       "time": "20:30",
@@ -883,6 +2011,26 @@
       "text": "Your number one rule for meeting new people in person?",
       "media": [
         "media/safety-portrait.png"
+      ]
+    },
+    {
+      "id": "d15-facebook-0700",
+      "day": 15,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Founding members get to shape So-Shal. 💜 Tap You > Help & feedback and tell us what you want next.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x15-square.png"
+      ]
+    },
+    {
+      "id": "d15-threads-0715",
+      "day": 15,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "One feature that would make you actually leave the house more. Go. 👇",
+      "media": [
+        "media/x15-portrait.png"
       ]
     },
     {
@@ -906,6 +2054,26 @@
       ]
     },
     {
+      "id": "d15-whatsapp-0830",
+      "day": 15,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Founding members get to shape So-Shal. 💜 Tap You > Help & feedback and tell us what you want next.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x15-square.png"
+      ]
+    },
+    {
+      "id": "d15-instagram-1200",
+      "day": 15,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Founding members shape So-Shal. Tell us what you want next. 💜\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R15.mp4"
+      ]
+    },
+    {
       "id": "d15-facebook-1230",
       "day": 15,
       "time": "12:30",
@@ -913,6 +2081,44 @@
       "text": "To everyone hosting Christmas lunch this week: the long table, the extra chair, the \"bring a friend\". We salute you 🙌 Tag your host.\n\nso-shal.vercel.app/fb",
       "media": [
         "media/host-square.png"
+      ]
+    },
+    {
+      "id": "d15-threads-1300",
+      "day": 15,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Founding members shape So-Shal. Tell us what you want next. 💜\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R15.mp4"
+      ]
+    },
+    {
+      "id": "d15-facebook-1600",
+      "day": 15,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Founding members shape So-Shal. Tell us what you want next. 💜\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R15.mp4"
+      ]
+    },
+    {
+      "id": "d15-youtube-1730",
+      "day": 15,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R15.mp4"
+      ],
+      "title": "Founding members shape So-Shal #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -926,6 +2132,26 @@
       ]
     },
     {
+      "id": "d15-tiktok-1900",
+      "day": 15,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Founding members shape So-Shal. Tell us what you want next. 💜 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R15.mp4"
+      ]
+    },
+    {
+      "id": "d15-igstory-1930",
+      "day": 15,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x15-story.png"
+      ]
+    },
+    {
       "id": "d15-threads-2030",
       "day": 15,
       "time": "20:30",
@@ -933,6 +2159,26 @@
       "text": "Christmas lunch: the one dish that has to be there?",
       "media": [
         "media/host-portrait.png"
+      ]
+    },
+    {
+      "id": "d16-facebook-0700",
+      "day": 16,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Christmas Eve. 🎄 Someone in your family or crew made tonight happen. Tag them and say thanks.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x16-square.png"
+      ]
+    },
+    {
+      "id": "d16-threads-0715",
+      "day": 16,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Christmas Eve tradition in your house? 👇",
+      "media": [
+        "media/x16-portrait.png"
       ]
     },
     {
@@ -956,6 +2202,16 @@
       ]
     },
     {
+      "id": "d16-instagram-1200",
+      "day": 16,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Christmas Eve. Someone made tonight happen. Thank them. 🎄\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R16.mp4"
+      ]
+    },
+    {
       "id": "d16-facebook-1230",
       "day": 16,
       "time": "12:30",
@@ -963,6 +2219,44 @@
       "text": "Safe travels to everyone on the road today 🚗🎄 Enjoy your people.\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/xmaseve-square.png"
+      ]
+    },
+    {
+      "id": "d16-threads-1300",
+      "day": 16,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Christmas Eve. Someone made tonight happen. Thank them. 🎄\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R16.mp4"
+      ]
+    },
+    {
+      "id": "d16-facebook-1600",
+      "day": 16,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Christmas Eve. Someone made tonight happen. Thank them. 🎄\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R16.mp4"
+      ]
+    },
+    {
+      "id": "d16-youtube-1730",
+      "day": 16,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R16.mp4"
+      ],
+      "title": "Thank the organiser #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -976,6 +2270,26 @@
       ]
     },
     {
+      "id": "d16-tiktok-1900",
+      "day": 16,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Christmas Eve. Someone made tonight happen. Thank them. 🎄 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R16.mp4"
+      ]
+    },
+    {
+      "id": "d16-igstory-1930",
+      "day": 16,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x16-story.png"
+      ]
+    },
+    {
       "id": "d16-threads-2030",
       "day": 16,
       "time": "20:30",
@@ -986,6 +2300,26 @@
       ]
     },
     {
+      "id": "d17-facebook-0700",
+      "day": 17,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Merry Christmas from So-Shal. 🎄 To every host, cook and lift-giver today: we see you.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x17-square.png"
+      ]
+    },
+    {
+      "id": "d17-threads-0715",
+      "day": 17,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Rate your Christmas lunch out of 10. Be honest. 👇",
+      "media": [
+        "media/x17-portrait.png"
+      ]
+    },
+    {
       "id": "d17-igstory-0800",
       "day": 17,
       "time": "08:00",
@@ -993,6 +2327,16 @@
       "text": "",
       "media": [
         "media/xmas-story.png"
+      ]
+    },
+    {
+      "id": "d17-whatsapp-0830",
+      "day": 17,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Merry Christmas from So-Shal. 🎄 To every host, cook and lift-giver today: we see you.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x17-square.png"
       ]
     },
     {
@@ -1026,6 +2370,94 @@
       ]
     },
     {
+      "id": "d17-instagram-1200",
+      "day": 17,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Merry Christmas 🎄 To every host, cook and lift-giver: we see you.\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R17.mp4"
+      ]
+    },
+    {
+      "id": "d17-threads-1300",
+      "day": 17,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Merry Christmas 🎄 To every host, cook and lift-giver: we see you.\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R17.mp4"
+      ]
+    },
+    {
+      "id": "d17-facebook-1600",
+      "day": 17,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Merry Christmas 🎄 To every host, cook and lift-giver: we see you.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R17.mp4"
+      ]
+    },
+    {
+      "id": "d17-youtube-1730",
+      "day": 17,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R17.mp4"
+      ],
+      "title": "Merry Christmas from So-Shal #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d17-tiktok-1900",
+      "day": 17,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Merry Christmas 🎄 To every host, cook and lift-giver: we see you. Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R17.mp4"
+      ]
+    },
+    {
+      "id": "d17-igstory-1930",
+      "day": 17,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x17-story.png"
+      ]
+    },
+    {
+      "id": "d18-facebook-0700",
+      "day": 18,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Boxing Day: leftovers in the cooler box and the whole crew at the beach. 🏖️ Who's driving?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x18-square.png"
+      ]
+    },
+    {
+      "id": "d18-threads-0715",
+      "day": 18,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Best Christmas leftover. There's a right answer. 👇",
+      "media": [
+        "media/x18-portrait.png"
+      ]
+    },
+    {
       "id": "d18-igstory-0800",
       "day": 18,
       "time": "08:00",
@@ -1033,6 +2465,16 @@
       "text": "",
       "media": [
         "media/goodwill-story.png"
+      ]
+    },
+    {
+      "id": "d18-whatsapp-0830",
+      "day": 18,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Boxing Day: leftovers in the cooler box and the whole crew at the beach. 🏖️ Who's driving?\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x18-square.png"
       ]
     },
     {
@@ -1066,6 +2508,74 @@
       ]
     },
     {
+      "id": "d18-instagram-1200",
+      "day": 18,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Boxing Day: leftovers, cooler box, the whole crew. 🏖️\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R18.mp4"
+      ]
+    },
+    {
+      "id": "d18-threads-1300",
+      "day": 18,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Boxing Day: leftovers, cooler box, the whole crew. 🏖️\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R18.mp4"
+      ]
+    },
+    {
+      "id": "d18-facebook-1600",
+      "day": 18,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Boxing Day: leftovers, cooler box, the whole crew. 🏖️\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R18.mp4"
+      ]
+    },
+    {
+      "id": "d18-youtube-1730",
+      "day": 18,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R18.mp4"
+      ],
+      "title": "Boxing Day beach crew #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d18-tiktok-1900",
+      "day": 18,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Boxing Day: leftovers, cooler box, the whole crew. 🏖️ Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R18.mp4"
+      ]
+    },
+    {
+      "id": "d18-igstory-1930",
+      "day": 18,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x18-story.png"
+      ]
+    },
+    {
       "id": "d18-threads-2030",
       "day": 18,
       "time": "20:30",
@@ -1076,6 +2586,26 @@
       ]
     },
     {
+      "id": "d19-facebook-0700",
+      "day": 19,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Coming soon to So-Shal: plans in three taps. 👀 What, when, who. Founding members see it first.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x19-square.png"
+      ]
+    },
+    {
+      "id": "d19-threads-0715",
+      "day": 19,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "If making a plan took three taps, what's the first plan you'd make?",
+      "media": [
+        "media/x19-portrait.png"
+      ]
+    },
+    {
       "id": "d19-igstory-0800",
       "day": 19,
       "time": "08:00",
@@ -1083,6 +2613,16 @@
       "text": "",
       "media": [
         "media/beachday-story.png"
+      ]
+    },
+    {
+      "id": "d19-whatsapp-0830",
+      "day": 19,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Coming soon to So-Shal: plans in three taps. 👀 What, when, who. Founding members see it first.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x19-square.png"
       ]
     },
     {
@@ -1116,6 +2656,74 @@
       ]
     },
     {
+      "id": "d19-instagram-1200",
+      "day": 19,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Coming soon: plans in three taps. What, when, who. Founding members see it first. 👀\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R19.mp4"
+      ]
+    },
+    {
+      "id": "d19-threads-1300",
+      "day": 19,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Coming soon: plans in three taps. What, when, who. Founding members see it first. 👀\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R19.mp4"
+      ]
+    },
+    {
+      "id": "d19-facebook-1600",
+      "day": 19,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Coming soon: plans in three taps. What, when, who. Founding members see it first. 👀\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R19.mp4"
+      ]
+    },
+    {
+      "id": "d19-youtube-1730",
+      "day": 19,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R19.mp4"
+      ],
+      "title": "Coming soon: plans in three taps #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d19-tiktok-1900",
+      "day": 19,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Coming soon: plans in three taps. What, when, who. Founding members see it first. 👀 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R19.mp4"
+      ]
+    },
+    {
+      "id": "d19-igstory-1930",
+      "day": 19,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x19-story.png"
+      ]
+    },
+    {
       "id": "d19-threads-2030",
       "day": 19,
       "time": "20:30",
@@ -1123,6 +2731,26 @@
       "text": "Durban or Cape Town beaches? Settle it 👇",
       "media": [
         "media/beachday-portrait.png"
+      ]
+    },
+    {
+      "id": "d20-facebook-0700",
+      "day": 20,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Christmas lunch, meet the morning run. 🏃 All paces welcome. Who's your running buddy?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x20-square.png"
+      ]
+    },
+    {
+      "id": "d20-threads-0715",
+      "day": 20,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Morning run or evening run? 👇",
+      "media": [
+        "media/x20-portrait.png"
       ]
     },
     {
@@ -1156,6 +2784,16 @@
       ]
     },
     {
+      "id": "d20-instagram-1200",
+      "day": 20,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Festive lunches done. Time to run it off 🏃 All paces welcome.\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R20.mp4"
+      ]
+    },
+    {
       "id": "d20-facebook-1230",
       "day": 20,
       "time": "12:30",
@@ -1163,6 +2801,44 @@
       "text": "NYE 2026 🎆 Cape Town: V&A Waterfront (free public celebration, 18:00-01:00). Durban: 031 NYE at Kings Park and Summerdaze at Beachwood Beach. Joburg: The Beach Rivonia. Always check tickets and times with the organisers.\n\nWhere's your crew going? so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/nye-square.png"
+      ]
+    },
+    {
+      "id": "d20-threads-1300",
+      "day": 20,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Festive lunches done. Time to run it off 🏃 All paces welcome.\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R20.mp4"
+      ]
+    },
+    {
+      "id": "d20-facebook-1600",
+      "day": 20,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Festive lunches done. Time to run it off 🏃 All paces welcome.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R20.mp4"
+      ]
+    },
+    {
+      "id": "d20-youtube-1730",
+      "day": 20,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R20.mp4"
+      ],
+      "title": "Run off the festive lunches #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -1176,6 +2852,26 @@
       ]
     },
     {
+      "id": "d20-tiktok-1900",
+      "day": 20,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Festive lunches done. Time to run it off 🏃 All paces welcome. Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R20.mp4"
+      ]
+    },
+    {
+      "id": "d20-igstory-1930",
+      "day": 20,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x20-story.png"
+      ]
+    },
+    {
       "id": "d20-threads-2030",
       "day": 20,
       "time": "20:30",
@@ -1183,6 +2879,26 @@
       "text": "NYE: big party or small crew at home?",
       "media": [
         "media/nye-portrait.png"
+      ]
+    },
+    {
+      "id": "d21-facebook-0700",
+      "day": 21,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Day trip this week? 🚗 Somebody's car, somebody's playlist, everyone's snacks. Who's in charge of each?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x21-square.png"
+      ]
+    },
+    {
+      "id": "d21-threads-0715",
+      "day": 21,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Road trip role: driver, DJ, snack person or navigator?",
+      "media": [
+        "media/x21-portrait.png"
       ]
     },
     {
@@ -1206,6 +2922,26 @@
       ]
     },
     {
+      "id": "d21-whatsapp-0830",
+      "day": 21,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Day trip this week? 🚗 Somebody's car, somebody's playlist, everyone's snacks. Who's in charge of each?\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x21-square.png"
+      ]
+    },
+    {
+      "id": "d21-instagram-1200",
+      "day": 21,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Day trip: somebody's car, somebody's playlist, everyone's snacks. 🚗\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R21.mp4"
+      ]
+    },
+    {
       "id": "d21-facebook-1230",
       "day": 21,
       "time": "12:30",
@@ -1213,6 +2949,44 @@
       "text": "Start 2027 on your feet 🏃 Many parkruns hold a New Year's Day event on 1 January. Check which ones on parkrun.co.za, then bring a friend.\n\nso-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/nyparkrun-square.png"
+      ]
+    },
+    {
+      "id": "d21-threads-1300",
+      "day": 21,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Day trip: somebody's car, somebody's playlist, everyone's snacks. 🚗\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R21.mp4"
+      ]
+    },
+    {
+      "id": "d21-facebook-1600",
+      "day": 21,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Day trip: somebody's car, somebody's playlist, everyone's snacks. 🚗\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R21.mp4"
+      ]
+    },
+    {
+      "id": "d21-youtube-1730",
+      "day": 21,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R21.mp4"
+      ],
+      "title": "Day trip crew #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -1226,6 +3000,26 @@
       ]
     },
     {
+      "id": "d21-tiktok-1900",
+      "day": 21,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Day trip: somebody's car, somebody's playlist, everyone's snacks. 🚗 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R21.mp4"
+      ]
+    },
+    {
+      "id": "d21-igstory-1930",
+      "day": 21,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x21-story.png"
+      ]
+    },
+    {
       "id": "d21-threads-2030",
       "day": 21,
       "time": "20:30",
@@ -1233,6 +3027,26 @@
       "text": "New Year's Day: parkrun or sleep in? Be honest.",
       "media": [
         "media/nyparkrun-portrait.png"
+      ]
+    },
+    {
+      "id": "d22-facebook-0700",
+      "day": 22,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "New Year's Eve is tomorrow. 🎆 If the plan is still \"TBC\", be the one who decides.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x22-square.png"
+      ]
+    },
+    {
+      "id": "d22-threads-0715",
+      "day": 22,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "NYE: big party, small crew, or asleep by 10? 👇",
+      "media": [
+        "media/x22-portrait.png"
       ]
     },
     {
@@ -1256,6 +3070,26 @@
       ]
     },
     {
+      "id": "d22-whatsapp-0830",
+      "day": 22,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "New Year's Eve is tomorrow. 🎆 If the plan is still \"TBC\", be the one who decides.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x22-square.png"
+      ]
+    },
+    {
+      "id": "d22-instagram-1200",
+      "day": 22,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "NYE is tomorrow and the plan is still TBC? Somebody decide. 🎆\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R22.mp4"
+      ]
+    },
+    {
       "id": "d22-facebook-1230",
       "day": 22,
       "time": "12:30",
@@ -1263,6 +3097,44 @@
       "text": "Our 2027 resolution: fewer \"we should do something\", more \"we did\". Plans are coming to So-Shal soon. Founding members get them first.\n\nso-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/resolution-square.png"
+      ]
+    },
+    {
+      "id": "d22-threads-1300",
+      "day": 22,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "NYE is tomorrow and the plan is still TBC? Somebody decide. 🎆\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R22.mp4"
+      ]
+    },
+    {
+      "id": "d22-facebook-1600",
+      "day": 22,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "NYE is tomorrow and the plan is still TBC? Somebody decide. 🎆\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R22.mp4"
+      ]
+    },
+    {
+      "id": "d22-youtube-1730",
+      "day": 22,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R22.mp4"
+      ],
+      "title": "NYE plans still TBC? #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -1276,6 +3148,26 @@
       ]
     },
     {
+      "id": "d22-tiktok-1900",
+      "day": 22,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "NYE is tomorrow and the plan is still TBC? Somebody decide. 🎆 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R22.mp4"
+      ]
+    },
+    {
+      "id": "d22-igstory-1930",
+      "day": 22,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x22-story.png"
+      ]
+    },
+    {
       "id": "d22-threads-2030",
       "day": 22,
       "time": "20:30",
@@ -1283,6 +3175,26 @@
       "text": "One thing you'll actually do with your friends in 2027. Go 👇",
       "media": [
         "media/resolution-portrait.png"
+      ]
+    },
+    {
+      "id": "d23-facebook-0700",
+      "day": 23,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Last day of 2026. 🎆 Tag the friend who got you out the house this year.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x23-square.png"
+      ]
+    },
+    {
+      "id": "d23-threads-0715",
+      "day": 23,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Best plan you made happen in 2026?",
+      "media": [
+        "media/x23-portrait.png"
       ]
     },
     {
@@ -1306,6 +3218,16 @@
       ]
     },
     {
+      "id": "d23-instagram-1200",
+      "day": 23,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Thank the friend who got you out the house in 2026. 🎆\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R23.mp4"
+      ]
+    },
+    {
       "id": "d23-facebook-1230",
       "day": 23,
       "time": "12:30",
@@ -1313,6 +3235,44 @@
       "text": "Tonight's the night 🎆 Plan your lift home, keep your crew close and tell someone you trust where you'll be. Have the best night.\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "media/nyeeve-square.png"
+      ]
+    },
+    {
+      "id": "d23-threads-1300",
+      "day": 23,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Thank the friend who got you out the house in 2026. 🎆\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R23.mp4"
+      ]
+    },
+    {
+      "id": "d23-facebook-1600",
+      "day": 23,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Thank the friend who got you out the house in 2026. 🎆\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R23.mp4"
+      ]
+    },
+    {
+      "id": "d23-youtube-1730",
+      "day": 23,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R23.mp4"
+      ],
+      "title": "Thank your connector #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
       ]
     },
     {
@@ -1326,6 +3286,26 @@
       ]
     },
     {
+      "id": "d23-tiktok-1900",
+      "day": 23,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Thank the friend who got you out the house in 2026. 🎆 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R23.mp4"
+      ]
+    },
+    {
+      "id": "d23-igstory-1930",
+      "day": 23,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x23-story.png"
+      ]
+    },
+    {
       "id": "d23-threads-2030",
       "day": 23,
       "time": "20:30",
@@ -1333,6 +3313,26 @@
       "text": "Where are you right now? 🎆",
       "media": [
         "media/nyeeve-portrait.png"
+      ]
+    },
+    {
+      "id": "d24-facebook-0700",
+      "day": 24,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Happy New Year from So-Shal. 🎉 2027 resolution: less \"we should\", more \"see you Saturday\".\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x24-square.png"
+      ]
+    },
+    {
+      "id": "d24-threads-0715",
+      "day": 24,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "One thing you want to do more of with your people in 2027?",
+      "media": [
+        "media/x24-portrait.png"
       ]
     },
     {
@@ -1386,6 +3386,74 @@
       ]
     },
     {
+      "id": "d24-instagram-1200",
+      "day": 24,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "2027: less \"we should\", more \"see you Saturday\". 🎉\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R24.mp4"
+      ]
+    },
+    {
+      "id": "d24-threads-1300",
+      "day": 24,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "2027: less \"we should\", more \"see you Saturday\". 🎉\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R24.mp4"
+      ]
+    },
+    {
+      "id": "d24-facebook-1600",
+      "day": 24,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "2027: less \"we should\", more \"see you Saturday\". 🎉\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R24.mp4"
+      ]
+    },
+    {
+      "id": "d24-youtube-1730",
+      "day": 24,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R24.mp4"
+      ],
+      "title": "Less we should, more see you Saturday #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d24-tiktok-1900",
+      "day": 24,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "2027: less \"we should\", more \"see you Saturday\". 🎉 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R24.mp4"
+      ]
+    },
+    {
+      "id": "d24-igstory-1930",
+      "day": 24,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x24-story.png"
+      ]
+    },
+    {
       "id": "d24-threads-2030",
       "day": 24,
       "time": "20:30",
@@ -1396,6 +3464,26 @@
       ]
     },
     {
+      "id": "d25-facebook-0700",
+      "day": 25,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Tweede Nuwe Jaar, Cape Town. 🎺 Enjoy the second New Year with your people.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x25-square.png"
+      ]
+    },
+    {
+      "id": "d25-threads-0715",
+      "day": 25,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "Is one New Year enough, or should everyone get a second one? 👇",
+      "media": [
+        "media/x25-portrait.png"
+      ]
+    },
+    {
       "id": "d25-igstory-0800",
       "day": 25,
       "time": "08:00",
@@ -1403,6 +3491,16 @@
       "text": "",
       "media": [
         "media/tweede-story.png"
+      ]
+    },
+    {
+      "id": "d25-whatsapp-0830",
+      "day": 25,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Tweede Nuwe Jaar, Cape Town. 🎺 Enjoy the second New Year with your people.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x25-square.png"
       ]
     },
     {
@@ -1436,6 +3534,74 @@
       ]
     },
     {
+      "id": "d25-instagram-1200",
+      "day": 25,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Tweede Nuwe Jaar 🎺 The holiday's not over yet. Who's out with you?\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R25.mp4"
+      ]
+    },
+    {
+      "id": "d25-threads-1300",
+      "day": 25,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Tweede Nuwe Jaar 🎺 The holiday's not over yet. Who's out with you?\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R25.mp4"
+      ]
+    },
+    {
+      "id": "d25-facebook-1600",
+      "day": 25,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Tweede Nuwe Jaar 🎺 The holiday's not over yet. Who's out with you?\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R25.mp4"
+      ]
+    },
+    {
+      "id": "d25-youtube-1730",
+      "day": 25,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R25.mp4"
+      ],
+      "title": "Tweede Nuwe Jaar #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d25-tiktok-1900",
+      "day": 25,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Tweede Nuwe Jaar 🎺 The holiday's not over yet. Who's out with you? Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R25.mp4"
+      ]
+    },
+    {
+      "id": "d25-igstory-1930",
+      "day": 25,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x25-story.png"
+      ]
+    },
+    {
       "id": "d25-threads-2030",
       "day": 25,
       "time": "20:30",
@@ -1446,6 +3612,26 @@
       ]
     },
     {
+      "id": "d26-facebook-0700",
+      "day": 26,
+      "time": "07:00",
+      "platform": "facebook",
+      "text": "Back to routine tomorrow? 💜 The festive crew doesn't have to end in January. Keep them on So-Shal.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/x26-square.png"
+      ]
+    },
+    {
+      "id": "d26-threads-0715",
+      "day": 26,
+      "time": "07:15",
+      "platform": "threads",
+      "text": "What's one festive habit you're keeping in 2027?",
+      "media": [
+        "media/x26-portrait.png"
+      ]
+    },
+    {
       "id": "d26-igstory-0800",
       "day": 26,
       "time": "08:00",
@@ -1453,6 +3639,16 @@
       "text": "",
       "media": [
         "media/comingsoon-story.png"
+      ]
+    },
+    {
+      "id": "d26-whatsapp-0830",
+      "day": 26,
+      "time": "08:30",
+      "platform": "whatsapp",
+      "text": "Back to routine tomorrow? 💜 The festive crew doesn't have to end in January. Keep them on So-Shal.\n\nGet So-Shal free: so-shal.vercel.app/wa",
+      "media": [
+        "media/x26-square.png"
       ]
     },
     {
@@ -1483,6 +3679,74 @@
       "text": "Coming soon to So-Shal: plans that actually happen.",
       "media": [
         "media/comingsoon-square.png"
+      ]
+    },
+    {
+      "id": "d26-instagram-1200",
+      "day": 26,
+      "time": "12:00",
+      "platform": "instagram",
+      "text": "Back to routine? The festive crew doesn't have to end in January. 💜\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R26.mp4"
+      ]
+    },
+    {
+      "id": "d26-threads-1300",
+      "day": 26,
+      "time": "13:00",
+      "platform": "threads",
+      "text": "Back to routine? The festive crew doesn't have to end in January. 💜\n\nGet So-Shal: so-shal.vercel.app/th",
+      "media": [
+        "assets/video/R26.mp4"
+      ]
+    },
+    {
+      "id": "d26-facebook-1600",
+      "day": 26,
+      "time": "16:00",
+      "platform": "facebook",
+      "text": "Back to routine? The festive crew doesn't have to end in January. 💜\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R26.mp4"
+      ]
+    },
+    {
+      "id": "d26-youtube-1730",
+      "day": 26,
+      "time": "17:30",
+      "platform": "youtube",
+      "text": "So-Shal: your crew, real plans. Join as a founding member and bring your people.\n\nGet it: https://so-shal.vercel.app/yt\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "assets/video/R26.mp4"
+      ],
+      "title": "Keep the festive crew #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "BeTheConnector",
+        "festive season",
+        "social app"
+      ]
+    },
+    {
+      "id": "d26-tiktok-1900",
+      "day": 26,
+      "time": "19:00",
+      "platform": "tiktok",
+      "text": "Back to routine? The festive crew doesn't have to end in January. 💜 Link in bio. #SoShal #BeTheConnector #SouthAfrica #Mzansi #fyp",
+      "media": [
+        "assets/video/R26.mp4"
+      ]
+    },
+    {
+      "id": "d26-igstory-1930",
+      "day": 26,
+      "time": "19:30",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/x26-story.png"
       ]
     },
     {
