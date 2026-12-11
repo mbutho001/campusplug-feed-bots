@@ -52,6 +52,9 @@ DAILY = {
     "soshal-digest":  ("21:30", "23:50", None, SOSHAL, [[PY, "digest.py"]], 10),
     # So-Shal 15:00 inbox sweep: answer safe comments/DMs/Threads replies, mail the rest (soshal/inbox.py).
     "soshal-inbox":   ("15:00", "18:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
+    # Campus Plug inbox sweeps: answer people who wrote to us first (seller/ambassador call-outs), mail the rest.
+    "cp-inbox-am":    ("11:00", "15:30", None, CAMP, [[PY, "inbox.py"]], 20),
+    "cp-inbox-pm":    ("16:00", "21:30", None, CAMP, [[PY, "inbox.py"]], 20),
     "social-radar":   ("12:00", "18:00", None, RADAR, [[PY, "agent.py"]], 55),
     "slot-morning":   ("06:30", "11:00", None, TREND, [TREND_RUN + ["slot", "morning"]], 40),
     "slot-midday":    ("11:30", "15:00", None, TREND, [TREND_RUN + ["slot", "midday"]], 40),
@@ -110,13 +113,15 @@ MANUAL = {
     "soshal-check": (SOSHAL, [PY, "post.py", "--check"], 5),
     "soshal-dry": (SOSHAL, [PY, "post.py", "--dry-run"], 5),
     "soshal-inbox-now": (SOSHAL, [PY, "inbox.py"], 20),
+    "cp-inbox-now": (CAMP, [PY, "inbox.py"], 20),
+    "cp-inbox-dry": (CAMP, [PY, "inbox.py", "--dry-run"], 20),
     "soshal-inbox-dry": (SOSHAL, [PY, "inbox.py", "--dry-run"], 20),
     "tiktok-now": (OPP, [PY, "scripts/channel_post.py", "--only", "tiktok", "--force"], 20),  # re-render today's Short after a failure
 }
 
 # Each job logs where its cron line used to (logs/<job>.log), so the logs read the same.
 LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign-collect": "campaign",
-            "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign",
+            "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign", "cp-inbox-am": "campaign", "cp-inbox-pm": "campaign", "cp-inbox-now": "campaign", "cp-inbox-dry": "campaign",
             "opp-collect": "run", "opp-digest": "digest", "user-stats": "run", "social-radar": "cron", "opp-publish": "app_publish", "meta-post": "meta_post", "channel-post": "channel_post", "stories-now": "meta_post", "tiktok-now": "channel_post", "yt-backfill": "channel_post", "publish": "publish", "scout": "scout",
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
