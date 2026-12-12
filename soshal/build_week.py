@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 MEDIA = HERE / "media"
 LINK = {p: f"so-shal.vercel.app/{s}" for p, s in
         {"facebook": "fb", "instagram": "ig", "threads": "th", "x": "x", "whatsapp": "wa",
-         "tiktok": "tt", "youtube": "yt"}.items()}
+         "tiktok": "tt", "youtube": "yt", "linkedin": "li"}.items()}
 TAGS = "#SoShal #BeTheConnector #Mzansi"
 FM = "Founding members"
 
@@ -461,6 +461,31 @@ def extra_posts(base):
     return out
 
 
+def linkedin_posts(posts, from_day=0):
+    """LinkedIn company page (growth lesson L09: connect every planned platform). Mon/Wed/Fri plus every
+    #BeTheConnector salute, 08:00, from that day's first Facebook image post with the /li link. LinkedIn
+    reaches organisers, venues and brand partners, so salutes always go out there."""
+    out, seen = [], {p["id"] for p in posts}
+    for n in sorted({p["day"] for p in posts}):
+        if n < from_day:
+            continue
+        fb = [p for p in posts if p["day"] == n and p["platform"] == "facebook" and p["media"]
+              and not p["media"][0].endswith(".mp4")]
+        if not fb:
+            continue
+        salute = [p for p in fb if "salute" in p["text"].lower()]
+        weekday = (1 + n) % 7                      # day 0 = Tue 8 Dec 2026; 0 = Monday
+        if not salute and weekday not in (0, 2, 4):
+            continue
+        src = (salute or fb)[0]
+        text = src["text"].replace(LINK["facebook"], LINK["linkedin"])
+        item = {"id": f"d{n}-linkedin-0800", "day": n, "time": "08:00", "platform": "linkedin",
+                "text": text, "media": src["media"][:1]}
+        if item["id"] not in seen:
+            out.append(item)
+    return out
+
+
 def build():
     make_cards()
     posts = []
@@ -487,6 +512,7 @@ def build():
     clash = {p["id"] for p in posts} & {p["id"] for p in extra}
     assert not clash, f"extra posts clash with the base calendar: {sorted(clash)}"
     posts += extra
+    posts += linkedin_posts(posts)
     posts.sort(key=lambda p: (p["day"], p["time"]))
     q = {"note": "Built by build_week.py (Phase 1: founding members + festive 2026/27). Day 0 = go-live.",
          "posts": posts}

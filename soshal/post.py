@@ -13,6 +13,7 @@ Platforms and secrets (GitHub secrets on mbutho001/campusplug-feed-bots, never i
     whatsapp              WA_AUTH_KEY + own session soshal/state/wa-auth.enc (seed SOSHAL_WA_AUTH_SEED) + SOSHAL_WA_CHANNEL
     tiktok                SOSHAL_TIKTOK_REFRESH_TOKEN (+ the Campus Plug TikTok app key/secret)
     youtube               SOSHAL_YT_REFRESH_TOKEN (+ the Campus Plug Google OAuth client)
+    linkedin              the shared LINKEDIN_* secrets (admin of both pages), org 145525501 (SOSHAL_LINKEDIN_ORG_ID)
 
 Images for Instagram / Threads are fetched by Meta from this public repo's raw URLs.
 
@@ -60,6 +61,8 @@ def use_soshal_env():
         os.environ[cp] = env(ss)          # empty when So-Shal's secret is missing: that platform is off
     # Own WhatsApp session (the So-Shal channel OWNER's linked device), not Campus Plug's: one logout
     # no longer takes both channels down (lesson L02). First cloud run seeds it from SOSHAL_WA_AUTH_SEED.
+    # LinkedIn: the same admin login and app as Campus Plug (LINKEDIN_* secrets), posting as the So-Shal page.
+    os.environ["LINKEDIN_ORG_ID"] = env("SOSHAL_LINKEDIN_ORG_ID") or "145525501"
     os.environ["WA_AUTH_BLOB"] = str(STATE_DIR / "wa-auth.enc")
     os.environ["WA_AUTH_SEED"] = env("SOSHAL_WA_AUTH_SEED")
     for k in ("SOSHAL_X_API_KEY", "SOSHAL_X_API_SECRET", "SOSHAL_TIKTOK_CLIENT_KEY", "SOSHAL_TIKTOK_CLIENT_SECRET",
@@ -218,7 +221,11 @@ def post_youtube(item):
                                       "tags": item.get("tags", [])}, files(item)[0])
 
 
-POSTERS = {"facebook": post_facebook, "instagram": post_instagram, "igstory": post_igstory, "threads": post_threads, "x": post_x,
+def post_linkedin(item):
+    return pro_post.linkedin_post(item["text"], files(item))
+
+
+POSTERS = {"linkedin": post_linkedin, "facebook": post_facebook, "instagram": post_instagram, "igstory": post_igstory, "threads": post_threads, "x": post_x,
            "whatsapp": post_whatsapp, "tiktok": post_tiktok, "youtube": post_youtube}
 
 
@@ -297,7 +304,7 @@ def check(quick=False):
                      "access_token": tok}).get("username", "?") if tok else "Threads: SOSHAL_THREADS_TOKEN not set")
     except Exception as exc:  # noqa: BLE001
         lines.append(f"Threads: {exc}")
-    for name, fn in (("X", pro_post.x_check),):
+    for name, fn in (("X", pro_post.x_check), ("LinkedIn", pro_post.linkedin_check)):
         try:
             lines.append(fn())
         except Exception as exc:  # noqa: BLE001

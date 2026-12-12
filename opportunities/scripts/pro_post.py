@@ -15,6 +15,7 @@ import hmac
 import json
 import mimetypes
 import os
+import re
 import secrets
 import time
 import urllib.parse
@@ -158,6 +159,21 @@ def _li(method, path, tok, body=None, raw=None, ctype="application/json", url=No
         raise ProPostError(f"LinkedIn {method} {path or url} -> HTTP {e.code}: {e.read().decode(errors='replace')[:400]}")
 
 
+_LI_RESERVED = re.compile(r"([\\|{}@\[\]()<>*_~])")
+
+
+def li_text(text):
+    """LinkedIn's Posts API reads commentary as "little text": | { } @ [ ] ( ) < > # \\ * _ ~ are markup and
+    must be escaped or the post is cut or refused. #word becomes a real hashtag."""
+    out = []
+    for part in re.split(r"(#\w+)", text):
+        if re.fullmatch(r"#\w+", part):
+            out.append("{hashtag|\\#|" + part[1:] + "}")
+        else:
+            out.append(_LI_RESERVED.sub(r"\\\1", part).replace("#", "\\#"))
+    return "".join(out)
+
+
 def linkedin_post(text, images):
     tok = _li_token()
     if not tok:
@@ -169,7 +185,7 @@ def linkedin_post(text, images):
         v = init["value"]
         _li("PUT", "", tok, raw=open(p, "rb").read(), ctype="application/octet-stream", url=v["uploadUrl"])
         ids.append(v["image"])
-    post = {"author": org, "commentary": text[:3000], "visibility": "PUBLIC",
+    post = {"author": org, "commentary": li_text(text[:2900]), "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
     if len(ids) == 1:

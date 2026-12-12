@@ -87,9 +87,20 @@ def youtube():
         sys.exit("Google gave no refresh token - remove the app at myaccount.google.com/permissions and run again")
     req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
                                  headers={"Authorization": f"Bearer {tok['access_token']}"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        names = [c["snippet"]["title"] for c in json.loads(r.read()).get("items", [])]
-    print("YouTube channel:", ", ".join(names) or "NONE - sign in again and pick the channel")
+    granted = tok.get("scope", "")
+    print("Permissions granted:", granted or "(none listed)")
+    if "youtube.upload" not in granted:
+        sys.exit("Upload permission was NOT granted - run again and tick every box on the Google consent screen")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            names = [c["snippet"]["title"] for c in json.loads(r.read()).get("items", [])]
+        print("YouTube channel:", ", ".join(names) or "NONE - sign in again and pick the channel")
+    except urllib.error.HTTPError as exc:
+        body = exc.read()[:600].decode("utf-8", "replace")
+        print(f"Channel check failed ({exc.code}): {body}", file=sys.stderr)
+        if "accessNotConfigured" in body or "has not been used" in body or "disabled" in body:
+            sys.exit("YouTube Data API v3 is not enabled for this client's Google Cloud project - enable it, wait 2 min, run again")
+        print("Upload permission is granted, so saving anyway (the cloud check will confirm the channel).")
     set_secret("YT_CLIENT_ID", cid)
     set_secret("YT_CLIENT_SECRET", csecret)
     set_secret("YT_REFRESH_TOKEN", tok["refresh_token"])
@@ -143,13 +154,13 @@ def x():
 def linkedin():
     """LinkedIn app "Campus Plug Publisher" (264231871): Auth tab -> Client ID / Primary Client Secret.
     Works only after LinkedIn approves the Community Management API for the app."""
-    cid = input("LinkedIn Client ID: ").strip()
-    csec = getpass.getpass("LinkedIn Client Secret (hidden): ").strip()
+    cid = input("LinkedIn Client ID [86p69wmqhczfwy]: ").strip() or "86p69wmqhczfwy"
+    csec = getpass.getpass("LinkedIn Client Secret: Auth tab -> Primary Client Secret -> Show/Copy (hidden): ").strip()
     state = secrets.token_urlsafe(16)
     url = "https://www.linkedin.com/oauth/v2/authorization?" + urllib.parse.urlencode({
         "response_type": "code", "client_id": cid, "redirect_uri": "https://campusplug.club/", "state": state,
         "scope": "w_organization_social r_organization_social rw_organization_admin"})
-    print("\nOpen this, sign in as the Campus Plug page admin and click Allow:\n" + url)
+    print("\nOpen this, sign in as the admin of BOTH pages (Campus Plug + So-Shal) and click Allow:\n" + url)
     webbrowser.open(url)
     back = getpass.getpass("\nPaste the full address you land on (https://campusplug.club/?code=...) (hidden): ").strip()
     q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(back).query))
@@ -161,7 +172,13 @@ def linkedin():
     os.environ.update(LINKEDIN_CLIENT_ID=cid, LINKEDIN_CLIENT_SECRET=csec,
                       LINKEDIN_ACCESS_TOKEN=tok["access_token"], LINKEDIN_REFRESH_TOKEN="")
     import pro_post
-    print(pro_post.linkedin_check())
+    check = pro_post.linkedin_check()
+    print(check)
+    # One login serves both brands' company pages (growth/brands.json): Campus Plug + So-Shal.
+    missing = [o for o in ("145421420", "145525501") if f"urn:li:organization:{o}" not in check]
+    if missing:
+        print(f"WARNING: this login is not admin of organization(s) {missing}: those pages won't post. "
+              "Add this person as page admin (Page -> Admin tools -> Manage admins) and rerun.")
     set_secret("LINKEDIN_CLIENT_ID", cid)
     set_secret("LINKEDIN_CLIENT_SECRET", csec)
     set_secret("LINKEDIN_ACCESS_TOKEN", tok["access_token"])
