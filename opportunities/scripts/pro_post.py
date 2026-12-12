@@ -126,7 +126,10 @@ def _li_token():
             saved = json.load(open(LI_STATE))
         except ValueError:
             saved = {}
-    refresh = saved.get("refresh_token") or _env("LINKEDIN_REFRESH_TOKEN")
+    seed = _env("LINKEDIN_REFRESH_TOKEN")
+    seed_id = hashlib.sha256(seed.encode()).hexdigest()[:12] if seed else ""
+    # A saved token only counts while it came from the current secret: a new login always wins.
+    refresh = (saved.get("refresh_token") if saved.get("seed") == seed_id else None) or seed
     if refresh and cid and csec:
         data = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": refresh,
                                        "client_id": cid, "client_secret": csec}).encode()
@@ -135,7 +138,8 @@ def _li_token():
                     "https://www.linkedin.com/oauth/v2/accessToken", data=data), timeout=60) as r:
                 tok = json.loads(r.read())
             os.makedirs(os.path.dirname(LI_STATE), exist_ok=True)
-            json.dump({"refresh_token": tok.get("refresh_token", refresh), "refreshed": time.strftime("%Y-%m-%d")},
+            json.dump({"refresh_token": tok.get("refresh_token", refresh), "seed": seed_id,
+                       "refreshed": time.strftime("%Y-%m-%d")},
                       open(LI_STATE, "w"))
             os.chmod(LI_STATE, 0o600)
             return tok["access_token"]
