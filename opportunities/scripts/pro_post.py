@@ -144,19 +144,48 @@ def _li_token():
     return _env("LINKEDIN_ACCESS_TOKEN") or None
 
 
+_LI_VERSION = []   # the version that worked this run
+
+
+def _li_versions():
+    """LinkedIn retires API versions on a rolling basis (202510 stopped working Dec 2026), so try recent
+    months, newest first, from last month back a year. LINKEDIN_VERSION pins one if ever needed."""
+    if _env("LINKEDIN_VERSION"):
+        return [_env("LINKEDIN_VERSION")]
+    if _LI_VERSION:
+        return _LI_VERSION[:1]
+    from datetime import date
+    y, m = date.today().year, date.today().month
+    out = []
+    for _ in range(13):
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+        out.append(f"{y}{m:02d}")
+    return out
+
+
 def _li(method, path, tok, body=None, raw=None, ctype="application/json", url=None):
-    headers = {"Authorization": f"Bearer {tok}", "LinkedIn-Version": _env("LINKEDIN_VERSION") or "202510",
-               "X-Restli-Protocol-Version": "2.0.0"}
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-    if data is not None:
-        headers["Content-Type"] = ctype
-    req = urllib.request.Request(url or f"{LI_API}{path}", data=data, method=method, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            txt = r.read()
-            return json.loads(txt) if txt else {}, dict(r.headers)
-    except urllib.error.HTTPError as e:
-        raise ProPostError(f"LinkedIn {method} {path or url} -> HTTP {e.code}: {e.read().decode(errors='replace')[:400]}")
+    last = None
+    for ver in _li_versions():
+        headers = {"Authorization": f"Bearer {tok}", "LinkedIn-Version": ver, "X-Restli-Protocol-Version": "2.0.0"}
+        if data is not None:
+            headers["Content-Type"] = ctype
+        req = urllib.request.Request(url or f"{LI_API}{path}", data=data, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                txt = r.read()
+                if not _LI_VERSION:
+                    _LI_VERSION.append(ver)
+                return json.loads(txt) if txt else {}, dict(r.headers)
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="replace")[:400]
+            last = ProPostError(f"LinkedIn {method} {path or url} -> HTTP {e.code}: {msg}")
+            if e.code == 426 and "VERSION" in msg.upper():
+                continue       # not (or no longer) active: try the month before
+            raise last from None
+    raise last
 
 
 _LI_RESERVED = re.compile(r"([\\|{}@\[\]()<>*_~])")
