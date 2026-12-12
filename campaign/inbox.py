@@ -53,7 +53,7 @@ technology, colleges and TVET colleges: campus feed with polls, a Marketplace (T
 chat, the Plug Store, Plug Points (check in daily; 10 points = R1; capped), student tools that work offline (timetable,
 budget planner, NSFAS help, bursaries and jobs). iPhone: coming soon. Download: https://campusplug.club (Google Play
 link there). Help: support@qconnec.co.za. Business and sellers: campusplug@qconnec.co.za.
-FOUNDING SELLER offer (for SA small businesses): a free spot in the app until 30 April 2027 for sellers who join by
+FOUNDING SELLER offer (for SA businesses that want to back students; always frame it as supporting students, never "sell to students"): a free spot in the app until 30 April 2027 for businesses that join by
 15 January 2027. They get: products listed in the Marketplace, a feature post on Campus Plug's Facebook, Instagram,
 Threads, TikTok and WhatsApp Channel, and their own tracked app link. They give: a student-only deal (at least 10% off
 or a student bundle), a post about it with the app link on each of their social accounts within 7 days, the link in
