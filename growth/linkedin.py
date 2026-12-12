@@ -132,6 +132,12 @@ def post(brand, item, bcfg, st, dry, log):
     try:
         pid, note = pro_post.linkedin_post(text, item["files"])
     except Exception as exc:  # noqa: BLE001
+        if "429" in str(exc):
+            # LinkedIn's per-page post limit: back off, keep the post for a later slot.
+            until = (datetime.now(SAST) + timedelta(hours=cfg_backoff())).isoformat(timespec="minutes")
+            st.setdefault("limited", {})[brand] = until
+            log(f"{brand} {item['key']}: LinkedIn post limit reached - paused until {until}")
+            return "limit"
         log(f"{brand} {item['key']}: FAILED {exc}")
         st.setdefault("failed", {})[f"{brand} {item['key']}"] = {"error": str(exc)[:300],
                                                                    "at": datetime.now(SAST).isoformat(timespec="minutes")}
@@ -153,6 +159,15 @@ STALE = re.compile(r"\b(tonight|today|tomorrow|this (morning|afternoon|evening|w
 def stale(c, today):
     """A post written for an earlier day that talks about 'tonight' or 'this weekend' would be wrong now."""
     return c["date"] < today.isoformat() and bool(STALE.search(c["text"]))
+
+
+def cfg_backoff():
+    return load(CONFIG, {}).get("limit_backoff_hours", 2)
+
+
+def limited(brand, st, now):
+    until = st.get("limited", {}).get(brand)
+    return bool(until) and now < datetime.fromisoformat(until)
 
 
 def candidates(brand, st, cfg, now, fresh_only=False, oldest_first=False, pool_first=False):
@@ -191,7 +206,10 @@ def main():
     if a.backfill:
         for brand, bcfg in brands.items():
             for item in list(candidates(brand, st, cfg, now, fresh_only=True, oldest_first=True)):
-                if post(brand, item, bcfg, st, a.dry_run, log) and not a.dry_run:
+                res = post(brand, item, bcfg, st, a.dry_run, log)
+                if res == "limit":
+                    break
+                if res and not a.dry_run:
                     save()
                     time.sleep(cfg.get("backfill_gap_s", 60))
         save()
@@ -206,8 +224,13 @@ def main():
             key = f"{now.date()} {hhmm} {brand}"
             if key in slots and not a.dry_run:
                 continue
+            if limited(brand, st, now) and not a.dry_run:
+                continue  # retried on a later tick inside the slot's grace window
             for item in candidates(brand, st, cfg, now, pool_first=hhmm in cfg.get("pool_first_slots", [])):
-                if post(brand, item, bcfg, st, a.dry_run, log):
+                res = post(brand, item, bcfg, st, a.dry_run, log)
+                if res == "limit":
+                    break
+                if res:
                     slots[key] = item["key"]
                     break
             else:
