@@ -194,6 +194,12 @@ def tiktok_post(slot, video):
             raise PostError(f"tiktok publish failed: {st.get('fail_reason')}")
         time.sleep(6)
     if inbox:
+        try:   # growth/nightly.py mails every brand's draft captions, grouped by account (lesson L01)
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from growth.nightly import record_draft
+            record_draft(info.get("creator_username", "?"), slot.get("caption", ""), video)
+        except Exception as exc:  # noqa: BLE001
+            print(f"tiktok: draft not recorded for the nightly mail ({exc})")
         return pid, (f"@{info.get('creator_username', '?')} as an INBOX DRAFT (app not audited): "
                      "open TikTok, tap the notification, paste the caption from the digest mail, Post")
     note = "" if privacy == "PUBLIC_TO_EVERYONE" else \

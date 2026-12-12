@@ -290,6 +290,10 @@ def post_item(item, platform, day, done):
     files = [ROOT / f for f in item.get("files", [])]
     files = [f for f in files if f.exists()]
     cap = item.get("caption", "")
+    if platform not in ("app_poll",):   # native copy per platform + copy rules at post time (growth/ L03, L04)
+        sys.path.insert(0, str(ROOT.parent))
+        from growth.platform_copy import adapt
+        cap = adapt(cap, platform, link=tracked(platform.split("_")[0]))
     if platform in ("facebook", "instagram", "threads", "facebook_story", "instagram_story", "facebook_video"):
         tok = meta_post.page_token()
         if platform != "threads" and not tok:
@@ -329,7 +333,7 @@ def post_item(item, platform, day, done):
             return meta_post.ig_story(done["ig"], tok, url), "instagram story"
         if platform == "facebook_video":
             r = meta_post.call("POST", f"https://graph-video.facebook.com/v23.0/{done['page']}/videos",
-                               {"description": cap + "\n\nGet Campus Plug: " + tracked("facebook"),
+                               {"description": cap if tracked("facebook") in cap else cap + "\n\nGet Campus Plug: " + tracked("facebook"),
                                 "title": item.get("title", ""), "access_token": tok},
                                files={"source": files[0]}, timeout=600)
             return r.get("id"), "facebook video"

@@ -169,11 +169,20 @@ def wait_ready(base, container, token, field="status_code", tries=20):
     raise GraphError(f"container {container} not ready after {tries * 3}s")
 
 
-def ig_post(ig_id, token, urls, caption):
+def ig_post(ig_id, token, urls, caption, collaborators=None):
+    """collaborators: up to 3 IG usernames invited as Collab co-authors (growth lesson L06). They must
+    accept; until then it is a normal post. If Instagram refuses the invite, the post goes out without it."""
     urls = urls[:IG_CAROUSEL_MAX]
     if len(urls) == 1:
-        c = call("POST", f"{GRAPH}/{ig_id}/media", {"image_url": urls[0], "caption": caption,
-                                                    "access_token": token})["id"]
+        params = {"image_url": urls[0], "caption": caption, "access_token": token}
+        if collaborators:
+            try:
+                c = call("POST", f"{GRAPH}/{ig_id}/media", {**params, "collaborators": json.dumps(collaborators[:3])})["id"]
+            except GraphError as exc:
+                print(f"instagram: collab invite refused ({exc}); posting without it")
+                c = call("POST", f"{GRAPH}/{ig_id}/media", params)["id"]
+        else:
+            c = call("POST", f"{GRAPH}/{ig_id}/media", params)["id"]
     else:
         kids = [call("POST", f"{GRAPH}/{ig_id}/media", {"image_url": u, "is_carousel_item": "true",
                                                         "access_token": token})["id"] for u in urls]

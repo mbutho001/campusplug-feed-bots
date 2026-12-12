@@ -10,7 +10,7 @@ Platforms and secrets (GitHub secrets on mbutho001/campusplug-feed-bots, never i
     facebook, instagram   SOSHAL_META_PAGE_TOKEN   Page token for the So-Shal Page (+ its linked IG)
     threads               SOSHAL_THREADS_TOKEN     60-day token, refreshed weekly into state
     x                     SOSHAL_X_ACCESS_TOKEN, SOSHAL_X_ACCESS_SECRET  (+ the Campus Plug X app keys)
-    whatsapp              WA_AUTH_KEY (the owner's linked device, shared with Campus Plug) + SOSHAL_WA_CHANNEL
+    whatsapp              WA_AUTH_KEY + own session soshal/state/wa-auth.enc (seed SOSHAL_WA_AUTH_SEED) + SOSHAL_WA_CHANNEL
     tiktok                SOSHAL_TIKTOK_REFRESH_TOKEN (+ the Campus Plug TikTok app key/secret)
     youtube               SOSHAL_YT_REFRESH_TOKEN (+ the Campus Plug Google OAuth client)
 
@@ -26,6 +26,7 @@ Images for Instagram / Threads are fetched by Meta from this public repo's raw U
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -57,6 +58,10 @@ def use_soshal_env():
             "WA_CHANNEL": "SOSHAL_WA_CHANNEL"}
     for cp, ss in swap.items():
         os.environ[cp] = env(ss)          # empty when So-Shal's secret is missing: that platform is off
+    # Own WhatsApp session (the So-Shal channel OWNER's linked device), not Campus Plug's: one logout
+    # no longer takes both channels down (lesson L02). First cloud run seeds it from SOSHAL_WA_AUTH_SEED.
+    os.environ["WA_AUTH_BLOB"] = str(STATE_DIR / "wa-auth.enc")
+    os.environ["WA_AUTH_SEED"] = env("SOSHAL_WA_AUTH_SEED")
     for k in ("SOSHAL_X_API_KEY", "SOSHAL_X_API_SECRET", "SOSHAL_TIKTOK_CLIENT_KEY", "SOSHAL_TIKTOK_CLIENT_SECRET",
               "SOSHAL_YT_CLIENT_ID", "SOSHAL_YT_CLIENT_SECRET"):
         if env(k):                         # an own app for So-Shal wins over Campus Plug's
@@ -64,6 +69,8 @@ def use_soshal_env():
 
 
 use_soshal_env()
+sys.path.insert(0, str(ROOT))
+from growth.platform_copy import adapt  # noqa: E402
 sys.path.insert(0, str(OPP))
 import channel_post  # noqa: E402
 import meta_post  # noqa: E402
@@ -127,6 +134,16 @@ def post_facebook(item):
     return pid, "facebook post"
 
 
+def collaborators(item):
+    """Salute posts invite the organiser as an Instagram Collab co-author, so the post also shows to
+    their followers (growth lesson L06). Explicit item["collab"] wins; else the @handles of a salute."""
+    if item.get("collab"):
+        return item["collab"][:3]
+    if "salute" in item["text"].lower():
+        return [h for h in re.findall(r"@([A-Za-z0-9_.]+)", item["text"]) if h.lower() != "soshalapp"][:3]
+    return []
+
+
 def post_instagram(item):
     pg = meta_page()
     if not pg:
@@ -134,14 +151,22 @@ def post_instagram(item):
     tok, _, ig_id = pg
     if not ig_id:
         return None, "no Instagram account linked to the So-Shal Page - Instagram off"
+    collab = collaborators(item)
     if is_video(item):
         G = meta_post.GRAPH
-        c = meta_post.call("POST", f"{G}/{ig_id}/media", {"media_type": "REELS", "video_url": urls(item)[0],
-                                                         "caption": item["text"], "share_to_feed": "true",
-                                                         "access_token": tok})["id"]
+        params = {"media_type": "REELS", "video_url": urls(item)[0], "caption": item["text"],
+                  "share_to_feed": "true", "access_token": tok}
+        try:
+            c = meta_post.call("POST", f"{G}/{ig_id}/media",
+                               {**params, "collaborators": json.dumps(collab)} if collab else params)["id"]
+        except meta_post.GraphError:
+            if not collab:
+                raise
+            c = meta_post.call("POST", f"{G}/{ig_id}/media", params)["id"]
         meta_post.wait_ready(G, c, tok, tries=60)
         return meta_post.call("POST", f"{G}/{ig_id}/media_publish", {"creation_id": c, "access_token": tok}).get("id"), "reel"
-    return meta_post.ig_post(ig_id, tok, urls(item), item["text"]), "instagram post"
+    return meta_post.ig_post(ig_id, tok, urls(item), item["text"], collab), \
+        "instagram post" + (f" + collab invite to {', '.join(collab)}" if collab else "")
 
 
 def post_igstory(item):
@@ -201,6 +226,7 @@ POSTERS = {"facebook": post_facebook, "instagram": post_instagram, "igstory": po
 
 def post_one(item, done):
     try:
+        item = {**item, "text": adapt(item["text"], item["platform"])}   # lessons L03 + L04 (growth/)
         pid, note = POSTERS[item["platform"]](item)
     except Exception as exc:  # noqa: BLE001 - one platform failing never stops the others
         done[item["id"]] = {"error": str(exc)[:400], "at": datetime.now(SAST).isoformat(timespec="minutes")}

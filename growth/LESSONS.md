@@ -1,0 +1,21 @@
+# Growth lessons register (all brands)
+
+Every lesson learnt on ONE brand's social accounts is applied to EVERY active brand in `growth/brands.json`.
+Skill: `growth-lessons` (~/.claude/skills/growth-lessons). Parity column: ✅ done · ⏳ pending (why) · n/a.
+
+| ID | Lesson (what went wrong or worked) | Rule now | Where | Campus Plug | So-Shal |
+|----|------------------------------------|----------|-------|-------------|---------|
+| L01 | TikTok drafts (unaudited app) arrive with no caption. CP captions were never mailed, so CP TikToks went out blank; drafts also invite posting from the wrong account. | Every brand's draft captions are mailed nightly, grouped by account, with "switch to @account first". | growth/nightly.py, channel_post.tiktok_post | ✅ 2026-12-12 | ✅ 2026-12-12 |
+| L02 | One shared WhatsApp linked device served both channels. One logout (10 Dec) killed both for 3 days, and the relinked phone only owned one channel. | One WhatsApp session per brand, linked from that channel's OWNER phone. Check role = OWNER/ADMIN after linking. | soshal/post.py (WA_AUTH_BLOB), wa_link.mjs | ⏳ relink from the CP owner phone | ✅ linked 2026-12-12 (secret pending) |
+| L03 | The same caption was pasted to every platform. | One caption, made native per platform: hashtag budget, link vs "link in bio", length. | growth/platform_copy.adapt | ✅ campaign/run.py | ✅ soshal/post.py |
+| L04 | Copy rules (marketingskills AI tells) only ran on generated replies, not on scheduled posts. | adapt() repairs dashes and HOLDS any post with AI tells at post time; it shows as FAILED in the digest. | growth/platform_copy.adapt | ✅ | ✅ |
+| L05 | So-Shal posted 47 times to 0 followers and nobody noticed: posting was measured, reach was not. | Follower counts for every brand nightly, with the 7-day change. Growth = followers and installs, not posts sent. | growth/nightly.py | ✅ | ✅ |
+| L06 | Salute and partner posts mentioned the organiser but only reached our own (zero) audience. | Salute/partner posts invite the organiser as an Instagram Collab co-author (shows on their profile too) and @mention them on Threads/X. Ask them to repost. | meta_post.ig_post(collaborators), soshal collaborators() | ✅ (pass item["collab"]) | ✅ auto on salutes |
+| L07 | Daily failures sat silently in logs for days (CP, Nov). | Every brand has an evening digest with posted / FAILED / not posted. | soshal/digest.py, growth/nightly.py | ✅ | ✅ |
+| L08 | A stock photo showed minors on an 18+ brand. | 18+ brands: check every photo for minors before it enters assets. | soshal/assets/photos/CREDITS.json | n/a (students) | ✅ |
+| L09 | Unconnected platforms (X, LinkedIn) "post" nothing for weeks while the plan counts them. | Plans count only connected platforms; the digest lists what is off and why. | config skip_platforms | ⏳ X + LinkedIn need tokens | ⏳ X needs a token |
+
+## How to add a lesson
+1. Add a row (next ID), state the rule, link the code.
+2. Implement it for every active brand, in shared code (`growth/`, `opportunities/scripts/`) where possible.
+3. Fill the parity columns. ⏳ needs a reason and who unblocks it.

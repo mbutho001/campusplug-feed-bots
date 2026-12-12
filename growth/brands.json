@@ -1,0 +1,36 @@
+{
+  "note": "Every app brand with social accounts. A growth improvement made for one brand is applied to every ACTIVE brand here (see growth/LESSONS.md). on_hold brands get it when they come back.",
+  "brands": {
+    "campusplug": {
+      "name": "Campus Plug",
+      "status": "active",
+      "tiktok_user": "campusplug_sa",
+      "handles": {"instagram": "@campusplugsa", "threads": "@campusplugsa", "facebook": "facebook.com/campusplugsa",
+                  "tiktok": "@campusplug_sa", "x": "@CampusPlug_SA", "youtube": "@CampusPlugSa", "linkedin": "linkedin.com/company/campusplugsa"},
+      "env": {"meta": "META_PAGE_TOKEN", "threads": "THREADS_TOKEN"},
+      "threads_state": "opportunities/state/threads-token.json",
+      "bots": ["campaign/run.py", "opportunities/scripts/meta_post.py", "opportunities/scripts/channel_post.py"],
+      "hashtag_core": ["#CampusPlug"]
+    },
+    "soshal": {
+      "name": "So-Shal",
+      "status": "active",
+      "tiktok_user": "soshalapp",
+      "handles": {"instagram": "@soshalapp", "threads": "@soshalapp", "facebook": "facebook.com/soshalapp",
+                  "tiktok": "@soshalapp", "x": "@soshalapp", "youtube": "@soshalapp", "linkedin": "linkedin.com/company/so-shal"},
+      "env": {"meta": "SOSHAL_META_PAGE_TOKEN", "threads": "SOSHAL_THREADS_TOKEN"},
+      "threads_state": "soshal/state/threads-token.json",
+      "bots": ["soshal/post.py", "soshal/inbox.py", "soshal/digest.py"],
+      "hashtag_core": ["#SoShal"]
+    },
+    "plugstore": {
+      "name": "Plug Store",
+      "status": "posts_via_campusplug",
+      "note": "No own accounts: store-sync/store-social posts through Campus Plug's accounts, so Campus Plug lessons cover it."
+    },
+    "natu": {"name": "NATU", "status": "on_hold"},
+    "poultryhub": {"name": "Poultry Hub", "status": "on_hold"},
+    "boerboel": {"name": "Boerboel Hub", "status": "on_hold"},
+    "loyalty": {"name": "Loyalty & Reward", "status": "no_accounts_yet"}
+  }
+}
