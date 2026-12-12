@@ -159,9 +159,9 @@ def linkedin():
     state = secrets.token_urlsafe(16)
     url = "https://www.linkedin.com/oauth/v2/authorization?" + urllib.parse.urlencode({
         "response_type": "code", "client_id": cid, "redirect_uri": "https://campusplug.club/", "state": state,
-        "scope": "w_organization_social r_organization_social rw_organization_admin"})
-    print("\nOpen this, sign in as the admin of BOTH pages (Campus Plug + So-Shal) and click Allow:\n" + url)
-    webbrowser.open(url)
+        "scope": "w_organization_social r_organization_social rw_organization_admin r_basicprofile"})
+    print("\nCopy this link into CHROME (where LinkedIn is signed in as Mbutho Mapalala, Super admin of both\n"
+          "pages: Campus Plug + So-Shal) and click Allow. Don't use another browser or LinkedIn account:\n\n" + url)
     back = getpass.getpass("\nPaste the full address you land on (https://campusplug.club/?code=...) (hidden): ").strip()
     q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(back).query))
     if q.get("state") != state or "code" not in q:

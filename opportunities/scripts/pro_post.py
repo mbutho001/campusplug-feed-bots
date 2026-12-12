@@ -231,9 +231,17 @@ def linkedin_check():
     if not tok:
         return "LinkedIn: secrets not set"
     org = _env("LINKEDIN_ORG_ID") or LINKEDIN_ORG_DEFAULT
+    who = "?"
+    try:   # whose login this is (r_basicprofile); a wrong account is the usual reason for "admin of []"
+        req = urllib.request.Request("https://api.linkedin.com/v2/me", headers={"Authorization": f"Bearer {tok}"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            me = json.loads(r.read())
+        who = f"{me.get('localizedFirstName', '')} {me.get('localizedLastName', '')}".strip() or "?"
+    except Exception:  # noqa: BLE001
+        pass
     data, _ = _li("GET", "/organizationAcls?q=roleAssignee", tok)
     roles = [f"{e.get('organization')}={e.get('role')}/{e.get('state')}" for e in data.get("elements", [])]
     orgs = [e.get("organization") for e in data.get("elements", [])
             if e.get("role") in ("ADMINISTRATOR", "CONTENT_ADMINISTRATOR") and e.get("state") == "APPROVED"]
-    return (f"LinkedIn: admin of {orgs}; posting as urn:li:organization:{org}"
+    return (f"LinkedIn ({who}): admin of {orgs}; posting as urn:li:organization:{org}"
             + ("" if orgs else f" (all page roles on this login: {roles or 'none'})"))
