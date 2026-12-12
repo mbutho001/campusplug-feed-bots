@@ -1,0 +1,26 @@
+{
+ "slots": [
+  "06:00",
+  "10:00",
+  "14:00",
+  "18:00",
+  "22:00"
+ ],
+ "recent_days": 7,
+ "recycle_days": 10,
+ "backfill_gap_s": 45,
+ "brands": {
+  "campusplug": {
+   "on": true,
+   "org": "145421420",
+   "link": "PLAY",
+   "cta": "Get Campus Plug free on Android: {link}"
+  },
+  "soshal": {
+   "on": true,
+   "org": "145525501",
+   "link": "so-shal.vercel.app/li",
+   "cta": "Get So-Shal free on Android: {link}"
+  }
+ }
+}

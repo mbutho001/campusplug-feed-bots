@@ -95,6 +95,8 @@ REPEAT = {
     "store-social": (7, 21, 0, STORE, [PY, "run.py", "social"], 15),
     # So-Shal launch campaign (soshal/queue.json): off until soshal/config.json is live with a go_live date.
     "soshal-post": (6, 23, 0, SOSHAL, [PY, "post.py"], 30),
+    # LinkedIn, both company pages, one post every 4 hours (growth/linkedin.json slots).
+    "linkedin": (6, 23, 0, GROWTH, [PY, "linkedin.py"], 15),
 }
 
 # Manual-only jobs (run with --only): token checks that post nothing.
@@ -115,6 +117,9 @@ MANUAL = {
     "yt-backfill": (OPP, [PY, "scripts/yt_backfill.py"], 90),
     "soshal-check": (SOSHAL, [PY, "post.py", "--check"], 5),
     "growth-dry": (GROWTH, [PY, "nightly.py", "--dry-run"], 5),
+    # Post every recent post that never reached LinkedIn (both pages, oldest first), then the dry run.
+    "linkedin-backfill": (GROWTH, [PY, "linkedin.py", "--backfill"], 40),
+    "linkedin-dry": (GROWTH, [PY, "linkedin.py", "--dry-run"], 5),
     # Is Campus Plug's WhatsApp linked device still logged in, and which channel does it reach? (no post)
     "wa-check": (OPP, ["node", "scripts/wa/wa_post.mjs", "--check"], 5),
     "soshal-dry": (SOSHAL, [PY, "post.py", "--dry-run"], 5),
@@ -132,7 +137,8 @@ LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
             "soshal-inbox": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
-            "growth-nightly": "growth", "growth-dry": "growth"}
+            "growth-nightly": "growth", "growth-dry": "growth",
+            "linkedin": "linkedin", "linkedin-backfill": "linkedin", "linkedin-dry": "linkedin"}
 
 
 def hm(text):

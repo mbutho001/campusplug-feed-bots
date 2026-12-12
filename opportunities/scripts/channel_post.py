@@ -284,6 +284,8 @@ def run(dry, only=None, force=False):
         if platform in ("tiktok", "youtube") and not video.exists():
             print(f"{key}: no Short for today - skipped")
             continue
+        if platform == "linkedin":
+            continue  # LinkedIn runs from growth/linkedin.py (every 4 hours, both pages)
         if platform in ("whatsapp", "x", "linkedin") and not files:
             print(f"{key}: no staged fliers - skipped")
             continue
