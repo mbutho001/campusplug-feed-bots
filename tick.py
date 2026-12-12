@@ -115,6 +115,8 @@ MANUAL = {
     "yt-backfill": (OPP, [PY, "scripts/yt_backfill.py"], 90),
     "soshal-check": (SOSHAL, [PY, "post.py", "--check"], 5),
     "growth-dry": (GROWTH, [PY, "nightly.py", "--dry-run"], 5),
+    # Is Campus Plug's WhatsApp linked device still logged in, and which channel does it reach? (no post)
+    "wa-check": (OPP, ["node", "scripts/wa/wa_post.mjs", "--check"], 5),
     "soshal-dry": (SOSHAL, [PY, "post.py", "--dry-run"], 5),
     "soshal-inbox-now": (SOSHAL, [PY, "inbox.py"], 20),
     "cp-inbox-now": (CAMP, [PY, "inbox.py"], 20),
