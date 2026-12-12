@@ -171,14 +171,7 @@ def linkedin():
         "redirect_uri": "https://campusplug.club/"})
     os.environ.update(LINKEDIN_CLIENT_ID=cid, LINKEDIN_CLIENT_SECRET=csec,
                       LINKEDIN_ACCESS_TOKEN=tok["access_token"], LINKEDIN_REFRESH_TOKEN="")
-    import pro_post
-    check = pro_post.linkedin_check()
-    print(check)
-    # One login serves both brands' company pages (growth/brands.json): Campus Plug + So-Shal.
-    missing = [o for o in ("145421420", "145525501") if f"urn:li:organization:{o}" not in check]
-    if missing:
-        print(f"WARNING: this login is not admin of organization(s) {missing}: those pages won't post. "
-              "Add this person as page admin (Page -> Admin tools -> Manage admins) and rerun.")
+    # Save first: a failing check must never throw away a good login.
     set_secret("LINKEDIN_CLIENT_ID", cid)
     set_secret("LINKEDIN_CLIENT_SECRET", csec)
     set_secret("LINKEDIN_ACCESS_TOKEN", tok["access_token"])
@@ -187,6 +180,18 @@ def linkedin():
         print("Saved (with refresh token - renews itself).")
     else:
         print("Saved. No refresh token was issued: rerun this every ~60 days.")
+    import pro_post
+    try:
+        check = pro_post.linkedin_check()
+    except Exception as exc:  # noqa: BLE001
+        print(f"Saved, but the page check failed: {exc}")
+        return
+    print(check)
+    # One login serves both brands' company pages (growth/brands.json): Campus Plug + So-Shal.
+    missing = [o for o in ("145421420", "145525501") if f"urn:li:organization:{o}" not in check]
+    if missing:
+        print(f"WARNING: this login is not admin of organization(s) {missing}: those pages won't post. "
+              "Add this person as page admin (Page -> Admin tools -> Manage admins) and rerun.")
 
 
 if __name__ == "__main__":
