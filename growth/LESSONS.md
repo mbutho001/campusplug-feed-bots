@@ -13,7 +13,8 @@ Skill: `growth-lessons` (~/.claude/skills/growth-lessons). Parity column: ✅ do
 | L06 | Salute and partner posts mentioned the organiser but only reached our own (zero) audience. | Salute/partner posts invite the organiser as an Instagram Collab co-author (shows on their profile too) and @mention them on Threads/X. Ask them to repost. | meta_post.ig_post(collaborators), soshal collaborators() | ✅ (pass item["collab"]) | ✅ auto on salutes |
 | L07 | Daily failures sat silently in logs for days (CP, Nov). | Every brand has an evening digest with posted / FAILED / not posted. | soshal/digest.py, growth/nightly.py | ✅ | ✅ |
 | L08 | A stock photo showed minors on an 18+ brand. | 18+ brands: check every photo for minors before it enters assets. | soshal/assets/photos/CREDITS.json | n/a (students) | ✅ |
-| L09 | Unconnected platforms (X, LinkedIn) "post" nothing for weeks while the plan counts them. | Plans count only connected platforms; the digest lists what is off and why. | config skip_platforms | ⏳ X + LinkedIn need tokens | ⏳ X needs a token |
+| L09 | Unconnected platforms (X, LinkedIn) "post" nothing for weeks while the plan counts them. | Plans count only connected platforms; the digest lists what is off and why. | config skip_platforms | ⏳ X needs a token; LinkedIn code ready, owner runs `channel_token.py linkedin` | ⏳ X needs a token; LinkedIn page posting added 2026-12-12 (Mon/Wed/Fri + salutes), same login |
+| L10 | LinkedIn's Posts API reads text as markup: ( ) @ # _ etc. cut or break posts. | Every LinkedIn post goes through pro_post.li_text (escapes markup, real hashtags). One admin login + one app serve every brand's page (org id per brand). | opportunities/scripts/pro_post.py | ✅ | ✅ |
 
 ## How to add a lesson
 1. Add a row (next ID), state the rule, link the code.
