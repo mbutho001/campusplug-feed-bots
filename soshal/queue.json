@@ -1452,16 +1452,6 @@
       ]
     },
     {
-      "id": "d11-whatsapp-0830",
-      "day": 11,
-      "time": "08:30",
-      "platform": "whatsapp",
-      "text": "#BeTheConnector Saturday 🙌 Sundowners happen because one person picks a spot and a time. Salute to them.\n\nGet So-Shal free: so-shal.vercel.app/wa",
-      "media": [
-        "media/x11-square.png"
-      ]
-    },
-    {
       "id": "d11-facebook-1000",
       "day": 11,
       "time": "10:00",
@@ -1492,6 +1482,16 @@
       ]
     },
     {
+      "id": "d11-whatsapp-1100",
+      "day": 11,
+      "time": "11:00",
+      "platform": "whatsapp",
+      "text": "*#BeTheConnector salute* 🙌\n\nTo OneLove Productions, who bring the festival family together every New Year. Connexion NYE Festival #9 runs 30 Dec to 2 Jan near Richmond, KZN.\n\nGoing with your crew? Plan it together on So-Shal: so-shal.vercel.app/wa",
+      "media": [
+        "media/salute_onelove-square.png"
+      ]
+    },
+    {
       "id": "d11-instagram-1200",
       "day": 11,
       "time": "12:00",
@@ -1499,6 +1499,36 @@
       "text": "Sundowners this week? Somebody has to pick the spot. Be that somebody. 🌅 #BeTheConnector\n\nFounding members get in first. Link in bio. #SoShal #BeTheConnector #Mzansi",
       "media": [
         "assets/video/R11.mp4"
+      ]
+    },
+    {
+      "id": "d11-facebook-1230",
+      "day": 11,
+      "time": "12:30",
+      "platform": "facebook",
+      "text": "#BeTheConnector salute 🙌 To OneLove Productions, the crew behind Connexion NYE Festival #9 (30 Dec to 2 Jan near Richmond, KZN). Every year they bring the festival family together for New Year. Tag who you're going with 👇\n\nso-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/salute_onelove-square.png"
+      ]
+    },
+    {
+      "id": "d11-x-1230",
+      "day": 11,
+      "time": "12:30",
+      "platform": "x",
+      "text": "Salute to OneLove Productions for Connexion NYE Festival #9, 30 Dec to 2 Jan near Richmond, KZN. #BeTheConnector",
+      "media": [
+        "media/salute_onelove-square.png"
+      ]
+    },
+    {
+      "id": "d11-instagram-1300",
+      "day": 11,
+      "time": "13:00",
+      "platform": "instagram",
+      "text": "#BeTheConnector salute to @onelove_productions_sa 🙌 Connexion NYE Festival #9, 30 Dec to 2 Jan near Richmond, KZN. Tag your festival crew.\n\nLink in bio. #SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/salute_onelove-portrait.png"
       ]
     },
     {
@@ -1537,6 +1567,16 @@
         "BeTheConnector",
         "festive season",
         "social app"
+      ]
+    },
+    {
+      "id": "d11-threads-1800",
+      "day": 11,
+      "time": "18:00",
+      "platform": "threads",
+      "text": "Salute to @onelove_productions_sa for Connexion NYE #9 🙌 Who's seeing in 2027 at a festival?",
+      "media": [
+        "media/salute_onelove-portrait.png"
       ]
     },
     {

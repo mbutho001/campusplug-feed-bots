@@ -200,8 +200,24 @@ DAYS = [
     },
     {  # d11 Sat 19 Dec: #BeTheConnector Saturday, Cape Town
         "cards": [P("salute2", "blouberg-table-mountain", "Salute to the road-trip driver.",
-                    "Snacks sorted, playlist ready, nobody left behind.", "#BeTheConnector")],
+                    "Snacks sorted, playlist ready, nobody left behind.", "#BeTheConnector"),
+                  P("salute_onelove", "fireworks", "Salute to the Connexion NYE crew.",
+                    "OneLove Productions bring the festival family together near Richmond, KZN. 30 Dec to 2 Jan.",
+                    "#BeTheConnector")],
         "posts": [
+            # Founding Connector salute, OK given by DM 2026-12-12 (connectors.csv c0099)
+            ("11:00", "whatsapp", "salute_onelove", "*#BeTheConnector salute* 🙌\n\nTo OneLove Productions, who bring "
+             "the festival family together every New Year. Connexion NYE Festival #9 runs 30 Dec to 2 Jan near "
+             "Richmond, KZN.\n\nGoing with your crew? Plan it together on So-Shal: {link}"),
+            ("12:30", "facebook", "salute_onelove", "#BeTheConnector salute 🙌 To OneLove Productions, the crew behind "
+             "Connexion NYE Festival #9 (30 Dec to 2 Jan near Richmond, KZN). Every year they bring the festival "
+             "family together for New Year. Tag who you're going with 👇\n\n{link}\n\n" + TAGS),
+            ("13:00", "instagram", "salute_onelove", "#BeTheConnector salute to @onelove_productions_sa 🙌 Connexion "
+             "NYE Festival #9, 30 Dec to 2 Jan near Richmond, KZN. Tag your festival crew.\n\nLink in bio. " + TAGS),
+            ("18:00", "threads", "salute_onelove", "Salute to @onelove_productions_sa for Connexion NYE #9 🙌 Who's "
+             "seeing in 2027 at a festival?"),
+            ("12:30", "x", "salute_onelove", "Salute to OneLove Productions for Connexion NYE Festival #9, 30 Dec to "
+             "2 Jan near Richmond, KZN. #BeTheConnector"),
             ("10:00", "facebook", "salute2", "#BeTheConnector Saturday 🚗 Salute to the holiday road-trip driver: "
              "snacks sorted, playlist ready, nobody left behind. Tag yours.\n\n{link}"),
             ("10:30", "instagram", "salute2", "Salute to the road-trip driver 🚗 Tag yours. #BeTheConnector\n\n"
