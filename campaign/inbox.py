@@ -60,7 +60,7 @@ or a student bundle), a post about it with the app link on each of their social 
 their bio until 30 April, and replies to student chats within a day. Next steps: 1) reply with their business name,
 what they sell and the student deal; 2) download Campus Plug and list their products; 3) send their best product
 photo; we send their link and post script.
-AMBASSADOR pilot (18+ students, Durban campuses first: UKZN, DUT, MUT, others welcome): bring their campus onto the app
+AMBASSADOR pilot (18+ students at any SA university, college or TVET): bring their campus onto the app
 with their own invite link, run polls and meet-ups, build marketing experience; ambassadors who put in the work get a
 reference letter from QCONNEC. No pay, no prizes. Next steps: reply with name, campus, year of study and Instagram or
 TikTok handle; download the app and sign up.

@@ -129,7 +129,7 @@ def render_html(greeting, paras, steps=None, cta=None, after=None, sign="The So-
         links = " &nbsp;·&nbsp; ".join(f'<a href="{u}" style="color:{C["violet"]};text-decoration:none">{n}</a>'
                                            for n, u in SOCIALS[:4])
         foot = (f'<tr><td style="padding:20px 32px 28px;font:13px/1.6 {font};color:{C["muted"]};text-align:center">'
-                f'Follow So-Shal: {links}<br><br>{_e(OPT_OUT)}<br>So-Shal is a QCONNEC app, Durban, South Africa.'
+                f'Follow So-Shal: {links}<br><br>{_e(OPT_OUT)}<br>So-Shal is a QCONNEC app, South Africa.'
                 f'</td></tr>')
     pre = (f'<div style="display:none;max-height:0;overflow:hidden;opacity:0">{_e(preheader)}'
            f'{"&#847;&zwnj;&nbsp;" * 30}</div>') if preheader else ""

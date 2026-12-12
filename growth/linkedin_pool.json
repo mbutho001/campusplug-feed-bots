@@ -44,7 +44,7 @@
     {
       "id": "cp-qconnec-1",
       "image": "campaign/assets/screens/checkin.jpg",
-      "text": "Campus Plug is built and run by QCONNEC, a Durban-based team that builds member, marketplace and community apps for South African organisations.\n\nThe same approach runs through all of it: offline-first Android apps, a web console for the people who run them, and POPIA-minded data handling. If your organisation needs to reach its members, students or customers directly, we would like to hear what you are working on.\n\n#AppDevelopment #SouthAfrica #Durban"
+      "text": "Campus Plug is built and run by QCONNEC, a South African team that builds member, marketplace and community apps for South African organisations.\n\nThe same approach runs through all of it: offline-first Android apps, a web console for the people who run them, and POPIA-minded data handling. If your organisation needs to reach its members, students or customers directly, we would like to hear what you are working on.\n\n#AppDevelopment #SouthAfrica #Apps"
     },
     {
       "id": "cp-points-1",
@@ -111,7 +111,7 @@
     {
       "id": "ss-founders-1",
       "image": "soshal/media/goodwill-square.png",
-      "text": "So-Shal is built by QCONNEC in Durban, the same team behind the Campus Plug student app.\n\nBoth apps start from the same belief: people in South Africa want to show up for each other, and the tools they have make it harder than it should be. So-Shal is for adults who want more plans that actually happen. If that resonates with you as a user, an organiser or a partner, we would like to hear from you.\n\n#Startup #Durban #SouthAfrica"
+      "text": "So-Shal is built by QCONNEC, the South African team behind the Campus Plug student app.\n\nBoth apps start from the same belief: people in South Africa want to show up for each other, and the tools they have make it harder than it should be. So-Shal is for adults who want more plans that actually happen. If that resonates with you as a user, an organiser or a partner, we would like to hear from you.\n\n#Startup #Community #SouthAfrica"
     },
     {
       "id": "ss-invite-1",
@@ -163,7 +163,7 @@
     {
       "id": "qc-idea-1",
       "image": "campaign/assets/screens/invite.jpg",
-      "text": "Have an idea for an app you want to build?\n\nQCONNEC takes ideas from a scoping session to a working Android app, with a web console and a back end, and keeps running it after launch. We start with what the people using it need, then build the smallest version that proves it.\n\nTell us what you're thinking about. Message the page and we'll set up a first conversation.\n\n#Startups #AppDevelopment #Durban"
+      "text": "Have an idea for an app you want to build?\n\nQCONNEC takes ideas from a scoping session to a working Android app, with a web console and a back end, and keeps running it after launch. We start with what the people using it need, then build the smallest version that proves it.\n\nTell us what you're thinking about. Message the page and we'll set up a first conversation.\n\n#Startups #AppDevelopment #SouthAfrica"
     },
     {
       "id": "qc-brands-1",
@@ -176,9 +176,9 @@
       "text": "Hiring graduates in 2027?\n\nCampus Plug, built by QCONNEC, shares bursaries, internships, learnerships and graduate programmes with South African students every day, with the closing date up front. Listing is free. Send the official link and closing date to the Campus Plug page and it goes on the daily list.\n\n#GraduateRecruitment #Internships #SouthAfrica"
     },
     {
-      "id": "qc-durban-1",
+      "id": "qc-southafrica-1",
       "image": "soshal/media/goodwill-square.png",
-      "text": "Built in Durban, for South Africa.\n\nQCONNEC is a Durban team building apps that improve quality of life: Campus Plug for students, So-Shal for real-world social plans, and member apps for organisations. We know the realities our users live with, from data costs to load-shedding, because we live with them too.\n\nFollow along as we build, and say hello if you're working on something similar.\n\n#Durban #KZN #TechInAfrica"
+      "text": "Built in South Africa, for South Africa.\n\nQCONNEC builds apps that improve quality of life: Campus Plug for students at universities, colleges and TVETs across the country, So-Shal for real-world social plans in any city, and member apps for organisations. We know the realities our users live with, from data costs to load-shedding, because we live with them too.\n\nFollow along as we build, and say hello if you're working on something similar.\n\n#SouthAfrica #TechInAfrica #Apps"
     },
     {
       "id": "qc-speed-1",
