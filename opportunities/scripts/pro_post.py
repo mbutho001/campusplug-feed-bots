@@ -231,6 +231,9 @@ def linkedin_check():
     if not tok:
         return "LinkedIn: secrets not set"
     org = _env("LINKEDIN_ORG_ID") or LINKEDIN_ORG_DEFAULT
-    data, _ = _li("GET", f"/organizationAcls?q=roleAssignee&role=ADMINISTRATOR&state=APPROVED", tok)
-    orgs = [e.get("organization") for e in data.get("elements", [])]
-    return f"LinkedIn: admin of {orgs}; posting as urn:li:organization:{org}"
+    data, _ = _li("GET", "/organizationAcls?q=roleAssignee", tok)
+    roles = [f"{e.get('organization')}={e.get('role')}/{e.get('state')}" for e in data.get("elements", [])]
+    orgs = [e.get("organization") for e in data.get("elements", [])
+            if e.get("role") in ("ADMINISTRATOR", "CONTENT_ADMINISTRATOR") and e.get("state") == "APPROVED"]
+    return (f"LinkedIn: admin of {orgs}; posting as urn:li:organization:{org}"
+            + ("" if orgs else f" (all page roles on this login: {roles or 'none'})"))
