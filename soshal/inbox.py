@@ -44,15 +44,8 @@ sys.path.insert(0, str(ROOT / "trend-bots" / "engine"))
 import llm  # noqa: E402
 import copy_lint  # noqa: E402  (marketingskills AI-tell rules + check)
 
-FACTS = """So-Shal is a free Android app (Google Play, South Africa) for turning "we should" into real plans with
-people nearby. LIVE today: sign in with Google or an email code, a profile with your interests and city, invite your
-crew (WhatsApp, share link, contacts), private reports, block, push notifications, Help & feedback in the app.
-COMING SOON (never say these work yet): making plans, "I'm in", "It's on", Discover, Shals (small groups), chats,
-club sessions. iPhone: coming soon. Download: https://so-shal.vercel.app/get . Help: support@qconnec.co.za .
-Partnerships/venues: sales@qconnec.co.za . Privacy: privacy@qconnec.co.za . Safety: safety@qconnec.co.za .
-Our outreach offer to clubs, hosts and event organisers: a free #BeTheConnector Saturday shout-out on our Facebook,
-Instagram, Threads and WhatsApp Channel (tagged, linked, with their OK and their photo), plus Founding Connector
-early access when plans launch. No money, no paid deals. Never invent numbers, users, partners or features."""
+import comms  # noqa: E402  shared facts + growth ask (owner rule 2026-12-12)
+FACTS = comms.FACTS + "\n\n" + comms.GROWTH_RULES
 
 SYSTEM = ("You answer messages sent to So-Shal's social accounts. Voice: warm, brief, South African English, "
           "no emojis overload (one at most), no hashtags except #BeTheConnector when relevant, never pushy. "
@@ -64,9 +57,12 @@ PROMPT = """Message on {platform} ({kind}) from @{who}:
 Classify it and, if it is safe, write our reply (max 60 words for DMs, 30 for comments; a comment reply starts
 with @{who}). Categories:
   auto_ok: praise / thanks / emoji-only love; a simple question the facts answer; "how/where do I download";
-           a club/host/organiser saying yes or keen to our #BeTheConnector feature (reply: thank them, ask for a
-           photo they're happy for us to use and their regular session day/time or event date, say we'll tag them
-           in a Saturday post); a no-thanks (reply: graceful thanks, no follow-up).
+           a club/host/organiser saying yes or keen (reply: thank them, then the three steps in one or two short
+           sentences: download So-Shal at https://so-shal.vercel.app/get?src=ig_dm , post their event or session as a
+           plan themselves (purple button in the middle, "Your own idea"), invite their crew from the app; once it
+           is up, send us a screenshot and we'll shout it out on our socials); a no-thanks (reply: graceful thanks,
+           no follow-up). Every auto_ok reply to a person (not to spam) ends by inviting them to download So-Shal
+           and post a plan, unless they said no.
   human: complaints, bugs, account/login problems, safety, privacy, data deletion, money or paid partnership
          terms, media/press, anything personal or unclear, anything the facts do not answer.
   ignore: spam, scams, bots, unrelated promotion.
