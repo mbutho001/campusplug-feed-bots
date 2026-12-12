@@ -17,6 +17,8 @@ Skill: `growth-lessons` (~/.claude/skills/growth-lessons). Parity column: ✅ do
 | L10 | LinkedIn's Posts API reads text as markup: ( ) @ # _ etc. cut or break posts. | Every LinkedIn post goes through pro_post.li_text (escapes markup, real hashtags). One admin login + one app serve every brand's page (org id per brand). | opportunities/scripts/pro_post.py | ✅ | ✅ |
 | L11 | The LinkedIn Allow page opened in the default browser and connected a non-admin account ("admin of []"). | Every OAuth helper prints whose account it connected and the pages it can manage; OAuth links are opened in Chrome, where the admin is signed in. | channel_token.py, pro_post.linkedin_check | ✅ | ✅ |
 
+| L12 | One-post-a-week LinkedIn and per-bot LinkedIn slots left the pages near empty; DMs are where LinkedIn converts. | One LinkedIn engine for every brand (growth/linkedin.py): 5 slots a day, fresh brand posts first, LinkedIn-native audience posts at 10:00 and 18:00, backfill of missed posts. DMs stay human-sent from the founder profile with prepared lists and templates (no automation: LinkedIn User Agreement). | growth/linkedin.py, linkedin_pool.json, plan doc PjrwJQ45K1HPYUazNnpGMV | ✅ | ✅ |
+
 ## How to add a lesson
 1. Add a row (next ID), state the rule, link the code.
 2. Implement it for every active brand, in shared code (`growth/`, `opportunities/scripts/`) where possible.

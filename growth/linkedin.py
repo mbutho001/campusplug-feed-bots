@@ -155,11 +155,16 @@ def stale(c, today):
     return c["date"] < today.isoformat() and bool(STALE.search(c["text"]))
 
 
-def candidates(brand, st, cfg, now, fresh_only=False, oldest_first=False):
+def candidates(brand, st, cfg, now, fresh_only=False, oldest_first=False, pool_first=False):
     done = st.get("posted", {}).get(brand, {})
     fresh = [c for c in FRESH[brand](now.date(), cfg.get("recent_days", 7))
              if c["key"] not in done and not stale(c, now.date())]
     fresh.sort(key=lambda c: (c["date"], c.get("time", "")), reverse=not oldest_first)
+    if pool_first and not fresh_only:
+        # Audience slots (partners, employers, organisers) lead with a LinkedIn-native post.
+        yield from pool_pick(brand, st, cfg, now)
+        yield from fresh
+        return
     yield from fresh
     if not fresh_only:
         yield from pool_pick(brand, st, cfg, now)
@@ -201,7 +206,7 @@ def main():
             key = f"{now.date()} {hhmm} {brand}"
             if key in slots and not a.dry_run:
                 continue
-            for item in candidates(brand, st, cfg, now):
+            for item in candidates(brand, st, cfg, now, pool_first=hhmm in cfg.get("pool_first_slots", [])):
                 if post(brand, item, bcfg, st, a.dry_run, log):
                     slots[key] = item["key"]
                     break

@@ -22,5 +22,9 @@
    "link": "so-shal.vercel.app/li",
    "cta": "Get So-Shal free on Android: {link}"
   }
- }
+ },
+ "pool_first_slots": [
+  "10:00",
+  "18:00"
+ ]
 }
