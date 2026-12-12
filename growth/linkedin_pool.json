@@ -123,5 +123,67 @@
       "image": "soshal/media/launch-square.png",
       "text": "So-Shal is in its founding-member phase in South Africa, and founding members shape what comes next.\n\nIf you join now, post a plan, and tell us what works and what doesn't, that feedback goes straight into the next release. We read every message sent through Help & feedback in the app.\n\nFree on Android: {link}\n\n#FoundingMembers #Startup #SouthAfrica"
     }
+  ],
+  "qconnec": [
+    {
+      "id": "qc-why-1",
+      "image": "campaign/assets/screens/checkin.jpg",
+      "text": "Most organisations in South Africa still reach their members through WhatsApp forwards, and nobody can tell which message is the real one.\n\nQCONNEC builds member apps that give an organisation one verified voice: notices that arrive as push alerts, a feed members can trust, and a web console where the comms team publishes, schedules and sees who was reached. If your members, students or customers need to hear from you directly, message the page.\n\n#DigitalTransformation #SouthAfrica #Membership"
+    },
+    {
+      "id": "qc-offline-1",
+      "image": "campaign/assets/screens/tools.jpg",
+      "text": "An app that only works with good signal works for some South Africans, some of the time.\n\nEvery app we build at QCONNEC starts offline-first: saved feeds, documents and tools open without a connection, and anything sent while offline goes out when the signal returns. It is the first design decision on every project, because load-shedding and data costs are part of daily life for most of the people our clients serve.\n\n#ProductDesign #SouthAfrica #MobileApps"
+    },
+    {
+      "id": "qc-campusplug-1",
+      "image": "campaign/assets/screens/poll.jpg",
+      "text": "Campus Plug is ours, and it is also our proof.\n\nWe built and run the Campus Plug student app ourselves: a campus feed, a marketplace, rewards, student tools that work offline, and a back office that runs it day to day. The same architecture sits behind the apps we build for organisations, so clients see a working product before they commit, not a slide.\n\nIf you would like a 15-minute walkthrough, message the page.\n\n#AppDevelopment #EdTech #SouthAfrica"
+    },
+    {
+      "id": "qc-soshal-1",
+      "image": "soshal/media/launch-square.png",
+      "text": "We believe people are tired of screens.\n\nThat belief is why QCONNEC built So-Shal, a social app whose whole job is to get people off the phone and into real plans: someone posts a run, a hike or a padel game, others tap I'm in, and everyone shows up. It is live on Android in South Africa.\n\nWe build products we would want to use ourselves. If you're working on something that brings people together, we'd like to hear about it.\n\n#Wellbeing #Community #SouthAfrica"
+    },
+    {
+      "id": "qc-popia-1",
+      "image": "campaign/assets/screens/tools.jpg",
+      "text": "POPIA is not a checkbox at the end of an app project.\n\nAt QCONNEC, data protection decides how an app is built from day one: what we collect and why, who can see it, how a member deletes their account, and what the admin console can and cannot show. Members trust an organisation's app when it asks for less and explains more.\n\nIf you're planning an app for your members and want a second opinion on the data side, message the page.\n\n#POPIA #Privacy #SouthAfrica"
+    },
+    {
+      "id": "qc-console-1",
+      "image": "campaign/assets/screens/checkin.jpg",
+      "text": "The app members download is half the product. The other half is the console your team uses every day.\n\nEvery QCONNEC app ships with a web console: publish a notice, schedule it, moderate posts, manage members and roles, and see what was read. Built so a comms officer can run it without calling a developer.\n\n#Operations #DigitalTransformation #SouthAfrica"
+    },
+    {
+      "id": "qc-behaviour-1",
+      "image": "campaign/assets/screens/poll.jpg",
+      "text": "What people actually do tells you more than what they say in a survey.\n\nAt QCONNEC we are building consumer behavioural intelligence into our own products: understanding, with consent and in aggregate, which features people return to, what helps them and what they ignore. It shapes what we build next for students and for adults looking for real-world plans.\n\nIf you work in consumer insight or AI and this interests you, we'd like to connect.\n\n#ConsumerInsights #AI #SouthAfrica"
+    },
+    {
+      "id": "qc-idea-1",
+      "image": "campaign/assets/screens/invite.jpg",
+      "text": "Have an idea for an app you want to build?\n\nQCONNEC takes ideas from a scoping session to a working Android app, with a web console and a back end, and keeps running it after launch. We start with what the people using it need, then build the smallest version that proves it.\n\nTell us what you're thinking about. Message the page and we'll set up a first conversation.\n\n#Startups #AppDevelopment #Durban"
+    },
+    {
+      "id": "qc-brands-1",
+      "image": "campaign/assets/screens/poll.jpg",
+      "text": "Brand custodians: the best placement is somewhere people already go for help.\n\nThrough Campus Plug and So-Shal, QCONNEC works with brands that want a meaningful presence in two moments of life: students finding their feet, and adults choosing to spend time together in person. Rewards, sponsored plans and seasons, with clear rules and honest reporting.\n\nIf that fits your 2027 plans, message the page.\n\n#BrandStrategy #Partnerships #SouthAfrica"
+    },
+    {
+      "id": "qc-graduates-1",
+      "image": "campaign/assets/screens/tools.jpg",
+      "text": "Hiring graduates in 2027?\n\nCampus Plug, built by QCONNEC, shares bursaries, internships, learnerships and graduate programmes with South African students every day, with the closing date up front. Listing is free. Send the official link and closing date to the Campus Plug page and it goes on the daily list.\n\n#GraduateRecruitment #Internships #SouthAfrica"
+    },
+    {
+      "id": "qc-durban-1",
+      "image": "soshal/media/goodwill-square.png",
+      "text": "Built in Durban, for South Africa.\n\nQCONNEC is a Durban team building apps that improve quality of life: Campus Plug for students, So-Shal for real-world social plans, and member apps for organisations. We know the realities our users live with, from data costs to load-shedding, because we live with them too.\n\nFollow along as we build, and say hello if you're working on something similar.\n\n#Durban #KZN #TechInAfrica"
+    },
+    {
+      "id": "qc-speed-1",
+      "image": "campaign/assets/screens/tools.jpg",
+      "text": "Organisations often wait years for an app that arrives out of date.\n\nQCONNEC proposals run in weeks: scoping, design, build, testing with real members, launch, then ongoing support. A fixed quotation after a scoping session, so you know the cost before you commit.\n\nIf an app has been on your list for a while, message the page.\n\n#ProjectDelivery #DigitalTransformation #SouthAfrica"
+    }
   ]
 }

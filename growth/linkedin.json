@@ -21,6 +21,15 @@
    "org": "145525501",
    "link": "so-shal.vercel.app/li",
    "cta": "Get So-Shal free on Android: {link}"
+  },
+  "qconnec": {
+   "on": true,
+   "org": "109691938",
+   "link": "qconnec.co.za",
+   "cta": "More at {link}",
+   "slots": [
+    "10:00"
+   ]
   }
  },
  "pool_first_slots": [

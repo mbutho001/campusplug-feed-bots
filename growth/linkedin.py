@@ -172,7 +172,7 @@ def limited(brand, st, now):
 
 def candidates(brand, st, cfg, now, fresh_only=False, oldest_first=False, pool_first=False):
     done = st.get("posted", {}).get(brand, {})
-    fresh = [c for c in FRESH[brand](now.date(), cfg.get("recent_days", 7))
+    fresh = [c for c in FRESH.get(brand, lambda *_: [])(now.date(), cfg.get("recent_days", 7))
              if c["key"] not in done and not stale(c, now.date())]
     fresh.sort(key=lambda c: (c["date"], c.get("time", "")), reverse=not oldest_first)
     if pool_first and not fresh_only:
@@ -221,6 +221,8 @@ def main():
         if not (at <= now < at + timedelta(hours=GRACE_HOURS)) and not a.dry_run:
             continue
         for brand, bcfg in brands.items():
+            if hhmm not in bcfg.get("slots", cfg.get("slots", [])):
+                continue
             key = f"{now.date()} {hhmm} {brand}"
             if key in slots and not a.dry_run:
                 continue
