@@ -37,14 +37,14 @@ def ugc_posts(link):
         for time, platform in SLOTS[slot]:
             cap = v["cap"]
             if platform == "instagram":
-                text = f"{cap}\n\nGet So-Shal free on Google Play: link in bio.\n\n{NOTE}\n{TAGS} {v.get('tags', '')}"
+                text = f"{cap}\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\n{NOTE}\n{TAGS} {v.get('tags', '')}"
             elif platform == "tiktok":
-                text = f"{cap} Get So-Shal free, link in bio. {NOTE} {TAGS} #fyp {v.get('tags', '')}"
+                text = f"{cap} Get So-Shal free on Google Play, link in bio. iPhone coming soon. {NOTE} {TAGS} #fyp {v.get('tags', '')}"
             elif platform == "youtube":
                 text = (f"{cap}\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play "
-                        f"(Android, South Africa).\nGet it: https://{link['youtube']}\n\n{NOTE}\n{TAGS}")
+                        f"(Android, South Africa). iPhone version coming soon.\nGet it: https://{link['youtube']}\n\n{NOTE}\n{TAGS}")
             else:
-                text = f"{cap}\n\nGet So-Shal free: {link[platform]}\n\n{NOTE}" + (f"\n{TAGS}" if platform == "facebook" else "")
+                text = f"{cap}\n\nGet So-Shal free on Google Play: {link[platform]}\niPhone version coming soon.\n\n{NOTE}" + (f"\n{TAGS}" if platform == "facebook" else "")
             item = {"id": f"d{day}-{platform}-{time.replace(':', '')}-{v['id']}", "day": day, "time": time,
                     "platform": platform, "text": text.strip(), "media": media, "ai": True}
             if platform == "youtube":
