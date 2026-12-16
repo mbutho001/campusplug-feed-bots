@@ -100,6 +100,8 @@ def youtube_post(slot, video):
                         "categoryId": "27", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                        "embeddable": True}}
+    if slot.get("ai"):  # realistic AI-generated footage: YouTube's "altered or synthetic content" disclosure
+        meta["status"]["containsSyntheticMedia"] = True
     size = video.stat().st_size
     _, hdrs = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos"
                    "?uploadType=resumable&part=snippet,status", data=meta, want_headers=True,
@@ -167,7 +169,8 @@ def tiktok_post(slot, video):
         return tt_call("/post/publish/video/init/", tok, {
             "post_info": {"title": slot["caption"], "privacy_level": level,
                           "disable_duet": False, "disable_stitch": False, "disable_comment": False,
-                          "video_cover_timestamp_ms": 1200, "brand_organic_toggle": True},
+                          "video_cover_timestamp_ms": 1200, "brand_organic_toggle": True,
+                          **({"is_aigc": True} if slot.get("ai") else {})},
             "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size,
                             "total_chunk_count": 1}})
     inbox = False

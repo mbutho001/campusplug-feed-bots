@@ -211,14 +211,14 @@ def post_whatsapp(item):
 def post_tiktok(item):
     if not is_video(item):
         return None, "TikTok needs a video"
-    return channel_post.tiktok_post({"caption": item["text"]}, files(item)[0])
+    return channel_post.tiktok_post({"caption": item["text"], "ai": item.get("ai")}, files(item)[0])
 
 
 def post_youtube(item):
     if not is_video(item):
         return None, "YouTube needs a video"
     return channel_post.youtube_post({"title": item.get("title", item["text"][:95]), "caption": item["text"],
-                                      "tags": item.get("tags", [])}, files(item)[0])
+                                      "tags": item.get("tags", []), "ai": item.get("ai")}, files(item)[0])
 
 
 def post_linkedin(item):

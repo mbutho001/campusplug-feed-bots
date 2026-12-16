@@ -512,6 +512,11 @@ def build():
     clash = {p["id"] for p in posts} & {p["id"] for p in extra}
     assert not clash, f"extra posts clash with the base calendar: {sorted(clash)}"
     posts += extra
+    import ugc  # character UGC series (ugc.py), two videos a day on every video platform
+    u = ugc.ugc_posts(LINK)
+    clash = {p["id"] for p in posts} & {p["id"] for p in u}
+    assert not clash, f"ugc posts clash: {sorted(clash)}"
+    posts += u
     # LinkedIn now runs from growth/linkedin.py (every 4 hours); linkedin_posts() kept for reference.
     posts.sort(key=lambda p: (p["day"], p["time"]))
     q = {"note": "Built by build_week.py (Phase 1: founding members + festive 2026/27). Day 0 = go-live.",

@@ -1206,6 +1206,71 @@
       ]
     },
     {
+      "id": "d9-instagram-0930-U01",
+      "day": 9,
+      "time": "09:30",
+      "platform": "instagram",
+      "text": "Home for December and your friends are all away? Post a sunrise walk on So-Shal and see who near you says I'm in. 🌅\n\nGet So-Shal free on Google Play: link in bio.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #Durban #festiveseason #beachwalk",
+      "media": [
+        "assets/video/ugc/U01.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-tiktok-1000-U01",
+      "day": 9,
+      "time": "10:00",
+      "platform": "tiktok",
+      "text": "Home for December and your friends are all away? Post a sunrise walk on So-Shal and see who near you says I'm in. 🌅 Get So-Shal free, link in bio. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #Durban #festiveseason #beachwalk",
+      "media": [
+        "assets/video/ugc/U01.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-facebook-1030-U01",
+      "day": 9,
+      "time": "10:30",
+      "platform": "facebook",
+      "text": "Home for December and your friends are all away? Post a sunrise walk on So-Shal and see who near you says I'm in. 🌅\n\nGet So-Shal free: so-shal.vercel.app/fb\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U01.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-youtube-1100-U01",
+      "day": 9,
+      "time": "11:00",
+      "platform": "youtube",
+      "text": "Home for December and your friends are all away? Post a sunrise walk on So-Shal and see who near you says I'm in. 🌅\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa).\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U01.mp4"
+      ],
+      "ai": true,
+      "title": "Home for December, friends away? Post a plan #Shorts",
+      "tags": [
+        "So-Shal",
+        "South Africa",
+        "make friends",
+        "festive season",
+        "new year resolution",
+        "social app",
+        "things to do"
+      ]
+    },
+    {
+      "id": "d9-threads-1130-U01",
+      "day": 9,
+      "time": "11:30",
+      "platform": "threads",
+      "text": "Home for December and your friends are all away? Post a sunrise walk on So-Shal and see who near you says I'm in. 🌅\n\nGet So-Shal free: so-shal.vercel.app/th\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U01.mp4"
+      ],
+      "ai": true
+    },
+    {
       "id": "d9-instagram-1200",
       "day": 9,
       "time": "12:00",
