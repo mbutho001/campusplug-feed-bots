@@ -106,5 +106,49 @@
   "yt": "Always one short for five-a-side? #Shorts",
   "tags": "#fiveaside #football #Joburg",
   "source": "10-ryan-fivea"
+ },
+ {
+  "id": "U31",
+  "file": "assets/video/ugc/U31.mp4",
+  "theme": "outdoors",
+  "cap": "Nobody keen to hike? Post the hike on So-Shal and people near you tap I'm in. 🥾",
+  "market": "ZA",
+  "mode": "selfie",
+  "yt": "Nobody keen to hike? Post it #Shorts",
+  "tags": "#CapeTown #hiking #summer",
+  "source": "31-nomsa-selfie-hike"
+ },
+ {
+  "id": "U32",
+  "file": "assets/video/ugc/U32.mp4",
+  "theme": "resolution",
+  "cap": "New Year goal: run more. Don't wait for January. Post a run on So-Shal and runners near you tap I'm in. 🏃",
+  "market": "ZA",
+  "mode": "selfie",
+  "yt": "Running alone is boring. Fix it #Shorts",
+  "tags": "#Durban #running #newyear",
+  "source": "32-ethan-selfie-run"
+ },
+ {
+  "id": "U33",
+  "file": "assets/video/ugc/U33.mp4",
+  "theme": "festive",
+  "cap": "New city and no one to hang out with? Post the plan on So-Shal and people near you tap I'm in. ⛸️",
+  "market": "US",
+  "mode": "selfie",
+  "yt": "New in New York? Post the plan #Shorts",
+  "tags": "#NewYork #NYC #iceskating #newinthecity",
+  "source": "33-maya-nyc-skate"
+ },
+ {
+  "id": "U35",
+  "file": "assets/video/ugc/U35.mp4",
+  "theme": "festive",
+  "cap": "New in Berlin this December? Post the Christmas market on So-Shal and go with people near you. 🎄",
+  "market": "EU",
+  "mode": "narrated",
+  "yt": "Christmas market alone? Not this year #Shorts",
+  "tags": "#Berlin #Weihnachtsmarkt #christmasmarket",
+  "source": "35-lena-berlin-market"
  }
 ]
