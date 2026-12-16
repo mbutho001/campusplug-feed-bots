@@ -2926,6 +2926,61 @@
       ]
     },
     {
+      "id": "d14-instagram-1400-U36",
+      "day": 14,
+      "time": "14:00",
+      "platform": "instagram",
+      "text": "Summer in Sydney and the crew's away? Post a sunrise swim on So-Shal and people near you tap I'm in. 🌊\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #Sydney #Bondi #summer #morningswim",
+      "media": [
+        "assets/video/ugc/U36.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-tiktok-1415-U36",
+      "day": 14,
+      "time": "14:15",
+      "platform": "tiktok",
+      "text": "Summer in Sydney and the crew's away? Post a sunrise swim on So-Shal and people near you tap I'm in. 🌊 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #Sydney #Bondi #summer #morningswim",
+      "media": [
+        "assets/video/ugc/U36.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-facebook-1430-U36",
+      "day": 14,
+      "time": "14:30",
+      "platform": "facebook",
+      "text": "Summer in Sydney and the crew's away? Post a sunrise swim on So-Shal and people near you tap I'm in. 🌊\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U36.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-threads-1445-U36",
+      "day": 14,
+      "time": "14:45",
+      "platform": "threads",
+      "text": "Summer in Sydney and the crew's away? Post a sunrise swim on So-Shal and people near you tap I'm in. 🌊\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U36.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-whatsapp-1515-U36",
+      "day": 14,
+      "time": "15:15",
+      "platform": "whatsapp",
+      "text": "Summer in Sydney and the crew's away? Post a sunrise swim on So-Shal and people near you tap I'm in. 🌊\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U36.mp4"
+      ],
+      "ai": true
+    },
+    {
       "id": "d14-facebook-1600",
       "day": 14,
       "time": "16:00",
@@ -2984,6 +3039,28 @@
       ]
     },
     {
+      "id": "d14-instagram-2000-U34",
+      "day": 14,
+      "time": "20:00",
+      "platform": "instagram",
+      "text": "New to London and weekends feel long? Post a walk on So-Shal and people near you tap I'm in.\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #London #newinlondon #weekendwalk",
+      "media": [
+        "assets/video/ugc/U34.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-tiktok-2015-U34",
+      "day": 14,
+      "time": "20:15",
+      "platform": "tiktok",
+      "text": "New to London and weekends feel long? Post a walk on So-Shal and people near you tap I'm in. Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #London #newinlondon #weekendwalk",
+      "media": [
+        "assets/video/ugc/U34.mp4"
+      ],
+      "ai": true
+    },
+    {
       "id": "d14-threads-2030",
       "day": 14,
       "time": "20:30",
@@ -2992,6 +3069,39 @@
       "media": [
         "media/safety-portrait.png"
       ]
+    },
+    {
+      "id": "d14-facebook-2030-U34",
+      "day": 14,
+      "time": "20:30",
+      "platform": "facebook",
+      "text": "New to London and weekends feel long? Post a walk on So-Shal and people near you tap I'm in.\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U34.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-threads-2100-U34",
+      "day": 14,
+      "time": "21:00",
+      "platform": "threads",
+      "text": "New to London and weekends feel long? Post a walk on So-Shal and people near you tap I'm in.\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U34.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d14-whatsapp-2115-U34",
+      "day": 14,
+      "time": "21:15",
+      "platform": "whatsapp",
+      "text": "New to London and weekends feel long? Post a walk on So-Shal and people near you tap I'm in.\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U34.mp4"
+      ],
+      "ai": true
     },
     {
       "id": "d15-facebook-0700",
