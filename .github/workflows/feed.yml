@@ -136,7 +136,7 @@ jobs:
         if: always()
         run: |
           cd .state
-          rm -rf trend-bots opportunities social-radar user-stats campaign store-sync soshal growth
+          rm -rf trend-bots opportunities social-radar user-stats campaign store-sync soshal growth cpugc
           mkdir -p trend-bots opportunities/out opportunities/state social-radar/state user-stats campaign/out
           cp ../tick-state.json . 2>/dev/null || true
           rsync -a --exclude '*.lock' --exclude 'crontab.backup*' ../trend-bots/state ../trend-bots/logs trend-bots/ 2>/dev/null || true
@@ -161,6 +161,8 @@ jobs:
           rsync -a ../opportunities/logs opportunities/ 2>/dev/null || true
           # So-Shal autopost: what has been posted + its rotated Threads/TikTok tokens.
           mkdir -p soshal && rsync -a ../soshal/state ../soshal/logs soshal/ 2>/dev/null || true
+          # Campus Plug UGC videos: what has been posted (tokens are the shared opportunities/state ones).
+          mkdir -p cpugc && rsync -a ../cpugc/state ../cpugc/logs cpugc/ 2>/dev/null || true
           # Shared growth layer (growth/): TikTok drafts for the nightly mail + follower history, all brands.
           mkdir -p growth && rsync -a ../growth/state ../growth/logs growth/ 2>/dev/null || true
           # Only the listing JSON the opportunity bots post from, last 30 days (by the date in the name;

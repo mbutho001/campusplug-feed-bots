@@ -36,6 +36,7 @@ STATS = ROOT / "user-stats"
 CAMP = ROOT / "campaign"
 STORE = ROOT / "store-sync"
 SOSHAL = ROOT / "soshal"
+CPUGC = ROOT / "cpugc"
 GROWTH = ROOT / "growth"
 STATE = ROOT / "tick-state.json"
 
@@ -95,6 +96,8 @@ REPEAT = {
     "store-social": (7, 21, 0, STORE, [PY, "run.py", "social"], 15),
     # So-Shal launch campaign (soshal/queue.json): off until soshal/config.json is live with a go_live date.
     "soshal-post": (6, 23, 0, SOSHAL, [PY, "post.py"], 30),
+    # Campus Plug student UGC videos (cpugc/manifest.json, 2 a day): Reels, FB video, TikTok, Threads, YouTube, WhatsApp.
+    "cpugc-post": (11, 23, 0, CPUGC, [PY, "post.py"], 30),
     # LinkedIn, both company pages, one post every 4 hours (growth/linkedin.json slots).
     "linkedin": (6, 23, 0, GROWTH, [PY, "linkedin.py"], 15),
 }
@@ -137,7 +140,7 @@ LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
             "soshal-inbox": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
-            "growth-nightly": "growth", "growth-dry": "growth",
+            "cpugc-post": "cpugc", "growth-nightly": "growth", "growth-dry": "growth",
             "linkedin": "linkedin", "linkedin-backfill": "linkedin", "linkedin-dry": "linkedin"}
 
 

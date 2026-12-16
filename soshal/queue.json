@@ -1301,6 +1301,61 @@
       ]
     },
     {
+      "id": "d9-instagram-1400-U04",
+      "day": 9,
+      "time": "14:00",
+      "platform": "instagram",
+      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #braai #festiveseason #Soweto",
+      "media": [
+        "assets/video/ugc/U04.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-tiktok-1415-U04",
+      "day": 9,
+      "time": "14:15",
+      "platform": "tiktok",
+      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #braai #festiveseason #Soweto",
+      "media": [
+        "assets/video/ugc/U04.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-facebook-1430-U04",
+      "day": 9,
+      "time": "14:30",
+      "platform": "facebook",
+      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U04.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-threads-1445-U04",
+      "day": 9,
+      "time": "14:45",
+      "platform": "threads",
+      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U04.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d9-whatsapp-1515-U04",
+      "day": 9,
+      "time": "15:15",
+      "platform": "whatsapp",
+      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U04.mp4"
+      ],
+      "ai": true
+    },
+    {
       "id": "d9-facebook-1600",
       "day": 9,
       "time": "16:00",
@@ -1474,49 +1529,49 @@
       ]
     },
     {
-      "id": "d10-instagram-0930-U04",
+      "id": "d10-instagram-0930-U02",
       "day": 10,
       "time": "09:30",
       "platform": "instagram",
-      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #braai #festiveseason #Soweto",
+      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #CapeTown #LionsHead #hiking",
       "media": [
-        "assets/video/ugc/U04.mp4"
+        "assets/video/ugc/U02.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d10-tiktok-1000-U04",
+      "id": "d10-tiktok-1000-U02",
       "day": 10,
       "time": "10:00",
       "platform": "tiktok",
-      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #braai #festiveseason #Soweto",
+      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #CapeTown #LionsHead #hiking",
       "media": [
-        "assets/video/ugc/U04.mp4"
+        "assets/video/ugc/U02.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d10-facebook-1030-U04",
+      "id": "d10-facebook-1030-U02",
       "day": 10,
       "time": "10:30",
       "platform": "facebook",
-      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U04.mp4"
+        "assets/video/ugc/U02.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d10-youtube-1100-U04",
+      "id": "d10-youtube-1100-U02",
       "day": 10,
       "time": "11:00",
       "platform": "youtube",
-      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U04.mp4"
+        "assets/video/ugc/U02.mp4"
       ],
       "ai": true,
-      "title": "Got the fire? Post the braai, bring the people #Shorts",
+      "title": "New in Cape Town? Find people to hike with #Shorts",
       "tags": [
         "So-Shal",
         "South Africa",
@@ -1528,13 +1583,13 @@
       ]
     },
     {
-      "id": "d10-threads-1130-U04",
+      "id": "d10-threads-1130-U02",
       "day": 10,
       "time": "11:30",
       "platform": "threads",
-      "text": "The fire's ready. Post your braai on So-Shal and send it to your WhatsApp group in one tap. 🔥\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U04.mp4"
+        "assets/video/ugc/U02.mp4"
       ],
       "ai": true
     },
@@ -1547,6 +1602,61 @@
       "media": [
         "assets/video/FESTIVE15.mp4"
       ]
+    },
+    {
+      "id": "d10-instagram-1400-U11",
+      "day": 10,
+      "time": "14:00",
+      "platform": "instagram",
+      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #Drakensberg #hiking #southafrica",
+      "media": [
+        "assets/video/ugc/U11.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d10-tiktok-1415-U11",
+      "day": 10,
+      "time": "14:15",
+      "platform": "tiktok",
+      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #Drakensberg #hiking #southafrica",
+      "media": [
+        "assets/video/ugc/U11.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d10-facebook-1430-U11",
+      "day": 10,
+      "time": "14:30",
+      "platform": "facebook",
+      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U11.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d10-threads-1445-U11",
+      "day": 10,
+      "time": "14:45",
+      "platform": "threads",
+      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U11.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d10-whatsapp-1515-U11",
+      "day": 10,
+      "time": "15:15",
+      "platform": "whatsapp",
+      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U11.mp4"
+      ],
+      "ai": true
     },
     {
       "id": "d10-youtube-1700",
@@ -1597,24 +1707,24 @@
       ]
     },
     {
-      "id": "d10-instagram-2000-U02",
+      "id": "d10-instagram-2000-U03",
       "day": 10,
       "time": "20:00",
       "platform": "instagram",
-      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #CapeTown #LionsHead #hiking",
+      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #Joburg #Maboneng #thingstodo",
       "media": [
-        "assets/video/ugc/U02.mp4"
+        "assets/video/ugc/U03.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d10-tiktok-2015-U02",
+      "id": "d10-tiktok-2015-U03",
       "day": 10,
       "time": "20:15",
       "platform": "tiktok",
-      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #CapeTown #LionsHead #hiking",
+      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #Joburg #Maboneng #thingstodo",
       "media": [
-        "assets/video/ugc/U02.mp4"
+        "assets/video/ugc/U03.mp4"
       ],
       "ai": true
     },
@@ -1629,35 +1739,35 @@
       ]
     },
     {
-      "id": "d10-facebook-2030-U02",
+      "id": "d10-facebook-2030-U03",
       "day": 10,
       "time": "20:30",
       "platform": "facebook",
-      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U02.mp4"
+        "assets/video/ugc/U03.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d10-threads-2100-U02",
+      "id": "d10-threads-2100-U03",
       "day": 10,
       "time": "21:00",
       "platform": "threads",
-      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U02.mp4"
+        "assets/video/ugc/U03.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d10-whatsapp-2115-U02",
+      "id": "d10-whatsapp-2115-U03",
       "day": 10,
       "time": "21:15",
       "platform": "whatsapp",
-      "text": "New in Cape Town and nobody to hike with? Post the hike on So-Shal. Hikers near you can tap I'm in. ⛰️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U02.mp4"
+        "assets/video/ugc/U03.mp4"
       ],
       "ai": true
     },
@@ -1692,13 +1802,13 @@
       ]
     },
     {
-      "id": "d11-instagram-0930-U03",
+      "id": "d11-instagram-0930-U08",
       "day": 11,
       "time": "09:30",
       "platform": "instagram",
-      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #Joburg #Maboneng #thingstodo",
+      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #padel #Durban #newyearresolution",
       "media": [
-        "assets/video/ugc/U03.mp4"
+        "assets/video/ugc/U08.mp4"
       ],
       "ai": true
     },
@@ -1723,13 +1833,13 @@
       ]
     },
     {
-      "id": "d11-tiktok-1000-U03",
+      "id": "d11-tiktok-1000-U08",
       "day": 11,
       "time": "10:00",
       "platform": "tiktok",
-      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #Joburg #Maboneng #thingstodo",
+      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #padel #Durban #newyearresolution",
       "media": [
-        "assets/video/ugc/U03.mp4"
+        "assets/video/ugc/U08.mp4"
       ],
       "ai": true
     },
@@ -1744,13 +1854,13 @@
       ]
     },
     {
-      "id": "d11-facebook-1030-U03",
+      "id": "d11-facebook-1030-U08",
       "day": 11,
       "time": "10:30",
       "platform": "facebook",
-      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U03.mp4"
+        "assets/video/ugc/U08.mp4"
       ],
       "ai": true
     },
@@ -1765,16 +1875,16 @@
       ]
     },
     {
-      "id": "d11-youtube-1100-U03",
+      "id": "d11-youtube-1100-U08",
       "day": 11,
       "time": "11:00",
       "platform": "youtube",
-      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U03.mp4"
+        "assets/video/ugc/U08.mp4"
       ],
       "ai": true,
-      "title": "First December in Joburg? Don't go alone #Shorts",
+      "title": "Need a fourth for padel? #Shorts",
       "tags": [
         "So-Shal",
         "South Africa",
@@ -1786,13 +1896,13 @@
       ]
     },
     {
-      "id": "d11-threads-1130-U03",
+      "id": "d11-threads-1130-U08",
       "day": 11,
       "time": "11:30",
       "platform": "threads",
-      "text": "First December in Joburg? Post the market, the gig or the festival on So-Shal and go with people near you. 🌃\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U03.mp4"
+        "assets/video/ugc/U08.mp4"
       ],
       "ai": true
     },
@@ -1845,6 +1955,61 @@
       "media": [
         "assets/video/R11.mp4"
       ]
+    },
+    {
+      "id": "d11-instagram-1400-U12",
+      "day": 11,
+      "time": "14:00",
+      "platform": "instagram",
+      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #NYE #newyear #festiveseason",
+      "media": [
+        "assets/video/ugc/U12.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d11-tiktok-1415-U12",
+      "day": 11,
+      "time": "14:15",
+      "platform": "tiktok",
+      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #NYE #newyear #festiveseason",
+      "media": [
+        "assets/video/ugc/U12.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d11-facebook-1430-U12",
+      "day": 11,
+      "time": "14:30",
+      "platform": "facebook",
+      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U12.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d11-threads-1445-U12",
+      "day": 11,
+      "time": "14:45",
+      "platform": "threads",
+      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U12.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d11-whatsapp-1515-U12",
+      "day": 11,
+      "time": "15:15",
+      "platform": "whatsapp",
+      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U12.mp4"
+      ],
+      "ai": true
     },
     {
       "id": "d11-facebook-1600",
@@ -1905,24 +2070,24 @@
       ]
     },
     {
-      "id": "d11-instagram-2000-U11",
+      "id": "d11-instagram-2000-U09",
       "day": 11,
       "time": "20:00",
       "platform": "instagram",
-      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #Drakensberg #hiking #southafrica",
+      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #yoga #Blouberg #newyearresolution",
       "media": [
-        "assets/video/ugc/U11.mp4"
+        "assets/video/ugc/U09.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d11-tiktok-2015-U11",
+      "id": "d11-tiktok-2015-U09",
       "day": 11,
       "time": "20:15",
       "platform": "tiktok",
-      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #Drakensberg #hiking #southafrica",
+      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #yoga #Blouberg #newyearresolution",
       "media": [
-        "assets/video/ugc/U11.mp4"
+        "assets/video/ugc/U09.mp4"
       ],
       "ai": true
     },
@@ -1937,35 +2102,35 @@
       ]
     },
     {
-      "id": "d11-facebook-2030-U11",
+      "id": "d11-facebook-2030-U09",
       "day": 11,
       "time": "20:30",
       "platform": "facebook",
-      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U11.mp4"
+        "assets/video/ugc/U09.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d11-threads-2100-U11",
+      "id": "d11-threads-2100-U09",
       "day": 11,
       "time": "21:00",
       "platform": "threads",
-      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U11.mp4"
+        "assets/video/ugc/U09.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d11-whatsapp-2115-U11",
+      "id": "d11-whatsapp-2115-U09",
       "day": 11,
       "time": "21:15",
       "platform": "whatsapp",
-      "text": "Summer in South Africa? Post a Drakensberg day hike on So-Shal and go with people near you. 🏔️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U11.mp4"
+        "assets/video/ugc/U09.mp4"
       ],
       "ai": true
     },
@@ -2020,13 +2185,13 @@
       ]
     },
     {
-      "id": "d12-instagram-0930-U08",
+      "id": "d12-instagram-0930-U07",
       "day": 12,
       "time": "09:30",
       "platform": "instagram",
-      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #padel #Durban #newyearresolution",
+      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #running #newyearresolution #beginnerrunner",
       "media": [
-        "assets/video/ugc/U08.mp4"
+        "assets/video/ugc/U07.mp4"
       ],
       "ai": true
     },
@@ -2051,38 +2216,38 @@
       ]
     },
     {
-      "id": "d12-tiktok-1000-U08",
+      "id": "d12-tiktok-1000-U07",
       "day": 12,
       "time": "10:00",
       "platform": "tiktok",
-      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #padel #Durban #newyearresolution",
+      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #running #newyearresolution #beginnerrunner",
       "media": [
-        "assets/video/ugc/U08.mp4"
+        "assets/video/ugc/U07.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d12-facebook-1030-U08",
+      "id": "d12-facebook-1030-U07",
       "day": 12,
       "time": "10:30",
       "platform": "facebook",
-      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U08.mp4"
+        "assets/video/ugc/U07.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d12-youtube-1100-U08",
+      "id": "d12-youtube-1100-U07",
       "day": 12,
       "time": "11:00",
       "platform": "youtube",
-      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U08.mp4"
+        "assets/video/ugc/U07.mp4"
       ],
       "ai": true,
-      "title": "Need a fourth for padel? #Shorts",
+      "title": "New year, new 5K. Start this week #Shorts",
       "tags": [
         "So-Shal",
         "South Africa",
@@ -2094,13 +2259,13 @@
       ]
     },
     {
-      "id": "d12-threads-1130-U08",
+      "id": "d12-threads-1130-U07",
       "day": 12,
       "time": "11:30",
       "platform": "threads",
-      "text": "Need a fourth for padel? Post it on So-Shal. Players near you tap I'm in, and when it's full there's a waiting list. 🎾\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U08.mp4"
+        "assets/video/ugc/U07.mp4"
       ],
       "ai": true
     },
@@ -2123,6 +2288,61 @@
       "media": [
         "assets/video/R12.mp4"
       ]
+    },
+    {
+      "id": "d12-instagram-1400-U10",
+      "day": 12,
+      "time": "14:00",
+      "platform": "instagram",
+      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #fiveaside #football #Joburg",
+      "media": [
+        "assets/video/ugc/U10.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d12-tiktok-1415-U10",
+      "day": 12,
+      "time": "14:15",
+      "platform": "tiktok",
+      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #fiveaside #football #Joburg",
+      "media": [
+        "assets/video/ugc/U10.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d12-facebook-1430-U10",
+      "day": 12,
+      "time": "14:30",
+      "platform": "facebook",
+      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "media": [
+        "assets/video/ugc/U10.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d12-threads-1445-U10",
+      "day": 12,
+      "time": "14:45",
+      "platform": "threads",
+      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U10.mp4"
+      ],
+      "ai": true
+    },
+    {
+      "id": "d12-whatsapp-1515-U10",
+      "day": 12,
+      "time": "15:15",
+      "platform": "whatsapp",
+      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "media": [
+        "assets/video/ugc/U10.mp4"
+      ],
+      "ai": true
     },
     {
       "id": "d12-facebook-1600",
@@ -2173,24 +2393,24 @@
       ]
     },
     {
-      "id": "d12-instagram-2000-U09",
+      "id": "d12-instagram-2000-U06",
       "day": 12,
       "time": "20:00",
       "platform": "instagram",
-      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #yoga #Blouberg #newyearresolution",
+      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #cycling #newyearresolution #ChapmansPeak",
       "media": [
-        "assets/video/ugc/U09.mp4"
+        "assets/video/ugc/U06.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d12-tiktok-2015-U09",
+      "id": "d12-tiktok-2015-U06",
       "day": 12,
       "time": "20:15",
       "platform": "tiktok",
-      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #yoga #Blouberg #newyearresolution",
+      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #cycling #newyearresolution #ChapmansPeak",
       "media": [
-        "assets/video/ugc/U09.mp4"
+        "assets/video/ugc/U06.mp4"
       ],
       "ai": true
     },
@@ -2205,35 +2425,35 @@
       ]
     },
     {
-      "id": "d12-facebook-2030-U09",
+      "id": "d12-facebook-2030-U06",
       "day": 12,
       "time": "20:30",
       "platform": "facebook",
-      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
+      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
       "media": [
-        "assets/video/ugc/U09.mp4"
+        "assets/video/ugc/U06.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d12-threads-2100-U09",
+      "id": "d12-threads-2100-U06",
       "day": 12,
       "time": "21:00",
       "platform": "threads",
-      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U09.mp4"
+        "assets/video/ugc/U06.mp4"
       ],
       "ai": true
     },
     {
-      "id": "d12-whatsapp-2115-U09",
+      "id": "d12-whatsapp-2115-U06",
       "day": 12,
       "time": "21:15",
       "platform": "whatsapp",
-      "text": "Healthier in 2027? Start this Saturday. Post sunrise yoga on So-Shal and roll out the mats together. 🧘‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
+      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
       "media": [
-        "assets/video/ugc/U09.mp4"
+        "assets/video/ugc/U06.mp4"
       ],
       "ai": true
     },
@@ -2286,71 +2506,6 @@
       "media": [
         "media/x13-square.png"
       ]
-    },
-    {
-      "id": "d13-instagram-0930-U12",
-      "day": 13,
-      "time": "09:30",
-      "platform": "instagram",
-      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #NYE #newyear #festiveseason",
-      "media": [
-        "assets/video/ugc/U12.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d13-tiktok-1000-U12",
-      "day": 13,
-      "time": "10:00",
-      "platform": "tiktok",
-      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #NYE #newyear #festiveseason",
-      "media": [
-        "assets/video/ugc/U12.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d13-facebook-1030-U12",
-      "day": 13,
-      "time": "10:30",
-      "platform": "facebook",
-      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
-      "media": [
-        "assets/video/ugc/U12.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d13-youtube-1100-U12",
-      "day": 13,
-      "time": "11:00",
-      "platform": "youtube",
-      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
-      "media": [
-        "assets/video/ugc/U12.mp4"
-      ],
-      "ai": true,
-      "title": "Where are you seeing in 2027? #Shorts",
-      "tags": [
-        "So-Shal",
-        "South Africa",
-        "make friends",
-        "festive season",
-        "new year resolution",
-        "social app",
-        "things to do"
-      ]
-    },
-    {
-      "id": "d13-threads-1130-U12",
-      "day": 13,
-      "time": "11:30",
-      "platform": "threads",
-      "text": "Where are you seeing in 2027? Post your plan on So-Shal, people near you tap I'm in, bring your crew. 🎆\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
-      "media": [
-        "assets/video/ugc/U12.mp4"
-      ],
-      "ai": true
     },
     {
       "id": "d13-instagram-1200",
@@ -2441,28 +2596,6 @@
       ]
     },
     {
-      "id": "d13-instagram-2000-U07",
-      "day": 13,
-      "time": "20:00",
-      "platform": "instagram",
-      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #running #newyearresolution #beginnerrunner",
-      "media": [
-        "assets/video/ugc/U07.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d13-tiktok-2015-U07",
-      "day": 13,
-      "time": "20:15",
-      "platform": "tiktok",
-      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #running #newyearresolution #beginnerrunner",
-      "media": [
-        "assets/video/ugc/U07.mp4"
-      ],
-      "ai": true
-    },
-    {
       "id": "d13-threads-2030",
       "day": 13,
       "time": "20:30",
@@ -2471,39 +2604,6 @@
       "media": [
         "media/muizenberg-portrait.png"
       ]
-    },
-    {
-      "id": "d13-facebook-2030-U07",
-      "day": 13,
-      "time": "20:30",
-      "platform": "facebook",
-      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
-      "media": [
-        "assets/video/ugc/U07.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d13-threads-2100-U07",
-      "day": 13,
-      "time": "21:00",
-      "platform": "threads",
-      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
-      "media": [
-        "assets/video/ugc/U07.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d13-whatsapp-2115-U07",
-      "day": 13,
-      "time": "21:15",
-      "platform": "whatsapp",
-      "text": "New Year resolution: run 5K. Why wait for January? Post an easy-pace run on So-Shal, all paces welcome. 🏃‍♀️\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
-      "media": [
-        "assets/video/ugc/U07.mp4"
-      ],
-      "ai": true
     },
     {
       "id": "d14-facebook-0700",
@@ -2554,71 +2654,6 @@
       "media": [
         "media/x14-square.png"
       ]
-    },
-    {
-      "id": "d14-instagram-0930-U06",
-      "day": 14,
-      "time": "09:30",
-      "platform": "instagram",
-      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #cycling #newyearresolution #ChapmansPeak",
-      "media": [
-        "assets/video/ugc/U06.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d14-tiktok-1000-U06",
-      "day": 14,
-      "time": "10:00",
-      "platform": "tiktok",
-      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴 Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #cycling #newyearresolution #ChapmansPeak",
-      "media": [
-        "assets/video/ugc/U06.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d14-facebook-1030-U06",
-      "day": 14,
-      "time": "10:30",
-      "platform": "facebook",
-      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
-      "media": [
-        "assets/video/ugc/U06.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d14-youtube-1100-U06",
-      "day": 14,
-      "time": "11:00",
-      "platform": "youtube",
-      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nSo-Shal: post a plan, people near you tap I'm in, bring your crew. Free on Google Play (Android, South Africa). iPhone version coming soon.\nGet it: https://so-shal.vercel.app/yt\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
-      "media": [
-        "assets/video/ugc/U06.mp4"
-      ],
-      "ai": true,
-      "title": "2027 resolution: ride more. Start now #Shorts",
-      "tags": [
-        "So-Shal",
-        "South Africa",
-        "make friends",
-        "festive season",
-        "new year resolution",
-        "social app",
-        "things to do"
-      ]
-    },
-    {
-      "id": "d14-threads-1130-U06",
-      "day": 14,
-      "time": "11:30",
-      "platform": "threads",
-      "text": "Want to ride more in 2027? Start this Sunday. Post a group ride on So-Shal and riders near you can join. 🚴\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
-      "media": [
-        "assets/video/ugc/U06.mp4"
-      ],
-      "ai": true
     },
     {
       "id": "d14-instagram-1200",
@@ -2709,28 +2744,6 @@
       ]
     },
     {
-      "id": "d14-instagram-2000-U10",
-      "day": 14,
-      "time": "20:00",
-      "platform": "instagram",
-      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: link in bio. iPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi #fiveaside #football #Joburg",
-      "media": [
-        "assets/video/ugc/U10.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d14-tiktok-2015-U10",
-      "day": 14,
-      "time": "20:15",
-      "platform": "tiktok",
-      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽ Get So-Shal free on Google Play, link in bio. iPhone coming soon. Dramatisation, AI-generated characters. #SoShal #SoShallWe #Mzansi #fyp #fiveaside #football #Joburg",
-      "media": [
-        "assets/video/ugc/U10.mp4"
-      ],
-      "ai": true
-    },
-    {
       "id": "d14-threads-2030",
       "day": 14,
       "time": "20:30",
@@ -2739,39 +2752,6 @@
       "media": [
         "media/safety-portrait.png"
       ]
-    },
-    {
-      "id": "d14-facebook-2030-U10",
-      "day": 14,
-      "time": "20:30",
-      "platform": "facebook",
-      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: so-shal.vercel.app/fb\niPhone version coming soon.\n\nDramatisation, AI-generated characters.\n#SoShal #SoShallWe #Mzansi",
-      "media": [
-        "assets/video/ugc/U10.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d14-threads-2100-U10",
-      "day": 14,
-      "time": "21:00",
-      "platform": "threads",
-      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: so-shal.vercel.app/th\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
-      "media": [
-        "assets/video/ugc/U10.mp4"
-      ],
-      "ai": true
-    },
-    {
-      "id": "d14-whatsapp-2115-U10",
-      "day": 14,
-      "time": "21:15",
-      "platform": "whatsapp",
-      "text": "Always one player short? Post the five-a-side on So-Shal and share it to WhatsApp. ⚽\n\nGet So-Shal free on Google Play: so-shal.vercel.app/wa\niPhone version coming soon.\n\nDramatisation, AI-generated characters.",
-      "media": [
-        "assets/video/ugc/U10.mp4"
-      ],
-      "ai": true
     },
     {
       "id": "d15-facebook-0700",
