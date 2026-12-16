@@ -88,5 +88,23 @@
   "pillar": "hustle",
   "mode": "selfie",
   "file": "assets/video/CP09.mp4"
+ },
+ {
+  "id": "CP11",
+  "cap": "Earn ten Plug Points each when your friends check in for three days. Just send your invite code on WhatsApp using the free Campus Plug app.",
+  "yt": "Invite varsity friends and earn points #Shorts",
+  "tags": "#friends #studentlife",
+  "pillar": "crew",
+  "mode": "explainer",
+  "file": "assets/video/CP11.mp4"
+ },
+ {
+  "id": "CP12",
+  "cap": "Keep your money safe this festive season. Open Student Tools on Campus Plug to plan your budget and get NSFAS help.",
+  "yt": "Plan Your Student Budget Before January #Shorts",
+  "tags": "#budget #NSFAS #studentmoney",
+  "pillar": "money",
+  "mode": "explainer",
+  "file": "assets/video/CP12.mp4"
  }
 ]
