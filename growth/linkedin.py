@@ -118,6 +118,9 @@ def post(brand, item, bcfg, st, dry, log):
     link = bcfg["link"] if bcfg["link"] != "PLAY" else cp_link()
     if "{link}" not in item["text"] and "http" not in item["text"] and bcfg["link"].split("/")[0] not in item["text"]:
         item = {**item, "text": item["text"].rstrip() + "\n\n" + bcfg.get("cta", "Get the app: {link}")}
+    if brand == "soshal":   # L16: every So-Shal post tells organisers to add their event, and what they get back
+        from soshal.comms import with_organiser_line
+        item = {**item, "text": with_organiser_line(item["text"], "linkedin")}
     try:
         text = adapt(item["text"].replace("{link}", link), "linkedin", link=link)
     except CopyHeld as exc:
