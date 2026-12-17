@@ -1,0 +1,38 @@
+# Restarts the feed bots when their self-chaining beat stops (growth/LESSONS.md L16). Independent of feed.yml:
+# own schedule, own concurrency group. The home PC runs a second, separate check (automations/cron-guard).
+name: watchdog
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Restart the feed if it has stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          gh api -X PUT "repos/$R/actions/workflows/feed.yml/enable" || true
+          for pause in 15 30 60 120 0; do
+            # healthy = a feed run is in progress, or one was created in the last 25 minutes
+            if ok=$(gh run list -R "$R" -w feed.yml -L 10 --json status,createdAt \
+              -q '[.[] | select(.status=="in_progress" or (now - (.createdAt|fromdateiso8601) < 1500))] | length'); then
+              if [ "$ok" -gt 0 ]; then echo "feed is running"; exit 0; fi
+              if gh workflow run feed.yml -R "$R"; then echo "::warning::feed had stopped - restarted"; exit 0; fi
+            fi
+            sleep "$pause"
+          done
+          echo "::error::feed is stopped and could not be restarted"; exit 1

@@ -74,6 +74,8 @@ def use_soshal_env():
 use_soshal_env()
 sys.path.insert(0, str(ROOT))
 from growth.platform_copy import adapt  # noqa: E402
+from growth import retry  # noqa: E402
+import comms  # noqa: E402
 sys.path.insert(0, str(OPP))
 import channel_post  # noqa: E402
 import meta_post  # noqa: E402
@@ -233,10 +235,10 @@ POSTERS = {"linkedin": post_linkedin, "facebook": post_facebook, "instagram": po
 
 def post_one(item, done):
     try:
-        item = {**item, "text": adapt(item["text"], item["platform"])}   # lessons L03 + L04 (growth/)
+        item = {**item, "text": adapt(comms.with_organiser_line(item["text"], item["platform"]), item["platform"])}   # L03 + L04
         pid, note = POSTERS[item["platform"]](item)
     except Exception as exc:  # noqa: BLE001 - one platform failing never stops the others
-        done[item["id"]] = {"error": str(exc)[:400], "at": datetime.now(SAST).isoformat(timespec="minutes")}
+        done[item["id"]] = {"error": str(exc)[:400], "tries": done.get(item["id"], {}).get("tries", 0) + 1, "at": datetime.now(SAST).isoformat(timespec="minutes")}
         print(f"{item['id']}: FAILED {exc}")
         return False
     if pid is None:
@@ -257,7 +259,7 @@ def run(dry):
         return 0
     now, done = datetime.now(SAST), load(POSTED, {})
     skip = set(cfg.get("skip_platforms", []))
-    due = [i for i in q["posts"] if i["id"] not in done and i["platform"] not in skip
+    due = [i for i in q["posts"] if not retry.settled(done.get(i["id"])) and i["platform"] not in skip
            and when(i, cfg["go_live"]) <= now < when(i, cfg["go_live"]) + timedelta(hours=GRACE_HOURS)]
     if not due:
         print("so-shal: nothing due")

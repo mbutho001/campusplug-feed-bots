@@ -193,10 +193,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sleep $(( 600 - $(date +%s) % 600 ))
-          waiting=$(gh run list -R "${{ github.repository }}" -w feed.yml -L 10 --json status \
-            -q '[.[] | select(.status=="pending" or .status=="queued" or .status=="waiting")] | length' || echo 0)
+          R="${{ github.repository }}"
+          # Only a recent workflow_dispatch run chains the beat. On 14 Dec 2026 this step trusted a queued run that
+          # never ran, and the bots stood still for 15 hours; watchdog.yml is the second line of defence.
+          waiting=$(gh run list -R "$R" -w feed.yml -L 10 --json status,event,createdAt \
+            -q '[.[] | select((.status=="pending" or .status=="queued" or .status=="waiting") and .event=="workflow_dispatch" and (now - (.createdAt|fromdateiso8601) < 1800))] | length' || echo 0)
           if [ "${waiting:-0}" -gt 0 ]; then echo "a run is already waiting - it will chain the next tick"; exit 0; fi
-          gh workflow run feed.yml -R "${{ github.repository }}"
+          # GitHub sometimes answers the dispatch with HTTP 500 (15 Dec 2026: 16 hours lost). Keep trying.
+          for pause in 15 30 60 120 240 300 0; do
+            if gh workflow run feed.yml -R "$R"; then exit 0; fi
+            echo "dispatch failed, next try in ${pause}s"; sleep "$pause"
+          done
+          echo "::error::could not start the next tick; watchdog.yml restarts it"; exit 1
 
       - name: Keepalive
         if: always()

@@ -5,7 +5,9 @@ cloud inbox sweep (soshal/inbox.py). Design rules: ~/claude-code/so-shal/brand/D
 
 OWNER RULE (2026-12-12): the one goal of every DM, email and reply is app growth. Every message asks the
 person to (1) download So-Shal, (2) post their event or session as a plan themselves (be the organiser),
-(3) invite their contacts and crew on the app. Our social shout-outs are a bonus that follows step 2.
+(3) invite their contacts and crew on the app.
+OWNER RULE (2026-12-17): every message says plainly that the organiser must REGISTER on So-Shal and ADD THEIR
+EVENT on the app, and that So-Shal then promotes that post in the app and on all our social media accounts.
 """
 import html
 import re
@@ -31,8 +33,8 @@ C = dict(night="#120A2A", violet="#7C3AED", violet_dark="#5B21B6", lilac="#C4B5F
 
 # How to do the ask inside the app (1.0.9, live on Google Play since 2026-12-12).
 STEPS = [
-    ("Download So-Shal", "Free on Google Play. Sign in with Google or an email code."),
-    ("Post {thing} as a plan", "Tap the purple button in the middle, choose “Your own idea”, add the time and place. "
+    ("Download So-Shal and register", "Free on Google Play. Sign up with Google or an email code."),
+    ("Add {thing} on the app", "Tap the purple button in the middle, choose “Your own idea”, add the time and place. "
                                "Members within 100 km see it and tap I’m in."),
     ("Invite your people", "Share the plan to WhatsApp or invite your contacts from the app, so your crew can join you there."),
 ]
@@ -49,13 +51,17 @@ Safety: safety@qconnec.co.za . Never invent numbers, users, partners or features
 
 GROWTH_RULES = """THE ONE GOAL of every message is that the person downloads So-Shal and uses it as an organiser.
 Every outreach message and every reply asks for these three things, in this order, in plain words:
- 1. Download So-Shal (free on Google Play): https://so-shal.vercel.app/get
+ 1. Download So-Shal and register (free on Google Play): https://so-shal.vercel.app/get
  2. Post their event / session / club night on So-Shal themselves as a plan, so people nearby can tap I'm in
     (they are the organiser).
  3. Invite their contacts and crew on the app (WhatsApp share or contacts).
-The bonus comes after: once their plan is up, we shout it out on So-Shal's Instagram, Facebook, Threads and
-WhatsApp Channel (tagged, with their OK), and they can follow us there. Never offer money, prizes, paid deals or
-user numbers. Never make the shout-out the main ask."""
+ALWAYS make the exchange clear: they must register and add their event on the So-Shal app, and once it is on there
+So-Shal promotes it, in the app to people nearby and on all our social media accounts (Instagram, Facebook, Threads,
+TikTok, LinkedIn and WhatsApp Channel, tagged with their OK). We only promote events that are on the app. Never
+promise reach, attendance or ticket sales, and never offer money, prizes, paid deals or user numbers."""
+
+PROMOTE = ("Once {thing} is on the app, we promote it: to people nearby in So-Shal, and on all our social media "
+           "accounts, tagged to you. Reply with a screenshot when it’s up and we’ll get going.")
 
 OPT_OUT = "Not for you? No problem, just reply “no thanks” and we won’t contact you again."
 
@@ -157,24 +163,39 @@ def outreach_email(first, opener, thing):
     """First-touch email to an organiser. opener = 1-2 sentences about THEM (researched, true)."""
     paras = [opener,
              f"So-Shal is a free South African app where people nearby find plans and tap I’m in. "
-             f"We’d love you to be an organiser on it, starting with {thing}:"]
-    after = ["Once your plan is up, reply with a screenshot and we’ll shout it out on our Instagram, Facebook, "
-             "Threads and WhatsApp Channel, tagged to you."]
+             f"Register, add {thing}, and we’ll promote it for you, free. Here’s how:"]
+    after = [PROMOTE.format(thing="your event")]
     return email(f"Hi {first},", paras, steps_for(thing), ("Get So-Shal free", GET_EMAIL), after,
                  preheader=f"Post {thing} on So-Shal so people near you can join.")
 
 
 def outreach_dm(opener, thing):
     """First-touch Instagram DM (under 90 words, no footer)."""
-    return (f"{opener} Would you post {thing} on So-Shal? It's a free SA app where people nearby find plans and tap "
-            f"I'm in. Download it ({GET_DM}), post it as a plan, and invite your crew from the app. Once it's up, "
-            f"we'll shout you out on our socials. Keen?")
+    return (f"{opener} We'd like to promote {thing}, free. Register on So-Shal, the SA app where people nearby "
+            f"find plans and tap I'm in ({GET_DM}), and add your event there. Once it's on the app, we promote it "
+            f"to people near you in So-Shal and on all our social media accounts, tagged to you. Invite your crew "
+            f"from the app too. Keen?")
 
 
 def follow_up_email(first, name, thing):
     paras = [f"Floating this back up in case it got buried in the festive rush. {thing[0].upper() + thing[1:]} "
              f"would make a great plan on So-Shal, and people near you can tap I’m in straight away."]
-    after = ["Post it and reply with a screenshot, and we’ll share it on our socials. "
-             "This is the last you’ll hear from us about it."]
+    after = [PROMOTE.format(thing="your event"), "This is the last you’ll hear from us about it."]
     return email(f"Hi {first},", paras, steps_for(thing), ("Get So-Shal free", GET_EMAIL), after,
                  preheader=f"Post {thing} as a plan in about a minute.")
+
+
+# Owner rule 2026-12-17: every post also tells organisers how the promotion works. One line, before the hashtags.
+ORGANISER_LINE = "Organisers: register and add your event on So-Shal, and we'll promote it in the app and on all our socials."
+
+
+def with_organiser_line(text, platform):
+    """Adds ORGANISER_LINE to a social caption. Stories have no caption; X is too short; a Threads or other post that
+    is only a conversation starter (never mentions So-Shal) stays a question, or nobody answers it."""
+    if not text or platform in ("igstory", "x") or ORGANISER_LINE in text or "o-shal" not in text.lower():
+        return text
+    if platform == "threads" and len(text) + len(ORGANISER_LINE) + 2 > 500:
+        return text
+    m = re.search(r"(?:\s*#\w+)+\s*$", text)
+    body, tags = (text[:m.start()].rstrip(), text[m.start():].strip()) if m else (text.rstrip(), "")
+    return body + "\n\n" + ORGANISER_LINE + ("\n\n" + tags if tags else "")

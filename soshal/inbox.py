@@ -58,9 +58,9 @@ Classify it and, if it is safe, write our reply (max 60 words for DMs, 30 for co
 with @{who}). Categories:
   auto_ok: praise / thanks / emoji-only love; a simple question the facts answer; "how/where do I download";
            a club/host/organiser saying yes or keen (reply: thank them, then the three steps in one or two short
-           sentences: download So-Shal at https://so-shal.vercel.app/get?src=ig_dm , post their event or session as a
+           sentences: download So-Shal and register at https://so-shal.vercel.app/get?src=ig_dm , add their event as a
            plan themselves (purple button in the middle, "Your own idea"), invite their crew from the app; once it
-           is up, send us a screenshot and we'll shout it out on our socials); a no-thanks (reply: graceful thanks,
+           is on the app, we promote it in the app and on all our social media accounts; send us a screenshot); a no-thanks (reply: graceful thanks,
            no follow-up). Every auto_ok reply to a person (not to spam) ends by inviting them to download So-Shal
            and post a plan, unless they said no.
   human: complaints, bugs, account/login problems, safety, privacy, data deletion, money or paid partnership

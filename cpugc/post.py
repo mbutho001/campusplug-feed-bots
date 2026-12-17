@@ -53,6 +53,7 @@ BANNED = [r"\bAI\b", r"\bbots?\b", r"\bwin(s|ning|ner)?\b", r"\bguarantee", r"\b
 
 sys.path.insert(0, str(ROOT))
 from growth.platform_copy import adapt  # noqa: E402
+from growth import retry  # noqa: E402
 sys.path.insert(0, str(OPP))
 import channel_post  # noqa: E402
 import meta_post  # noqa: E402
@@ -193,7 +194,7 @@ def post_one(item, done):
         item = {**item, "text": adapt(item["text"], item["platform"])}
         pid, note = POSTERS[item["platform"]](item)
     except Exception as exc:  # noqa: BLE001 - one platform failing never stops the others
-        done[item["id"]] = {"error": str(exc)[:400], "at": stamp}
+        done[item["id"]] = {"error": str(exc)[:400], "tries": done.get(item["id"], {}).get("tries", 0) + 1, "at": stamp}
         print(f"{item['id']}: FAILED {exc}")
         return False
     if pid is None:
@@ -213,7 +214,7 @@ def run(dry):
         print("cp ugc: paused (state/PAUSE)")
         return 0
     now, done, skip = datetime.now(SAST), load(POSTED, {}), set(cfg.get("skip_platforms", []))
-    due = [i for i in queue() if i["id"] not in done and i["platform"] not in skip
+    due = [i for i in queue() if not retry.settled(done.get(i["id"])) and i["platform"] not in skip
            and when(i) <= now < when(i) + timedelta(hours=GRACE_HOURS)]
     if not due:
         print("cp ugc: nothing due")
