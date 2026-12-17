@@ -2831,6 +2831,16 @@
       ]
     },
     {
+      "id": "d14-facebook-0900-INV",
+      "day": 14,
+      "time": "09:00",
+      "platform": "facebook",
+      "text": "“Sometime this week?” gets no answer. “Saturday at 16:00, we need 4” does.\n\nType your plan and get an invite ready for WhatsApp, free: so-shal.vercel.app/invite\n\nShort of people? Post the plan on So-Shal and adults near you can tap I'm in.\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/inviter-square.png"
+      ]
+    },
+    {
       "id": "d14-instagram-0930-U35",
       "day": 14,
       "time": "09:30",
@@ -2862,6 +2872,16 @@
         "assets/video/ugc/U35.mp4"
       ],
       "ai": true
+    },
+    {
+      "id": "d14-igstory-1040-INV",
+      "day": 14,
+      "time": "10:40",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/inviter-story.png"
+      ]
     },
     {
       "id": "d14-youtube-1100-U35",
@@ -2923,6 +2943,16 @@
       "text": "Holiday mode: on. Who in your crew is free this week? 🏖️\n\nGet So-Shal: so-shal.vercel.app/th",
       "media": [
         "assets/video/R14.mp4"
+      ]
+    },
+    {
+      "id": "d14-instagram-1310-INV",
+      "day": 14,
+      "time": "13:10",
+      "platform": "instagram",
+      "text": "“Sometime this week?” gets no answer. “Saturday at 16:00, we need 4” does.\n\nType your plan and get an invite ready for WhatsApp, free. The link is so-shal.vercel.app/invite\n\nShort of people? Post the plan on So-Shal and adults near you can tap I'm in.\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/inviter-portrait.png"
       ]
     },
     {
@@ -2988,6 +3018,26 @@
       "text": "Holiday mode: on. Who in your crew is free this week? 🏖️\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "assets/video/R14.mp4"
+      ]
+    },
+    {
+      "id": "d14-threads-1640-INV",
+      "day": 14,
+      "time": "16:40",
+      "platform": "threads",
+      "text": "What's the plan your group chat keeps talking about and never does?\n\nWrite the invite: so-shal.vercel.app/invite",
+      "media": [
+        "media/inviter-portrait.png"
+      ]
+    },
+    {
+      "id": "d14-whatsapp-1700-INV",
+      "day": 14,
+      "time": "17:00",
+      "platform": "whatsapp",
+      "text": "“Sometime this week?” gets no answer. “Saturday at 16:00, we need 4” does.\n\nType your plan and get an invite ready for WhatsApp, free: so-shal.vercel.app/invite\n\nShort of people? Post the plan on So-Shal and adults near you can tap I'm in.",
+      "media": [
+        "media/inviter-square.png"
       ]
     },
     {
@@ -3874,6 +3924,26 @@
       ]
     },
     {
+      "id": "d20-facebook-0900-INV",
+      "day": 20,
+      "time": "09:00",
+      "platform": "facebook",
+      "text": "New Year plans still at “we should do something”?\n\nPut in the plan, the place and the time, and send your group an invite they can say yes to. Free: so-shal.vercel.app/invite\n\nStill short of people? Post the plan on So-Shal and adults near you can tap I'm in.\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/inviter-square.png"
+      ]
+    },
+    {
+      "id": "d20-igstory-1040-INV",
+      "day": 20,
+      "time": "10:40",
+      "platform": "igstory",
+      "text": "",
+      "media": [
+        "media/inviter-story.png"
+      ]
+    },
+    {
       "id": "d20-instagram-1200",
       "day": 20,
       "time": "12:00",
@@ -3904,6 +3974,16 @@
       ]
     },
     {
+      "id": "d20-instagram-1310-INV",
+      "day": 20,
+      "time": "13:10",
+      "platform": "instagram",
+      "text": "New Year plans still at “we should do something”?\n\nPut in the plan, the place and the time, and send your group an invite they can say yes to. Free at so-shal.vercel.app/invite\n\nStill short of people? Post the plan on So-Shal and adults near you can tap I'm in.\n\n#SoShal #BeTheConnector #Mzansi",
+      "media": [
+        "media/inviter-portrait.png"
+      ]
+    },
+    {
       "id": "d20-facebook-1600",
       "day": 20,
       "time": "16:00",
@@ -3911,6 +3991,26 @@
       "text": "Festive lunches done. Time to run it off 🏃 All paces welcome.\n\nGet So-Shal free: so-shal.vercel.app/fb\n\n#SoShal #BeTheConnector #Mzansi",
       "media": [
         "assets/video/R20.mp4"
+      ]
+    },
+    {
+      "id": "d20-threads-1640-INV",
+      "day": 20,
+      "time": "16:40",
+      "platform": "threads",
+      "text": "Who in your group always replies last? Send them this: so-shal.vercel.app/invite",
+      "media": [
+        "media/inviter-portrait.png"
+      ]
+    },
+    {
+      "id": "d20-whatsapp-1700-INV",
+      "day": 20,
+      "time": "17:00",
+      "platform": "whatsapp",
+      "text": "New Year plans still at “we should do something”?\n\nPut in the plan, the place and the time, and send your group an invite they can say yes to. Free: so-shal.vercel.app/invite\n\nStill short of people? Post the plan on So-Shal and adults near you can tap I'm in.",
+      "media": [
+        "media/inviter-square.png"
       ]
     },
     {

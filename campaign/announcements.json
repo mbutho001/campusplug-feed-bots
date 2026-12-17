@@ -564,6 +564,108 @@
     "assets/announce/nsfas-appeal-portrait.png"
    ],
    "caption": "Did NSFAS reject you for 2027? First-time students have 15 days to appeal, continuing students have 30, counted from the day the result came out. Rejections started on 10 December.\n\nAppealing is free, and NSFAS says don't wait for your matric results first.\n\nWork out your last day: campusplug.club/nsfas-2027\n\nWhat reason did they give you?\n\n#NSFAS"
+  },
+  {
+   "id": "textbooks-feed",
+   "date": "2027-01-14",
+   "time": "09:00",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "whatsapp"
+   ],
+   "files": [
+    "assets/announce/textbooks-portrait.png"
+   ],
+   "caption": "Those textbooks under your bed are on someone's reading list this year.\n\nFill in the title, the condition and your price, and you get an ad you can post in your class group.\n\nBefore you post it:\n1. Check that the edition is still the one prescribed.\n2. Say if it has highlighting or a used access code.\n3. Meet on campus and let the buyer check the book first.\n\nWrite your ad, free: campusplug.club/sell-textbooks\n\nWhich book are you selling? Put the title and your campus in the comments.\n\n#Textbooks #SAStudents #BackToVarsity #CampusPlug"
+  },
+  {
+   "id": "textbooks-threads",
+   "date": "2027-01-14",
+   "time": "09:00",
+   "platforms": [
+    "threads"
+   ],
+   "files": [
+    "assets/announce/textbooks-portrait.png"
+   ],
+   "caption": "Those textbooks under your bed are on someone's reading list this year.\n\nThis writes the ad for you, free: campusplug.club/sell-textbooks\n\nWhich book are you selling?\n\n#Textbooks"
+  },
+  {
+   "id": "textbooks-x",
+   "date": "2027-01-14",
+   "time": "09:10",
+   "platforms": [
+    "x"
+   ],
+   "files": [
+    "assets/announce/textbooks-square.png"
+   ],
+   "caption": "Last year's textbooks are on someone's reading list this year. Write a free ad for your class group: campusplug.club/sell-textbooks #Textbooks #SAStudents"
+  },
+  {
+   "id": "textbooks-story",
+   "date": "2027-01-14",
+   "time": "12:00",
+   "platforms": [
+    "facebook_story",
+    "instagram_story"
+   ],
+   "files": [
+    "assets/announce/textbooks-story.png"
+   ],
+   "caption": "Sell last year's textbook. Write the ad, free: campusplug.club/sell-textbooks"
+  },
+  {
+   "id": "textbooks-feed",
+   "date": "2027-01-28",
+   "time": "09:00",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "whatsapp"
+   ],
+   "files": [
+    "assets/announce/textbooks-portrait.png"
+   ],
+   "caption": "Got your reading list yet? So did the students who need the books you had last year.\n\nWrite an ad for your old textbook in a minute and send it to your class group on WhatsApp. It's free and there's no sign-up: campusplug.club/sell-textbooks\n\nBuying? Meet on campus, check the edition and the pages, then pay. Never pay a deposit to someone you don't know.\n\nTag someone who still has last year's books.\n\n#Textbooks #SAStudents #BackToVarsity #CampusPlug"
+  },
+  {
+   "id": "textbooks-threads",
+   "date": "2027-01-28",
+   "time": "09:00",
+   "platforms": [
+    "threads"
+   ],
+   "files": [
+    "assets/announce/textbooks-portrait.png"
+   ],
+   "caption": "What did you pay for your most expensive textbook, and did you ever open it?\n\nSell it to someone who needs it. This writes the ad, free: campusplug.club/sell-textbooks\n\n#Textbooks"
+  },
+  {
+   "id": "textbooks-x",
+   "date": "2027-01-28",
+   "time": "09:10",
+   "platforms": [
+    "x"
+   ],
+   "files": [
+    "assets/announce/textbooks-square.png"
+   ],
+   "caption": "Still have last year's textbooks? Someone in your old class group needs them now. Write the ad, free: campusplug.club/sell-textbooks #Textbooks #SAStudents"
+  },
+  {
+   "id": "textbooks-story",
+   "date": "2027-01-28",
+   "time": "12:00",
+   "platforms": [
+    "facebook_story",
+    "instagram_story"
+   ],
+   "files": [
+    "assets/announce/textbooks-story.png"
+   ],
+   "caption": "Sell last year's textbook. Write the ad, free: campusplug.club/sell-textbooks"
   }
  ]
 }
