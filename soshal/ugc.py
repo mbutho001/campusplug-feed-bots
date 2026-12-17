@@ -4,7 +4,10 @@ Videos: assets/video/ugc/<id>.mp4, 9:16, ~20 s. Made from Google Vids (Veo) char
 screens by ~/claude-code/so-shal/marketing/2026-12-16-ugc/render_ugc.py, and listed in ugc/manifest.json
 (appended by publish.py there, and by the daily cron ~/claude-code/automations/so-shal-ugc).
 
-Schedule: manifest order, three videos a day (two until 16 Dec) from START_DAY (day 0 = go-live 8 Dec 2026, so day 9 = Thu 17 Dec).
+Schedule: manifest order from START_DAY (day 0 = go-live 8 Dec 2026, so day 9 = Thu 17 Dec): three videos on day 9,
+then FIVE a day from day 10 (owner 2026-12-17: "increase from 3 to 5 on all social media accounts"), slots E A C D B:
+  slot E  07:45 instagram reel  08:15 tiktok  08:45 facebook reel  09:00 threads        09:15 whatsapp   (afternoon in Asia)
+  slot D  16:30 instagram reel  16:45 tiktok  17:00 facebook reel  17:15 threads        18:00 whatsapp   (morning in the Americas)
   slot A  09:30 instagram reel  10:00 tiktok  10:30 facebook reel  11:00 youtube Short  11:30 threads
   slot B  20:00 instagram reel  20:15 tiktok  20:30 facebook reel  21:00 threads        21:15 whatsapp
   slot C  14:00 instagram reel  14:15 tiktok  14:30 facebook reel  14:45 threads        15:15 whatsapp
@@ -25,7 +28,21 @@ SLOTS = {
     1: (("20:00", "instagram"), ("20:15", "tiktok"), ("20:30", "facebook"), ("21:00", "threads"), ("21:15", "whatsapp")),
     # slot C (owner 2026-12-17: 3 a day). 14:00 SAST = 12:00 London, 13:00 Berlin, 07:00 New York: suits the international cuts.
     2: (("14:00", "instagram"), ("14:15", "tiktok"), ("14:30", "facebook"), ("14:45", "threads"), ("15:15", "whatsapp")),
+    # slots D and E (owner 2026-12-17: 5 a day from day 10). The video guard (growth/video_guard.py) re-posts any that miss.
+    3: (("16:30", "instagram"), ("16:45", "tiktok"), ("17:00", "facebook"), ("17:15", "threads"), ("18:00", "whatsapp")),
+    4: (("07:45", "instagram"), ("08:15", "tiktok"), ("08:45", "facebook"), ("09:00", "threads"), ("09:15", "whatsapp")),
 }
+FIVE_FROM = 10                 # first day with five videos
+DAY_ORDER = (4, 0, 2, 3, 1)    # a five-video day in clock order: E 07:45, A 09:30, C 14:00, D 16:30, B 20:00
+
+
+def place(k):
+    """(day, slot) of the k-th manifest video: three on day 9 (already posted), five a day after that."""
+    first = (FIVE_FROM - START_DAY) * 3
+    if k < first:
+        return START_DAY + k // 3, k % 3
+    j = k - first
+    return FIVE_FROM + j // 5, DAY_ORDER[j % 5]
 NOTE = "Dramatisation, AI-generated characters."
 TAGS = "#SoShal #SoShallWe #Mzansi"
 
@@ -37,7 +54,7 @@ def load():
 def ugc_posts(link):
     out = []
     for k, v in enumerate(load()):
-        day, slot = START_DAY + k // 3, k % 3
+        day, slot = place(k)
         media = [v["file"]]
         for time, platform in SLOTS[slot]:
             cap = v["cap"]

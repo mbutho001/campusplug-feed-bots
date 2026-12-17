@@ -54,6 +54,7 @@ DAILY = {
     "soshal-digest":  ("21:30", "23:50", None, SOSHAL, [[PY, "digest.py"]], 10),
     # All brands: TikTok draft captions grouped by account ("switch to @x first") + follower counts (growth/nightly.py).
     "growth-nightly": ("20:15", "23:50", None, GROWTH, [[PY, "nightly.py"]], 10),
+    "video-guard-report": ("22:45", "23:55", None, GROWTH, [[PY, "video_guard.py", "--report"]], 10),
     # So-Shal 15:00 inbox sweep: answer safe comments/DMs/Threads replies, mail the rest (soshal/inbox.py).
     "soshal-inbox":   ("15:00", "18:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
     # Campus Plug inbox sweeps: answer people who wrote to us first (seller/ambassador call-outs), mail the rest.
@@ -98,6 +99,8 @@ REPEAT = {
     "soshal-post": (6, 23, 0, SOSHAL, [PY, "post.py"], 30),
     # Campus Plug student UGC videos (cpugc/manifest.json, 2 a day): Reels, FB video, TikTok, Threads, YouTube, WhatsApp.
     "cpugc-post": (11, 23, 0, CPUGC, [PY, "post.py"], 30),
+    # Video guard (owner 2026-12-17): re-posts any So-Shal / Campus Plug UGC video that missed its slot (growth/video_guard.py).
+    "video-guard": (6, 22, 10, GROWTH, [PY, "video_guard.py"], 20),
     # LinkedIn, both company pages, one post every 4 hours (growth/linkedin.json slots).
     "linkedin": (6, 23, 0, GROWTH, [PY, "linkedin.py"], 15),
 }
@@ -126,6 +129,7 @@ MANUAL = {
     # Is Campus Plug's WhatsApp linked device still logged in, and which channel does it reach? (no post)
     "wa-check": (OPP, ["node", "scripts/wa/wa_post.mjs", "--check"], 5),
     "soshal-dry": (SOSHAL, [PY, "post.py", "--dry-run"], 5),
+    "video-guard-dry": (GROWTH, [PY, "video_guard.py", "--dry-run"], 10),
     "soshal-inbox-now": (SOSHAL, [PY, "inbox.py"], 20),
     "cp-inbox-now": (CAMP, [PY, "inbox.py"], 20),
     "cp-inbox-dry": (CAMP, [PY, "inbox.py", "--dry-run"], 20),
@@ -140,7 +144,7 @@ LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
             "soshal-inbox": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
-            "cpugc-post": "cpugc", "growth-nightly": "growth", "growth-dry": "growth",
+            "cpugc-post": "cpugc", "growth-nightly": "growth", "growth-dry": "growth", "video-guard": "video_guard", "video-guard-report": "video_guard",
             "linkedin": "linkedin", "linkedin-backfill": "linkedin", "linkedin-dry": "linkedin"}
 
 
