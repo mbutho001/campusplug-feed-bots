@@ -473,6 +473,86 @@
     "assets/announce/ambassador-callout-story.png"
    ],
    "caption": "Campus Plug Ambassadors wanted at SA campuses. 18+. DM us \"AMBASSADOR\"."
+  },
+  {
+   "id": "nsfas-feed",
+   "date": "2026-12-18",
+   "time": "09:00",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "threads",
+    "whatsapp"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-portrait.png"
+   ],
+   "caption": "NSFAS started sending out 2027 rejections on 10 December. If yours came, the clock is already running.\n\nFirst-time students have 15 days to appeal. Continuing students have 30. NSFAS says don't wait for your matric results first.\n\n1. Log in to myNSFAS and write down the exact reason.\n2. Get the document that matches it, like an ITA34 from SARS if your household income dropped.\n3. Upload it and submit your appeal. It's free, so don't pay anyone.\n\nWork out your last day to appeal: campusplug.club/nsfas-2027\n\nTag someone who is still waiting on NSFAS.\n\n#NSFAS #NSFAS2027 #Matric2026 #SAStudents #CampusPlug"
+  },
+  {
+   "id": "nsfas-x",
+   "date": "2026-12-18",
+   "time": "09:10",
+   "platforms": [
+    "x"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-square.png"
+   ],
+   "caption": "Rejected by NSFAS for 2027? First-time students have 15 days to appeal, continuing students 30, counted from the day the result came out. Work out your last day: campusplug.club/nsfas-2027 #NSFAS #SAStudents"
+  },
+  {
+   "id": "nsfas-story",
+   "date": "2026-12-18",
+   "time": "12:00",
+   "platforms": [
+    "facebook_story",
+    "instagram_story"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-story.png"
+   ],
+   "caption": "NSFAS said no? Work out your last day to appeal: campusplug.club/nsfas-2027"
+  },
+  {
+   "id": "nsfas-feed",
+   "date": "2026-12-23",
+   "time": "09:00",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "threads",
+    "whatsapp"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-portrait.png"
+   ],
+   "caption": "Were you rejected by NSFAS on 10 December? If you're a first-time student, your 15 days to appeal end on 25 December.\n\nCheck the reason on myNSFAS today, upload the document that matches it and submit. Christmas Day is a bad day to look for a scanner.\n\nGot your result later? Work out your own last day, and see which bursaries are still open: campusplug.club/nsfas-2027\n\nSend this to someone who needs it.\n\n#NSFAS #NSFAS2027 #Matric2026 #SAStudents #CampusPlug"
+  },
+  {
+   "id": "nsfas-x",
+   "date": "2026-12-23",
+   "time": "09:10",
+   "platforms": [
+    "x"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-square.png"
+   ],
+   "caption": "NSFAS rejection dated 10 December? First-time students must appeal by 25 December. Work out your own last day: campusplug.club/nsfas-2027 #NSFAS #SAStudents"
+  },
+  {
+   "id": "nsfas-story",
+   "date": "2026-12-23",
+   "time": "12:00",
+   "platforms": [
+    "facebook_story",
+    "instagram_story"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-story.png"
+   ],
+   "caption": "NSFAS said no? Work out your last day to appeal: campusplug.club/nsfas-2027"
   }
  ]
 }

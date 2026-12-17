@@ -60,6 +60,11 @@
       "id": "cp-universities-1",
       "image": "campaign/assets/screens/poll.jpg",
       "text": "Student support and student life teams: how do you get an important notice in front of students who have muted every group chat?\n\nCampus Plug runs a campus feed, daily polls and an opportunities list for SA universities and TVET colleges. We'd like to work with student affairs, career centres and residence teams on sharing deadlines, wellness reminders and events where students actually look.\n\nIf that would help your office, message the page and tell us your institution.\n\n#HigherEducation #StudentSuccess #TVET"
+    },
+    {
+      "id": "cp-embed-1",
+      "image": "campaign/assets/screens/tools.jpg",
+      "text": "Does your website reach South African students? You can now give them a live list of bursaries, internships, learnerships and jobs that are still open.\n\nCopy one line of code and the list appears on your page. We check it every day, and each listing drops off after its closing date, so you never have to update it. There is an RSS feed for newsletters too.\n\nIt is free, with no account to create. It suits career offices, SRCs, schools, NGOs and student societies.\n\nGet it here: https://campusplug.club/embed\n\n#StudentSupport #Bursaries #SouthAfrica"
     }
   ],
   "soshal": [
@@ -122,6 +127,11 @@
       "id": "ss-founding-1",
       "image": "soshal/media/launch-square.png",
       "text": "So-Shal is in its founding-member phase in South Africa, and founding members shape what comes next.\n\nIf you join now, post a plan, and tell us what works and what doesn't, that feedback goes straight into the next release. We read every message sent through Help & feedback in the app.\n\nFree on Android: {link}\n\n#FoundingMembers #Startup #SouthAfrica"
+    },
+    {
+      "id": "ss-embed-1",
+      "image": "soshal/media/host-square.png",
+      "text": "Guests and new colleagues ask the same thing: what is on this weekend?\n\nYou can now put the answer on your own website. Pick your city, copy one line of code, and your page shows a list of upcoming events that updates every day. It covers 10 South African cities, and there is an RSS feed for newsletters.\n\nIt is free, with no account to create. It suits guesthouses, venues, local news sites and staff newsletters.\n\nGet it here: https://so-shal.vercel.app/embed\n\n#Hospitality #Events #SouthAfrica"
     }
   ],
   "qconnec": [
