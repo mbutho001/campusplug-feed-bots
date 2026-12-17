@@ -55,12 +55,16 @@ DAILY = {
     # All brands: TikTok draft captions grouped by account ("switch to @x first") + follower counts (growth/nightly.py).
     "growth-nightly": ("20:15", "23:50", None, GROWTH, [[PY, "nightly.py"]], 10),
     "video-guard-report": ("22:45", "23:55", None, GROWTH, [[PY, "video_guard.py", "--report"]], 10),
-    # So-Shal inbox sweeps, 09:30 and 15:00 (two a day so nobody waits past Meta's 24-hour reply window): answer safe comments/DMs/Threads replies, mail the rest (soshal/inbox.py).
-    "soshal-inbox-am": ("09:30", "14:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
-    "soshal-inbox":   ("15:00", "18:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
-    # Campus Plug inbox sweeps: answer people who wrote to us first (seller/ambassador call-outs), mail the rest.
-    "cp-inbox-am":    ("11:00", "15:30", None, CAMP, [[PY, "inbox.py"]], 20),
-    "cp-inbox-pm":    ("16:00", "21:30", None, CAMP, [[PY, "inbox.py"]], 20),
+    # Inbox sweeps, both brands, 4 a day between 07:00 and 17:00 (owner 2026-12-17): answer safe comments, DMs and Threads
+    # replies from people who wrote to us first, mail the rest. Each window closes before the next opens, so they never double up.
+    "soshal-inbox-early": ("07:00", "09:50", None, SOSHAL, [[PY, "inbox.py"]], 20),
+    "soshal-inbox-am": ("10:00", "12:50", None, SOSHAL, [[PY, "inbox.py"]], 20),
+    "soshal-inbox": ("13:00", "15:50", None, SOSHAL, [[PY, "inbox.py"]], 20),
+    "soshal-inbox-pm": ("16:00", "17:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
+    "cp-inbox-early": ("07:00", "09:50", None, CAMP, [[PY, "inbox.py"]], 20),
+    "cp-inbox-am": ("10:00", "12:50", None, CAMP, [[PY, "inbox.py"]], 20),
+    "cp-inbox-mid": ("13:00", "15:50", None, CAMP, [[PY, "inbox.py"]], 20),
+    "cp-inbox-pm": ("16:00", "17:00", None, CAMP, [[PY, "inbox.py"]], 20),
     "social-radar":   ("12:00", "18:00", None, RADAR, [[PY, "agent.py"]], 55),
     "slot-morning":   ("06:30", "11:00", None, TREND, [TREND_RUN + ["slot", "morning"]], 40),
     "slot-midday":    ("11:30", "15:00", None, TREND, [TREND_RUN + ["slot", "midday"]], 40),
@@ -140,11 +144,11 @@ MANUAL = {
 
 # Each job logs where its cron line used to (logs/<job>.log), so the logs read the same.
 LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign-collect": "campaign",
-            "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign", "cp-inbox-am": "campaign", "cp-inbox-pm": "campaign", "cp-inbox-now": "campaign", "cp-inbox-dry": "campaign",
+            "campaign-report": "campaign", "campaign-post": "campaign", "store-sync": "store-sync", "store-check": "store-sync", "store-dry": "store-sync", "store-rebuild": "store-sync", "store-drive": "store-sync", "store-drive-dry": "store-sync", "store-drive-mon": "store-sync", "store-drive-thu": "store-sync", "store-social": "store-sync", "campaign-dry": "campaign", "campaign-polls-now": "campaign", "cp-inbox-am": "campaign", "cp-inbox-early": "campaign", "cp-inbox-mid": "campaign", "cp-inbox-pm": "campaign", "cp-inbox-now": "campaign", "cp-inbox-dry": "campaign",
             "opp-collect": "run", "opp-digest": "digest", "user-stats": "run", "social-radar": "cron", "opp-publish": "app_publish", "meta-post": "meta_post", "channel-post": "channel_post", "stories-now": "meta_post", "tiktok-now": "channel_post", "yt-backfill": "channel_post", "publish": "publish", "scout": "scout",
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
-            "soshal-inbox": "soshal", "soshal-inbox-am": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
+            "soshal-inbox": "soshal", "soshal-inbox-am": "soshal", "soshal-inbox-early": "soshal", "soshal-inbox-pm": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
             "cpugc-post": "cpugc", "growth-nightly": "growth", "growth-dry": "growth", "video-guard": "video_guard", "video-guard-report": "video_guard",
             "linkedin": "linkedin", "linkedin-backfill": "linkedin", "linkedin-dry": "linkedin"}
 

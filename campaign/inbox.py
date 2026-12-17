@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Campus Plug inbox sweep (tick jobs `cp-inbox` 11:00 and 16:00 SAST), adapted from soshal/inbox.py.
+"""Campus Plug inbox sweep (07:00, 10:00, 13:00, 16:00 SAST; tick jobs `cp-inbox-early`, `-am`, `-mid`, `-pm`), adapted from soshal/inbox.py.
 
 Reads what people sent @campusplugsa (Instagram comments + DMs, Facebook Page comments + Messenger, Threads replies)
 and answers what is safe, INSIDE Meta's rules: we only reply to people who wrote to us first (DMs within the 24-hour
@@ -34,6 +34,7 @@ SAST = ZoneInfo("Africa/Johannesburg")
 MAX_AGE_DAYS = 7            # older messages are past Meta's reply window and stale anyway
 MAX_AUTO_REPLIES = 40       # per sweep, a brake if something goes wrong
 NO_LLM = "no LLM available"
+MAX_RETRIES = 3             # sweeps that may try again when every free LLM was out of quota
 
 sys.path.insert(0, str(OPP))
 import meta_post  # noqa: E402  (Campus Plug env names: META_PAGE_TOKEN, THREADS_TOKEN)
@@ -300,8 +301,8 @@ def main():
         verdict = classify(item, log)
         cat = verdict.get("category")
         reply = (verdict.get("reply") or "").strip()
-        # Every free LLM was out of quota: mail it now, but leave it open once so the next sweep can still answer it.
-        retry = verdict.get("reason") == NO_LLM and item["id"] not in state.setdefault("retried", {})
+        # Every free LLM was out of quota: mail it now, but leave it open so the next sweeps can still answer it.
+        retry = verdict.get("reason") == NO_LLM and state.setdefault("retried", {}).get(item["id"], 0) < MAX_RETRIES
         if cat == "auto_ok" and reply and len(done) < MAX_AUTO_REPLIES and not a.dry_run:
             try:
                 send_reply(item, reply)
@@ -318,9 +319,12 @@ def main():
         item["suggest"] = reply
         flagged.append(item)
         if retry:
-            item["suggest"] = "(reply writer was out of quota; the next sweep tries again, unless you answer first)"
+            item["suggest"] = "(reply writer was out of quota; the next sweeps try again, unless you answer first)"
+            tries = state["retried"].get(item["id"], 0)
             if not a.dry_run:
-                state["retried"][item["id"]] = datetime.now(SAST).isoformat()
+                state["retried"][item["id"]] = tries + 1
+            if tries:          # already mailed by an earlier sweep
+                flagged.remove(item)
         elif not a.dry_run:      # mailed once; the owner answers in the app
             state["handled"][item["id"]] = {"at": datetime.now(SAST).isoformat(), "how": "flagged"}
     day = datetime.now(SAST).date().isoformat()
@@ -338,7 +342,10 @@ def main():
         print("  access:", pr)
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1))
-    mail(subject, body, text)
+    if done or flagged or problems:      # 4 sweeps a day: no mail when there is nothing to say
+        mail(subject, body, text)
+    else:
+        print("nothing to report - not mailed")
     return 0
 
 
