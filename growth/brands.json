@@ -9,7 +9,7 @@
                   "tiktok": "@campusplug_sa", "x": "@CampusPlug_SA", "youtube": "@CampusPlugSa", "linkedin": "linkedin.com/company/campusplugsa"},
       "env": {"meta": "META_PAGE_TOKEN", "threads": "THREADS_TOKEN"},
       "threads_state": "opportunities/state/threads-token.json",
-      "bots": ["campaign/run.py", "opportunities/scripts/meta_post.py", "opportunities/scripts/channel_post.py"],
+      "bots": ["campaign/run.py", "campaign/inbox.py", "opportunities/scripts/meta_post.py", "opportunities/scripts/channel_post.py"],
       "hashtag_core": ["#CampusPlug"]
     },
     "soshal": {

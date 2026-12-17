@@ -55,7 +55,8 @@ DAILY = {
     # All brands: TikTok draft captions grouped by account ("switch to @x first") + follower counts (growth/nightly.py).
     "growth-nightly": ("20:15", "23:50", None, GROWTH, [[PY, "nightly.py"]], 10),
     "video-guard-report": ("22:45", "23:55", None, GROWTH, [[PY, "video_guard.py", "--report"]], 10),
-    # So-Shal 15:00 inbox sweep: answer safe comments/DMs/Threads replies, mail the rest (soshal/inbox.py).
+    # So-Shal inbox sweeps, 09:30 and 15:00 (two a day so nobody waits past Meta's 24-hour reply window): answer safe comments/DMs/Threads replies, mail the rest (soshal/inbox.py).
+    "soshal-inbox-am": ("09:30", "14:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
     "soshal-inbox":   ("15:00", "18:00", None, SOSHAL, [[PY, "inbox.py"]], 20),
     # Campus Plug inbox sweeps: answer people who wrote to us first (seller/ambassador call-outs), mail the rest.
     "cp-inbox-am":    ("11:00", "15:30", None, CAMP, [[PY, "inbox.py"]], 20),
@@ -143,7 +144,7 @@ LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign
             "opp-collect": "run", "opp-digest": "digest", "user-stats": "run", "social-radar": "cron", "opp-publish": "app_publish", "meta-post": "meta_post", "channel-post": "channel_post", "stories-now": "meta_post", "tiktok-now": "channel_post", "yt-backfill": "channel_post", "publish": "publish", "scout": "scout",
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
-            "soshal-inbox": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
+            "soshal-inbox": "soshal", "soshal-inbox-am": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
             "cpugc-post": "cpugc", "growth-nightly": "growth", "growth-dry": "growth", "video-guard": "video_guard", "video-guard-report": "video_guard",
             "linkedin": "linkedin", "linkedin-backfill": "linkedin", "linkedin-dry": "linkedin"}
 

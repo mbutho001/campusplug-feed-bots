@@ -400,8 +400,16 @@ def check():
             pid, name, ig, igname = page_info(ptok)
             print(f"facebook page: {name} ({pid})")
             print(f"instagram: @{igname} ({ig})" if ig else "instagram: NOT linked to this Page")
-            dbg = call("GET", f"{GRAPH}/me/permissions", {"access_token": ptok})
-            print("permissions:", ", ".join(p["permission"] for p in dbg.get("data", []) if p.get("status") == "granted") or "(page token)")
+            # A Page token can't list its own permissions, so try what the inbox sweeps need.
+            for label, path, params in (("Facebook comments", "posts", {"fields": "id,comments.limit(1){id}", "limit": 1}),
+                                        ("Instagram DMs", "conversations", {"platform": "instagram", "limit": 1}),
+                                        ("Messenger", "conversations", {"platform": "messenger", "limit": 1})):
+                try:
+                    call("GET", f"{GRAPH}/{pid}/{path}", dict(params, access_token=ptok))
+                    print(f"{label}: can read")
+                except GraphError as exc:
+                    ok = False
+                    print(f"{label}: {exc}")
         except GraphError as exc:
             ok = False
             print(f"facebook: {exc}")

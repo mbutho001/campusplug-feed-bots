@@ -6,8 +6,8 @@ nothing is printed or written to disk):
 
     python3 opportunities/scripts/meta_token.py facebook
         asks: App ID, App secret, short-lived USER token from the Graph API Explorer
-              (permissions: pages_show_list, pages_manage_posts, pages_read_engagement,
-               instagram_basic, instagram_content_publish, business_management)
+              (permissions: every one in PAGE_PERMISSIONS below; the script checks them
+               and says which are missing before it saves anything)
         sets: META_PAGE_TOKEN  (Page token for the CampusPlug Page; does not expire)
 
     python3 opportunities/scripts/meta_token.py threads
@@ -29,6 +29,13 @@ REPO = "mbutho001/campusplug-feed-bots"
 GRAPH = "https://graph.facebook.com/v23.0"
 PAGE_NAME = "Campus Plug SA"   # renamed from "CampusPlug" 2026-11-06; the page id below also matches
 PAGE_ID = "1178829821991188"
+# Posting, then reading and answering comments and DMs (campaign/inbox.py, soshal/inbox.py).
+PAGE_PERMISSIONS = [
+    "pages_show_list", "pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish",
+    "business_management",
+    "pages_read_user_content", "pages_manage_engagement", "pages_manage_metadata", "pages_messaging",
+    "instagram_manage_comments", "instagram_manage_messages",
+]
 
 
 def get(url, params, fatal=True):
@@ -47,6 +54,13 @@ def set_secret(name, value):
     print(f"{name} saved to {REPO}")
 
 
+def missing_permissions(user_token):
+    """What the new token lacks. 17 Dec 2026: two permissions were on the app but not in the token, and it was saved anyway."""
+    got = get(f"{GRAPH}/me/permissions", {"access_token": user_token}).get("data", [])
+    granted = {p["permission"] for p in got if p.get("status") == "granted"}
+    return [p for p in PAGE_PERMISSIONS if p not in granted]
+
+
 def facebook():
     app_id = input("App ID: ").strip()
     secret = getpass.getpass("App secret (hidden): ").strip()
@@ -54,6 +68,12 @@ def facebook():
     long_user = get(f"{GRAPH}/oauth/access_token", {
         "grant_type": "fb_exchange_token", "client_id": app_id,
         "client_secret": secret, "fb_exchange_token": short})["access_token"]
+    missing = missing_permissions(long_user)
+    if missing:
+        print("This token is missing: " + ", ".join(missing))
+        print("In the Graph API Explorer add them under Permissions, then Generate Access Token again.")
+        if input("Save it anyway? Type yes, or press Enter to stop: ").strip().lower() != "yes":
+            sys.exit("Nothing saved.")
     pages = get(f"{GRAPH}/me/accounts", {"fields": "id,name,access_token,instagram_business_account{username}",
                                         "access_token": long_user}).get("data", [])
     page = next((p for p in pages if p.get("name") in (PAGE_NAME, "CampusPlug") or p.get("id") == PAGE_ID), None)

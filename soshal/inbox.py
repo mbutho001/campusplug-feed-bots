@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""So-Shal daily inbox sweep (15:00 SAST, tick job `soshal-inbox`).
+"""So-Shal inbox sweep (09:30 and 15:00 SAST, tick jobs `soshal-inbox-am` and `soshal-inbox`).
 
 Reads everything people sent @soshalapp since the last sweep and answers what is safe to answer:
   - Instagram comments on our posts           (reply: instagram_manage_comments)
@@ -12,8 +12,12 @@ TikTok and YouTube have no comment/DM API on our apps: the mail says "check the 
 Each new message is classified by a free LLM (Groq gpt-oss, Gemini fallback). Only these are answered
 automatically: praise, simple questions the feature facts below answer, a "yes / keen" to our
 #BeTheConnector outreach, and "where do I download". Everything else (complaints, safety, privacy, money,
-partnership terms, anything unclear) is NOT answered: it goes into the 15:00 mail with a suggested reply.
+partnership terms, anything unclear) is NOT answered: it goes into the sweep's mail with a suggested reply.
 A permission the token lacks is reported in the mail, never retried in a loop.
+
+Access (2026-12-17): both brands' Page tokens carry every permission needed to read and answer Instagram and Facebook
+comments, Instagram DMs and Messenger (list: opportunities/scripts/meta_token.py PAGE_PERMISSIONS). The read side was
+tested clean for both that day. If a channel is refused again, the log says "access:" and the cron guard mails the owner.
 
 State: soshal/state/inbox.json (handled ids). Mail: SOSHAL_DIGEST_TO, else STATS_RECIPIENTS.
 
@@ -36,6 +40,7 @@ STATE = HERE / "state" / "inbox.json"
 SAST = ZoneInfo("Africa/Johannesburg")
 MAX_AGE_DAYS = 7            # older messages are past Meta's reply window and stale anyway
 MAX_AUTO_REPLIES = 40       # per sweep, a brake if something goes wrong
+NO_LLM = "no LLM available"
 
 sys.path.insert(0, str(HERE))
 import post  # noqa: E402  (sets the So-Shal env names and imports meta_post)
@@ -102,7 +107,7 @@ def classify(item, log):
                 return out
         except llm.LLMError as exc:
             log(f"  llm {provider}/{model}: {exc}")
-    return {"category": "human", "reason": "no LLM available", "reply": ""}
+    return {"category": "human", "reason": NO_LLM, "reply": ""}
 
 
 # ---------------------------------------------------------------- collectors (each returns items, problems)
@@ -228,7 +233,7 @@ def render(day, done, flagged, problems, counts):
     head = "<tr style='background:#120B2E;color:#fff'><th>Where</th><th>Who</th><th>They said</th><th>{}</th><th></th></tr>"
     subject = (f"So-Shal inbox {day}: {counts['new']} new, {len(done)} answered, {len(flagged)} need you"
                + (f", {len(problems)} access issues" if problems else ""))
-    body = (f"<div style='font-family:Arial,sans-serif;max-width:760px'><h2 style='color:#7C3AED'>So-Shal 15:00 inbox</h2>"
+    body = (f"<div style='font-family:Arial,sans-serif;max-width:760px'><h2 style='color:#7C3AED'>So-Shal inbox</h2>"
             f"<h3>Needs you ({len(flagged)})</h3><p>Not answered automatically. A suggested reply is in the last column.</p>"
             f"<table cellpadding='6' border='1' style='border-collapse:collapse;font-size:13px'>{head.format('Suggested reply')}"
             f"{rows(flagged, 'suggest') or '<tr><td colspan=5>nothing</td></tr>'}</table>"
@@ -278,6 +283,8 @@ def main():
         verdict = classify(item, log)
         cat = verdict.get("category")
         reply = (verdict.get("reply") or "").strip()
+        # Every free LLM was out of quota: mail it now, but leave it open once so the next sweep can still answer it.
+        retry = verdict.get("reason") == NO_LLM and item["id"] not in state.setdefault("retried", {})
         if cat == "auto_ok" and reply and len(done) < MAX_AUTO_REPLIES and not a.dry_run:
             try:
                 send_reply(item, reply)
@@ -293,7 +300,11 @@ def main():
             continue
         item["suggest"] = reply
         flagged.append(item)
-        if not a.dry_run:      # mailed once; the owner answers in the app
+        if retry:
+            item["suggest"] = "(reply writer was out of quota; the next sweep tries again, unless you answer first)"
+            if not a.dry_run:
+                state["retried"][item["id"]] = datetime.now(SAST).isoformat()
+        elif not a.dry_run:      # mailed once; the owner answers in the app
             state["handled"][item["id"]] = {"at": datetime.now(SAST).isoformat(), "how": "flagged"}
     day = datetime.now(SAST).date().isoformat()
     subject, body, text = render(day, done, flagged, problems, {"new": len(new)})
@@ -306,6 +317,8 @@ def main():
         for i in flagged:
             print(f"  would flag: {i['platform']} {i['kind']} @{i['who']}")
         return 0
+    for pr in problems:         # the cron guard reads these lines and tells the owner when access is lost
+        print("  access:", pr)
     STATE.parent.mkdir(exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1))
     mail(subject, body, text)
