@@ -481,7 +481,6 @@
    "platforms": [
     "facebook",
     "instagram",
-    "threads",
     "whatsapp"
    ],
    "files": [
@@ -553,6 +552,18 @@
     "assets/announce/nsfas-appeal-story.png"
    ],
    "caption": "NSFAS said no? Work out your last day to appeal: campusplug.club/nsfas-2027"
+  },
+  {
+   "id": "nsfas-threads",
+   "date": "2026-12-18",
+   "time": "09:00",
+   "platforms": [
+    "threads"
+   ],
+   "files": [
+    "assets/announce/nsfas-appeal-portrait.png"
+   ],
+   "caption": "Did NSFAS reject you for 2027? First-time students have 15 days to appeal, continuing students have 30, counted from the day the result came out. Rejections started on 10 December.\n\nAppealing is free, and NSFAS says don't wait for your matric results first.\n\nWork out your last day: campusplug.club/nsfas-2027\n\nWhat reason did they give you?\n\n#NSFAS"
   }
  ]
 }
