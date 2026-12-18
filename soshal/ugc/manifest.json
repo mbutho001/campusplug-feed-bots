@@ -172,5 +172,115 @@
   "yt": "Summer here, mates away? #Shorts",
   "tags": "#Sydney #Bondi #summer #morningswim",
   "source": "36-jack-sydney-swim"
+ },
+ {
+  "id": "U45",
+  "file": "assets/video/ugc/U45.mp4",
+  "theme": "resolution",
+  "cap": "Want to get fit next year? Don't wait for January. Post a walk on So-Shal and people near you tap I'm in. 🌅",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Get fit in 2027? Start now #Shorts",
+  "tags": "#Durban #newyear #fitness #beachwalk",
+  "source": "01-thandi-beach"
+ },
+ {
+  "id": "U46",
+  "file": "assets/video/ugc/U46.mp4",
+  "theme": "outdoors",
+  "cap": "Nobody to ride with on Sunday? Post the ride on So-Shal and riders near you tap I'm in. 🚲",
+  "market": "LATAM",
+  "mode": "explainer",
+  "yt": "Nobody to ride with? Post the ride #Shorts",
+  "tags": "#MexicoCity #CDMX #cycling #sundayride",
+  "source": "explainer"
+ },
+ {
+  "id": "U47",
+  "file": "assets/video/ugc/U47.mp4",
+  "theme": "outdoors",
+  "cap": "Game full? On So-Shal, people near you tap I'm in, and the rest join the waiting list. 🏐",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "More players than spots? Easy fix #Shorts",
+  "tags": "#CampsBay #CapeTown #beachvolleyball #summer",
+  "source": "05-chloe-volleyball"
+ },
+ {
+  "id": "U48",
+  "file": "assets/video/ugc/U48.mp4",
+  "theme": "events",
+  "cap": "Winter nights on the couch again? Post a board game night on So-Shal and people near you tap I'm in. 🎲",
+  "market": "US",
+  "mode": "explainer",
+  "yt": "Winter nights on the couch? Fix it #Shorts",
+  "tags": "#NewYork #NYC #boardgames #winter",
+  "source": "explainer"
+ },
+ {
+  "id": "U49",
+  "file": "assets/video/ugc/U49.mp4",
+  "theme": "tourism",
+  "cap": "Family visiting for the holidays? Post a braai on So-Shal and send it to your WhatsApp group in one tap. 🔥",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Family visiting? Show them a real braai #Shorts",
+  "tags": "#Soweto #braai #holidays",
+  "source": "04-sipho-braai"
+ },
+ {
+  "id": "U50",
+  "file": "assets/video/ugc/U50.mp4",
+  "theme": "resolution",
+  "cap": "Get fit next year? Don't wait for January. Post a run on So-Shal and runners near you tap I'm in. 🏃",
+  "market": "UK",
+  "mode": "explainer",
+  "yt": "Get fit next year? Why wait #Shorts",
+  "tags": "#London #running #newyear",
+  "source": "explainer"
+ },
+ {
+  "id": "U51",
+  "file": "assets/video/ugc/U51.mp4",
+  "theme": "festive",
+  "cap": "Far from home this Christmas? Post a plan on So-Shal and people near you tap I'm in. ⛰️",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Far from home for Christmas? #Shorts",
+  "tags": "#CapeTown #LionsHead #festiveseason #hiking",
+  "source": "02-lukas-lionshead"
+ },
+ {
+  "id": "U52",
+  "file": "assets/video/ugc/U52.mp4",
+  "theme": "outdoors",
+  "cap": "New in Amsterdam and weekends feel empty? Post a ride on So-Shal and people near you tap I'm in. 🚲",
+  "market": "EU",
+  "mode": "explainer",
+  "yt": "New in Amsterdam? Fill your weekends #Shorts",
+  "tags": "#Amsterdam #cycling #newinthecity",
+  "source": "explainer"
+ },
+ {
+  "id": "U53",
+  "file": "assets/video/ugc/U53.mp4",
+  "theme": "resolution",
+  "cap": "New Year goal: meet more people? Start now. Post a plan on So-Shal and people near you tap I'm in. 🌃",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Meet more people in 2027? Start now #Shorts",
+  "tags": "#Joburg #newyear #streetfood",
+  "source": "03-jess-market"
+ },
+ {
+  "id": "U54",
+  "file": "assets/video/ugc/U54.mp4",
+  "theme": "festive",
+  "cap": "Friends keep saying maybe? Post the plan on So-Shal and people near you tap I'm in. 🎄",
+  "market": "ASIA",
+  "mode": "explainer",
+  "yt": "Friends keep saying maybe? #Shorts",
+  "tags": "#Singapore #christmaslights #december",
+  "source": "explainer"
  }
 ]
