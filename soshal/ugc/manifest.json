@@ -282,5 +282,82 @@
   "yt": "Friends keep saying maybe? #Shorts",
   "tags": "#Singapore #christmaslights #december",
   "source": "explainer"
+ },
+ {
+  "id": "U55",
+  "file": "assets/video/ugc/U55.mp4",
+  "theme": "resolution",
+  "cap": "Want to hike more in 2027? Post an easy trail on So-Shal and people near you tap I'm in. 🥾",
+  "market": "ASIA",
+  "mode": "explainer",
+  "yt": "Hike more in 2027? Start this week #Shorts",
+  "tags": "#Seoul #hiking #newyear",
+  "source": "explainer"
+ },
+ {
+  "id": "U56",
+  "file": "assets/video/ugc/U56.mp4",
+  "theme": "tourism",
+  "cap": "Visiting Cape Town this summer? Post a ride on So-Shal and riders near you tap I'm in. 🚴",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Cape Town by bike? Don't ride solo #Shorts",
+  "tags": "#CapeTown #cycling #summerholiday",
+  "source": "06-marcus-cycle"
+ },
+ {
+  "id": "U57",
+  "file": "assets/video/ugc/U57.mp4",
+  "theme": "festive",
+  "cap": "Back home for the holidays and everyone's moved away? Post an aperitivo on So-Shal and people near you tap I'm in. 🎄",
+  "market": "EU",
+  "mode": "explainer",
+  "yt": "Back home, but your friends moved? #Shorts",
+  "tags": "#Rome #aperitivo #holidays",
+  "source": "explainer"
+ },
+ {
+  "id": "U58",
+  "file": "assets/video/ugc/U58.mp4",
+  "theme": "resolution",
+  "cap": "Starting to run again? Post two easy miles on So-Shal, and people near you who want the same pace tap I'm in. 🏃",
+  "market": "US",
+  "mode": "explainer",
+  "yt": "First run in years? Go easy #Shorts",
+  "tags": "#Austin #beginnerrunner #newyear",
+  "source": "explainer"
+ },
+ {
+  "id": "U59",
+  "file": "assets/video/ugc/U59.mp4",
+  "theme": "festive",
+  "cap": "Half the team away for Christmas? Post the game on So-Shal and players near you tap I'm in. ⚽",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Half the team away for Christmas? #Shorts",
+  "tags": "#Joburg #fiveaside #festiveseason",
+  "source": "10-ryan-fivea"
+ },
+ {
+  "id": "U64",
+  "file": "assets/video/ugc/U64.mp4",
+  "theme": "resolution",
+  "cap": "Trying a new sport in 2027? Post a beginners' padel game on So-Shal and people near you tap I'm in. 🎾",
+  "market": "ZA",
+  "mode": "narrated",
+  "yt": "Never played padel? Come anyway #Shorts",
+  "tags": "#Durban #padel #newyear",
+  "source": "08-tom-padel"
+ },
+ {
+  "id": "U63",
+  "file": "assets/video/ugc/U63.mp4",
+  "theme": "events",
+  "cap": "Want to dance, but not alone? Post a beginners' tango night on So-Shal and people near you tap I'm in. 💃",
+  "market": "LATAM",
+  "mode": "explainer",
+  "yt": "Want to dance, but not alone? #Shorts",
+  "tags": "#BuenosAires #tango #summernights",
+  "source": "explainer"
  }
 ]
