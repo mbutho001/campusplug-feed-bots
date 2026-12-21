@@ -132,6 +132,23 @@ jobs:
             python3 tick.py
           fi
 
+      - name: Start the private jobs (hourly)
+        # Owner OK 2026-12-21: GitHub's own timetable did not start mbutho001/qconnec-cloud-jobs, so this beat does.
+        # A push to its "kick" branch starts its jobs workflow. Never stops the feed: any failure here is ignored.
+        if: always()
+        continue-on-error: true
+        env:
+          KICK_KEY: ${{ secrets.CLOUD_JOBS_KICK_KEY }}
+        run: |
+          [ -n "$KICK_KEY" ] || exit 0
+          h=$(date +%-H); m=$(date +%-M)
+          [ "$h" -ge 5 ] && [ "$h" -le 20 ] && [ "$m" -lt 10 ] || { echo "not the first tick of an hour 05-20"; exit 0; }
+          d=$(mktemp -d); umask 077; printf '%s\n' "$KICK_KEY" > "$d/key"
+          cd "$d" && git init -q -b kick && git -c user.name=feed-bot -c user.email=feed-bot@users.noreply.github.com commit -q --allow-empty -m "start $(date '+%F %T')"
+          GIT_SSH_COMMAND="ssh -i $d/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            timeout 60 git push -q --force git@github.com:mbutho001/qconnec-cloud-jobs.git HEAD:kick && echo "private jobs started"
+          rm -rf "$d"
+
       - name: Save state
         if: always()
         run: |
