@@ -109,7 +109,7 @@
  },
  {
   "id": "CPA1",
-  "cap": "Every campus has someone who always knows what's on. If that's you, be the Campus Plug ambassador at yours. DM us the word AMBASSADOR to join. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "cap": "Every campus has someone who always knows what's on. If that's you, be the Campus Plug ambassador at yours. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
   "yt": "Be the plug at your campus #Shorts",
   "tags": "#CampusAmbassador #varsity",
   "pillar": "ambassador",
@@ -120,7 +120,7 @@
  },
  {
   "id": "CPA2",
-  "cap": "Every job wants experience. Campus Plug ambassadors get real marketing and events work on their own campus. DM us the word AMBASSADOR to join. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "cap": "Every job wants experience. Campus Plug ambassadors get real marketing and events work on their own campus. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
   "yt": "Student with no work experience? Start on campus #Shorts",
   "tags": "#CampusAmbassador #studentjobs",
   "pillar": "ambassador",
@@ -131,7 +131,7 @@
  },
  {
   "id": "CPA3",
-  "cap": "First-years are about to arrive with a hundred questions. Be the person who shows them where to look. DM us the word AMBASSADOR to join. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "cap": "First-years are about to arrive with a hundred questions. Be the person who shows them where to look. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
   "yt": "Help first-years find their feet #Shorts",
   "tags": "#CampusAmbassador #firstyear",
   "pillar": "ambassador",
@@ -142,7 +142,7 @@
  },
  {
   "id": "CPA4",
-  "cap": "What a Campus Plug ambassador does: bring friends on with your own code, get polls going and help people sell what they don't need. DM us the word AMBASSADOR to join. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "cap": "What a Campus Plug ambassador does: bring friends on with your own code, get polls going and help people sell what they don't need. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
   "yt": "What a campus ambassador does #Shorts",
   "tags": "#CampusAmbassador #studentlife",
   "pillar": "ambassador",
@@ -153,7 +153,7 @@
  },
  {
   "id": "CPA5",
-  "cap": "You already talk to everyone at res. Turn that into marketing experience you can put on your CV. DM us the word AMBASSADOR to join. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "cap": "You already talk to everyone at res. Turn that into marketing experience you can put on your CV. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
   "yt": "Turn people skills into experience #Shorts",
   "tags": "#CampusAmbassador #reslife",
   "pillar": "ambassador",
@@ -164,13 +164,79 @@
  },
  {
   "id": "CPA6",
-  "cap": "Universities, TVET colleges, private colleges: we want an ambassador at every one. Tag the person who should do it at yours. DM us the word AMBASSADOR to join. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "cap": "Universities, TVET colleges, private colleges: we want an ambassador at every one. Tag the person who should do it at yours. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
   "yt": "Who should be the plug at your campus? #Shorts",
   "tags": "#CampusAmbassador #TVET",
   "pillar": "ambassador",
   "mode": "explainer",
   "file": "assets/video/CPA6.mp4",
   "on": "2027-01-01",
+  "slot": 1
+ },
+ {
+  "id": "CPA9",
+  "cap": "Move-in day always has that one helpful person. Be it for your campus, and leave with marketing work to show an employer. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "yt": "The person who helps on move-in day #Shorts",
+  "tags": "#CampusAmbassador #reslife",
+  "pillar": "ambassador",
+  "mode": "narrated",
+  "file": "assets/video/CPA9.mp4",
+  "on": "2027-01-02",
+  "slot": 1
+ },
+ {
+  "id": "CPA10",
+  "cap": "Use the gap between classes to build your CV. Campus Plug ambassadors run polls and bring friends on, in their own time. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "yt": "Use the gap between classes #Shorts",
+  "tags": "#CampusAmbassador #varsity",
+  "pillar": "ambassador",
+  "mode": "narrated",
+  "file": "assets/video/CPA10.mp4",
+  "on": "2027-01-03",
+  "slot": 1
+ },
+ {
+  "id": "CPA11",
+  "cap": "Employers ask for a reference. Complete the Campus Plug ambassador programme and QCONNEC writes you a letter saying what you did. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "yt": "Need a reference letter as a student? #Shorts",
+  "tags": "#CampusAmbassador #studentjobs",
+  "pillar": "ambassador",
+  "mode": "explainer",
+  "file": "assets/video/CPA11.mp4",
+  "on": "2027-01-04",
+  "slot": 1
+ },
+ {
+  "id": "CPA12",
+  "cap": "Whoever runs your res group chat should be a Campus Plug ambassador. Tag them, or put your own hand up. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "yt": "Who runs your res group chat? #Shorts",
+  "tags": "#CampusAmbassador #reslife",
+  "pillar": "ambassador",
+  "mode": "explainer",
+  "file": "assets/video/CPA12.mp4",
+  "on": "2027-01-05",
+  "slot": 1
+ },
+ {
+  "id": "CPA7",
+  "cap": "Every group chat has one person who shares the bursary links. Do it for your whole campus as a Campus Plug ambassador. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "yt": "The friend who shares every bursary link #Shorts",
+  "tags": "#CampusAmbassador #bursary",
+  "pillar": "ambassador",
+  "mode": "narrated",
+  "file": "assets/video/CPA7.mp4",
+  "on": "2027-01-06",
+  "slot": 1
+ },
+ {
+  "id": "CPA8",
+  "cap": "You already know who's selling which textbook. Help students at your campus list theirs on Campus Plug. Sign up at campusplug.club/ambassadors or DM us the word AMBASSADOR. For students 18 and older. It is voluntary, and you can earn a reference letter from QCONNEC.",
+  "yt": "The textbook plug at your campus #Shorts",
+  "tags": "#CampusAmbassador #textbooks",
+  "pillar": "ambassador",
+  "mode": "narrated",
+  "file": "assets/video/CPA8.mp4",
+  "on": "2027-01-07",
   "slot": 1
  }
 ]

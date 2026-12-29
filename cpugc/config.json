@@ -1,6 +1,33 @@
 {
-  "live": true,
-  "start": "2026-12-17",
-  "per_day": 2,
-  "skip_platforms": []
+ "live": true,
+ "start": "2026-12-17",
+ "per_day": 2,
+ "skip_platforms": [],
+ "rerun": {
+  "note": "Ambassador videos, one a day until mid March 2027 (owner 2026-12-29).",
+  "from": "2027-01-02",
+  "until": "2027-03-15",
+  "slot": 0,
+  "videos": [
+   "CPA7",
+   "CPA11",
+   "CPA1",
+   "CPA8",
+   "CPA12",
+   "CPA3",
+   "CPA9",
+   "CPA2",
+   "CPA5",
+   "CPA10",
+   "CPA4",
+   "CPA6"
+  ],
+  "openers": [
+   "",
+   "Campus Plug Ambassadors, 2027.",
+   "For students who want experience this year.",
+   "Know someone like this? Tag them.",
+   "Your campus needs one."
+  ]
+ }
 }

@@ -6,7 +6,7 @@ Campus Plug bots (opportunities/scripts: meta_post, channel_post; their rotated 
 Videos are made by ~/claude-code/campus-plug/marketing/2026-12-16-ugc (shared engine
 ~/claude-code/automations/ugc-engine) and appended by its publish.py / the cron ~/claude-code/automations/cp-ugc.
 
-Schedule (config.json start + per_day): manifest order, PER_DAY videos a day.
+Schedule (config.json start + per_day): manifest order, PER_DAY videos a day. config.json "rerun" adds the daily ambassador slot.
   slot A  12:15 instagram reel  12:45 facebook video  13:15 tiktok  13:45 threads
   slot B  18:45 instagram reel  19:15 tiktok  19:30 facebook video  20:00 threads  20:15 youtube Short  20:45 whatsapp
 Students scroll at lunch and in the evening; the morning belongs to the opportunity posts (07:30 WhatsApp, etc.).
@@ -93,12 +93,33 @@ def caption(v, platform):
     return text.strip()
 
 
+def rerun():
+    """The ambassador run (owner 2026-12-29: until mid March): config.json "rerun" gives one slot a day, from/until dates and a
+    fixed list of videos that take turns, each time with the next caption opener. The list is fixed so past dates never change."""
+    r = load(CONFIG, {}).get("rerun")
+    return (r, date.fromisoformat(r["from"]), date.fromisoformat(r["until"])) if r else None
+
+
+def rerun_days():
+    if not (r := rerun()):
+        return
+    cfg, start, until = r
+    vids = {v["id"]: v for v in load(MANIFEST, [])}
+    for k in range((until - start).days + 1):
+        v = vids.get(cfg["videos"][k % len(cfg["videos"])])
+        if not v:   # a missing video skips its day, it never stops the poster
+            continue
+        turn = k // len(cfg["videos"])
+        yield {**v, "cap": f"{cfg['openers'][(k + turn) % len(cfg['openers'])]} {v['cap']}".strip(),
+               "on": (start + timedelta(days=k)).isoformat(), "slot": cfg["slot"]}
+
+
 def queue():
     cfg = load(CONFIG, {})
     start = date.fromisoformat(cfg.get("start", "2026-12-17"))
     per_day = int(cfg.get("per_day", 2))
     out = []
-    for k, v in enumerate(load(MANIFEST, [])):
+    for k, v in enumerate([*load(MANIFEST, []), *rerun_days()]):
         # "on" + "slot" (set by the studio's publish.py) win; older videos keep the date of their place in the list (L27).
         day, slot = ((date.fromisoformat(v["on"]), v["slot"]) if v.get("on") else (start + timedelta(days=k // per_day), k % per_day))
         for t, platform in SLOTS[min(slot, 1) if per_day == 2 else slot % len(SLOTS)]:
@@ -117,6 +138,8 @@ def next_free(after=None, items=None):
     items = load(MANIFEST, []) if items is None else items
     taken = {(v["on"], v["slot"]) if v.get("on") else ((start + timedelta(days=k // per_day)).isoformat(), k % per_day)
              for k, v in enumerate(items)}
+    if r := rerun():   # the rerun owns its slot every day of its run
+        taken |= {((r[1] + timedelta(days=k)).isoformat(), r[0]["slot"]) for k in range((r[2] - r[1]).days + 1)}
     day = after or datetime.now(SAST).date() + timedelta(days=1)
     while True:
         for slot in range(per_day):

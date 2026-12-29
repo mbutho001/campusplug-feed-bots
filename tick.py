@@ -37,6 +37,7 @@ CAMP = ROOT / "campaign"
 STORE = ROOT / "store-sync"
 SOSHAL = ROOT / "soshal"
 CPUGC = ROOT / "cpugc"
+AMB = ROOT / "ambassadors"
 GROWTH = ROOT / "growth"
 STATE = ROOT / "tick-state.json"
 
@@ -104,6 +105,8 @@ REPEAT = {
     "soshal-post": (6, 23, 0, SOSHAL, [PY, "post.py"], 30),
     # Campus Plug student UGC videos (cpugc/manifest.json, 2 a day): Reels, FB video, TikTok, Threads, YouTube, WhatsApp.
     "cpugc-post": (11, 23, 0, CPUGC, [PY, "post.py"], 30),
+    # Ambassador sign-up and approval emails queued by the database (046).
+    "ambassador-mail": (6, 22, 0, AMB, [PY, "mail.py"], 5),
     # Video guard (owner 2026-12-17): re-posts any So-Shal / Campus Plug UGC video that missed its slot (growth/video_guard.py).
     "video-guard": (6, 22, 10, GROWTH, [PY, "video_guard.py"], 20),
     # LinkedIn, both company pages, one post every 4 hours (growth/linkedin.json slots).
@@ -149,7 +152,7 @@ LOG_NAME = {"campaign-make": "campaign", "campaign-pulse": "campaign", "campaign
             "report-daily": "report", "report-weekly": "report",
             "soshal-post": "soshal", "soshal-digest": "soshal", "soshal-check": "soshal", "soshal-dry": "soshal",
             "soshal-inbox": "soshal", "soshal-inbox-am": "soshal", "soshal-inbox-early": "soshal", "soshal-inbox-pm": "soshal", "soshal-inbox-now": "soshal", "soshal-inbox-dry": "soshal",
-            "cpugc-post": "cpugc", "growth-nightly": "growth", "growth-dry": "growth", "video-guard": "video_guard", "video-guard-report": "video_guard",
+            "cpugc-post": "cpugc", "ambassador-mail": "ambassadors", "growth-nightly": "growth", "growth-dry": "growth", "video-guard": "video_guard", "video-guard-report": "video_guard",
             "linkedin": "linkedin", "linkedin-backfill": "linkedin", "linkedin-dry": "linkedin"}
 
 
