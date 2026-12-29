@@ -99,7 +99,8 @@ def queue():
     per_day = int(cfg.get("per_day", 2))
     out = []
     for k, v in enumerate(load(MANIFEST, [])):
-        day, slot = start + timedelta(days=k // per_day), k % per_day
+        # "on" + "slot" (set by the studio's publish.py) win; older videos keep the date of their place in the list (L27).
+        day, slot = ((date.fromisoformat(v["on"]), v["slot"]) if v.get("on") else (start + timedelta(days=k // per_day), k % per_day))
         for t, platform in SLOTS[min(slot, 1) if per_day == 2 else slot % len(SLOTS)]:
             item = {"id": f"{day.isoformat()}-{platform}-{t.replace(':', '')}-{v['id']}", "date": day.isoformat(),
                     "time": t, "platform": platform, "text": caption(v, platform), "media": [v["file"]], "ai": True}
@@ -108,6 +109,20 @@ def queue():
                 item["tags"] = ["Campus Plug", "student life", "South Africa", "university", "student app", "TVET"]
             out.append(item)
     return out
+
+
+def next_free(after=None, items=None):
+    """(ISO date, slot) of the next empty video slot, never before tomorrow: a late video must not be dated in the past."""
+    cfg = load(CONFIG, {}); per_day = int(cfg.get("per_day", 2)); start = date.fromisoformat(cfg.get("start", "2026-12-17"))
+    items = load(MANIFEST, []) if items is None else items
+    taken = {(v["on"], v["slot"]) if v.get("on") else ((start + timedelta(days=k // per_day)).isoformat(), k % per_day)
+             for k, v in enumerate(items)}
+    day = after or datetime.now(SAST).date() + timedelta(days=1)
+    while True:
+        for slot in range(per_day):
+            if (day.isoformat(), slot) not in taken:
+                return day.isoformat(), slot
+        day += timedelta(days=1)
 
 
 def when(item):

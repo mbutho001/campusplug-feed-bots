@@ -16,11 +16,13 @@ Every item carries ai=True: YouTube containsSyntheticMedia + TikTok is_aigc, and
 "Dramatisation, AI-generated characters" (Meta has no API label).
 """
 import json
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = HERE / "ugc" / "manifest.json"
 START_DAY = 9
+GO_LIVE = date(2026, 12, 8)      # day 0, same as config.json go_live
 MARKET_TAG = {"ZA": "South Africa", "US": "USA", "UK": "UK", "EU": "Europe", "ASIA": "Asia", "AU": "Australia",
               "LATAM": "South America"}
 SLOTS = {
@@ -43,6 +45,19 @@ def place(k):
         return START_DAY + k // 3, k % 3
     j = k - first
     return FIVE_FROM + j // 5, DAY_ORDER[j % 5]
+
+
+def next_free(items, today=None):
+    """(day, slot) of the next empty slot, never before tomorrow: a late video must not be dated in the past (L27)."""
+    taken = {(v["day"], v["slot"]) if "day" in v else place(k) for k, v in enumerate(items)}
+    day = ((today or date.today()) - GO_LIVE).days + 1
+    while True:
+        for slot in DAY_ORDER:
+            if (day, slot) not in taken:
+                return day, slot
+        day += 1
+
+
 NOTE = "Dramatisation, AI-generated characters."
 TAGS = "#SoShal #SoShallWe #Mzansi"
 
@@ -54,7 +69,7 @@ def load():
 def ugc_posts(link):
     out = []
     for k, v in enumerate(load()):
-        day, slot = place(k)
+        day, slot = (v["day"], v["slot"]) if "day" in v else place(k)   # explicit date wins (L27)
         media = [v["file"]]
         for time, platform in SLOTS[slot]:
             cap = v["cap"]
