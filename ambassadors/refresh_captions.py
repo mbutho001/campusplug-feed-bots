@@ -13,6 +13,13 @@ from growth.platform_copy import adapt  # noqa: E402
 
 VIDEOS = {"CPA1": "1208658764846039", "CPA2": "1116484404783977", "CPA3": "1176344498579655",
           "CPA4": "2463121717829913", "CPA5": "30413652844992095", "CPA6": "1014229381436281"}
+# Posts that went out with the letter-only offer: the letter becomes the joke (owner 2027-01-02).
+LEAD = {"CPA1": "Yes, our big offer really was a reference letter. Nobody signed up. We laughed too 😅",
+        "CPA2": "Reference letter update: still 0 takers. So we raised the offer 😅",
+        "CPA3": "We thought a reference letter would do it. Nobody signed up 😅",
+        "CPA4": "Our big ambassador offer used to be a letter. A letter. Nobody signed up 😅",
+        "CPA5": "Plot twist: nobody signed up for just a reference letter 😅",
+        "CPA6": "The reference letter on its own? 0 takers 😅"}
 POSTS = ["1178829821991188_122134066611437922", "1178829821991188_122135224053437922"]
 
 
@@ -20,7 +27,7 @@ def main():
     tok = meta_post.page_token()
     vids = {v["id"]: v for v in json.loads(post.MANIFEST.read_text())}
     feed = next(x["caption"] for x in json.loads((ROOT / "campaign/announcements.json").read_text())["items"] if x["id"] == "amb-feed")
-    jobs = [(i, "description", adapt(post.caption(vids[k], "facebook"), "facebook")) for k, i in VIDEOS.items()]
+    jobs = [(i, "description", adapt(post.caption({**vids[k], "cap": LEAD[k] + " " + vids[k]["cap"]}, "facebook"), "facebook")) for k, i in VIDEOS.items()]
     jobs += [(i, "message", adapt(feed, "facebook")) for i in POSTS]
     bad = 0
     for i, field, text in jobs:
