@@ -67,8 +67,12 @@ their bio until 30 April, and replies to student chats within a day. Next steps:
 what they sell and the student deal; 2) download Campus Plug and list their products; 3) send their best product
 photo; we send their link and post script.
 AMBASSADOR pilot (18+ students at any SA university, college or TVET): bring their campus onto the app
-with their own invite link, run polls and meet-ups, build marketing experience; ambassadors who put in the work get a
-reference letter from QCONNEC. Voluntary and unpaid. Next step: sign up at https://campusplug.club/ambassadors (form, agreement,
+with their own invite link, run polls and meet-ups, build marketing experience; ambassadors are first in line
+for incentives and prizes, and are eligible to take part in paid campaigns with partner brands, for which they are paid.
+Each paid campaign has its own written brief and fee. Never state an amount, brand, date or number of campaigns: if asked,
+say the brief and fee come with each campaign (category human). Running joke you may use once, lightly: we first offered
+only a reference letter from QCONNEC and nobody signed up. The letter is still there as an extra for those who complete
+the programme. Next step: sign up at https://campusplug.club/ambassadors (form, agreement,
 photos and permissions are all there; about their own private page we email the link). Then download the app and find their invite code.
 Never invent numbers (users, downloads, sales), prizes, rand rewards, partners or features. No "win"."""
 

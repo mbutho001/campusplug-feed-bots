@@ -33,9 +33,11 @@ def text(m):
     if m["kind"] == "accepted":
         return "You're a Campus Plug ambassador", (
             f"Hi {m['first_name']}\n\nYou're in. You're now a Campus Plug ambassador at {m['campus']}.\n\n"
-            f"Your guide is on your private page: your first two weeks, what to film and how to earn your reference letter.\n{link}\n\n"
+            f"Your guide is on your private page: your first two weeks, what to film and how paid campaigns work.\n{link}\n\n"
             "Start today: check in on the app, find your invite code and send it to 5 friends you can help sign up.\n\n"
-            "The role is voluntary and unpaid, and you can stop whenever you like." + SIGN)
+            "You're now first in line for our incentives and prizes, and you can take part in paid campaigns with partner brands. When one comes up, we send you the brief and the fee, and you choose.\n\n"
+            "There's still a reference letter from QCONNEC if you complete the programme. We tried offering only that. Nobody signed up.\n\n"
+            "You can stop whenever you like." + SIGN)
     if m["kind"] == "piece":
         return "Can we post this with you in it?", (
             f"Hi {m['first_name']}\n\nWe've made something with you in it. Have a look and tell us yes or no:\n{link}\n\n"
