@@ -33,6 +33,8 @@ def main():
         except meta_post.GraphError as exc:
             bad += 1
             print(i, exc)
+    for i in ("17985832425132317", "18110668979354444"):   # Instagram posters: edit by hand, so print the link
+        print(i, meta_post.call("GET", f"{meta_post.GRAPH}/{i}", {"fields": "permalink", "access_token": tok}).get("permalink"))
     return bad
 
 
